@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 3: Криви от втора степен</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 3: Криви от втора степен</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Конични сечения и основни свойства. Уравнения на окръжност: централно, канонично, параметрични. Теорема за задаване на конични сечения с фокус и директриса. Метрични канонични уравнения на елипса, хипербола и парабола. Основни характеристики: симетрии, интервали за координатите, върхове, върхови допирателни, фокуси, директриси, асимптоти на хипербола. Литература: [16].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Общо уравнение и квадратична форма</a></li>
+            <li><a href="#s1">1. Матрица и критерий за изроденост</a></li>
+            <li><a href="#s2">2. Класификация на кривите от втора степен</a></li>
+            <li><a href="#s3">3. Конични сечения</a></li>
+            <li><a href="#s4">4. Парабола: дефиниция, каноничен вид, фокус и директриса</a></li>
+            <li><a href="#s5">5. Хипербола: каноничен вид, асимптоти и ексцентрицитет</a></li>
+            <li><a href="#s6">6. Елипса: каноничен вид, оси и ексцентрицитет</a></li>
+            <li><a href="#s7">7. Окръжност като частен случай на елипса</a></li>
+            <li><a href="#s8">8. Оптични свойства на парабола, хипербола, елипса</a></li>
+            <li><a href="#s9">9. Повърхнини на въртене: параболоид и елипсоид</a></li>
+            <li><a href="#s10">10. Приложения: Loran/GPS, закони на Кеплер, кометни орбити</a></li>
+            <li><a href="#s11">11. Подробни решени примери и изпитен алгоритъм</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Общо уравнение и квадратична форма</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Крива от втора степен е множеството от точки \(M(x,y)\), за които
+            \[
+            a_{11}x^2+2a_{12}xy+a_{22}y^2+2a_{13}x+2a_{23}y+a_{33}=0,
+            \]
+            при условие, че поне един от \(a_{11},a_{12},a_{22}\) е различен от нула.</div>
+        <div class="lemma"><strong>Лема.</strong> Квадратичната част
+            \(Q(x,y)=a_{11}x^2+2a_{12}xy+a_{22}y^2\) е основният носител на геометричния тип.</div>
+        <div class="theorem"><strong>Теорема.</strong> Всеки анализ на крива от втора степен се свежда до:
+            квадратична форма + линейни членове + свободен член.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1. Линейните членове и константата се елиминират/опростяват чрез преместване на координатната система.
+            2. Смесеният член \(xy\) се елиминира чрез завъртане на осите.
+            3. След тези две стъпки уравнението минава в каноничен вид, от който типът се чете еднозначно.</div>
+        <div class="example"><strong>Пример.</strong> \(x^2+2xy+y^2-2x+4y+1=0\) е крива от втора степен,
+            защото квадратичната част не е нулева.</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 160" role="img" aria-label="Структура на общото уравнение">
+                <rect x="20" y="50" width="150" height="50" rx="8" fill="#f0f7ff" stroke="#3498db"/>
+                <text x="36" y="80" font-size="13">Q(x,y): x²,xy,y²</text>
+                <rect x="185" y="50" width="150" height="50" rx="8" fill="#f6fbf7" stroke="#2e8b57"/>
+                <text x="213" y="80" font-size="13">L(x,y): x,y</text>
+                <rect x="350" y="50" width="150" height="50" rx="8" fill="#fffdf4" stroke="#e5a100"/>
+                <text x="409" y="80" font-size="13">const</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Матрица и критерий за изроденост</h2>
+        <div class="definition"><strong>Дефиниция.</strong> На кривата се съпоставя симетричната матрица
+            \[
+            A=\begin{pmatrix}
+            a_{11}&a_{12}&a_{13}\\
+            a_{12}&a_{22}&a_{23}\\
+            a_{13}&a_{23}&a_{33}
+            \end{pmatrix}.
+            \]</div>
+        <div class="lemma"><strong>Лема.</strong> Кривата е неизродена тогава и само тогава, когато \(\det A\neq0\).</div>
+        <div class="theorem"><strong>Теорема.</strong> Ако \(\det A=0\), кривата е изродена и може да се разпадне на две прави.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1. При \(\det A=0\) матричната форма е сингулярна.
+            2. След подходяща линейна редукция уравнението допуска факторизация в линейни множители.
+            3. Получаваме обединение на две прави (пресичащи се/успоредни/съвпадащи).
+            4. При \(\det A\neq0\) такава факторизация не е възможна.</div>
+        <div class="example"><strong>Пример.</strong>
+            \(x^2+xy-2y^2+x+2y=0=(x+2y)(x-y+1)\), следователно крива от две пресичащи се прави.</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 180" role="img" aria-label="Изродена и неизродена крива">
+                <line x1="45" y1="145" x2="230" y2="35" stroke="#3498db" stroke-width="3"/>
+                <line x1="45" y1="35" x2="230" y2="145" stroke="#e67e22" stroke-width="3"/>
+                <text x="55" y="168" font-size="12">det A = 0 (изродена)</text>
+                <ellipse cx="390" cy="90" rx="75" ry="45" fill="none" stroke="#2e8b57" stroke-width="3"/>
+                <text x="324" y="168" font-size="12">det A ≠ 0 (неизродена)</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Класификация на кривите от втора степен</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Нека \(A_{33}\) е адюнгираното количество към елемента \(a_{33}\).</div>
+        <div class="lemma"><strong>Лема.</strong> За неизродена крива:
+            \(A_{33}&lt;0\Rightarrow\) хипербола,
+            \(A_{33}=0\Rightarrow\) парабола,
+            \(A_{33}&gt;0\Rightarrow\) елипса.</div>
+        <div class="theorem"><strong>Теорема.</strong> Същият знаков критерий задава тип и за изродените криви.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1. След редукция към главни оси квадратичната форма става диагонална.
+            2. Геометричният тип зависи от знаците на диагоналните коефициенти.
+            3. Тези знаци са инвариантно кодирани от минорите на матрицата, включително \(A_{33}\).
+            4. Затова знакът на \(A_{33}\) класифицира типа.</div>
+        <div class="example"><strong>Пример.</strong> Ако \(\det A\neq0\) и \(A_{33}=0\), получаваме неизродена парабола.</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 150" role="img" aria-label="Класификация по знак на A33">
+                <rect x="20" y="40" width="155" height="65" rx="8" fill="#fff3e6" stroke="#e67e22"/>
+                <text x="55" y="69" font-size="13">A33 &lt; 0</text><text x="58" y="88" font-size="12">хипербола</text>
+                <rect x="182" y="40" width="155" height="65" rx="8" fill="#f0f7ff" stroke="#3498db"/>
+                <text x="218" y="69" font-size="13">A33 = 0</text><text x="221" y="88" font-size="12">парабола</text>
+                <rect x="344" y="40" width="155" height="65" rx="8" fill="#f6fbf7" stroke="#2e8b57"/>
+                <text x="380" y="69" font-size="13">A33 &gt; 0</text><text x="390" y="88" font-size="12">елипса</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Конични сечения</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Парабола, елипса и хипербола са конични сечения.</div>
+        <div class="lemma"><strong>Лема.</strong> Видът на сечението се определя от положението на равнината спрямо конуса.</div>
+        <div class="theorem"><strong>Теорема.</strong> Елипса, парабола и хипербола са три качествено различни случая на пресичане.</div>
+        <div class="proof"><strong>Доказателство.</strong> Геометричният тип на пресечната линия зависи от това дали сечащата равнина
+            пресича едната или двете „nappes“ на конуса и дали е успоредна на образуваща. Това дава трите класически типа.</div>
+        <div class="example"><strong>Пример.</strong> Равнина, успоредна на образуваща, дава парабола.</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 180" role="img" aria-label="Конични сечения">
+                <polygon points="80,160 150,25 220,160" fill="none" stroke="#2c3e50" stroke-width="2.5"/>
+                <line x1="55" y1="85" x2="235" y2="65" stroke="#2e8b57" stroke-width="3"/>
+                <line x1="55" y1="115" x2="235" y2="115" stroke="#3498db" stroke-width="3"/>
+                <line x1="55" y1="145" x2="235" y2="42" stroke="#e67e22" stroke-width="3"/>
+                <text x="255" y="68" font-size="12">елипса</text>
+                <text x="255" y="118" font-size="12">парабола</text>
+                <text x="255" y="46" font-size="12">хипербола</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Парабола: дефиниция, каноничен вид, фокус и директриса</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Парабола: множество точки с равни разстояния до фокус \(F\) и директриса \(d\).</div>
+        <div class="lemma"><strong>Лема.</strong> В ортонормирана система каноничният вид е \(y^2=2px\), \(p&gt;0\).</div>
+        <div class="theorem"><strong>Теорема.</strong> За \(y^2=2px\):
+            \(F(p/2,0)\), \(d:x=-p/2\), ос \(Ox\), връх \(O\).</div>
+        <div class="proof"><strong>Доказателство (подробно).</strong>
+            1. Нека \(M(x,y)\) е точка от параболата.
+            2. От дефиницията: \(d(M,F)=d(M,d)\).
+            3. Избираме \(F(p/2,0)\), \(d:x=-p/2\):
+            \[
+            \sqrt{(x-p/2)^2+y^2}=x+p/2.
+            \]
+            4. Квадратираме:
+            \[
+            (x-p/2)^2+y^2=(x+p/2)^2.
+            \]
+            5. След съкращения:
+            \[
+            y^2=2px.
+            \]
+            6. Обратно, от \(y^2=2px\) се получава равенството на разстоянията, т.е. геометричната дефиниция е изпълнена.</div>
+        <div class="example"><strong>Пример.</strong> За \(p=4\): \(y^2=8x\), \(F(2,0)\), \(d:x=-2\).</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Парабола с фокус и директриса">
+                <line x1="40" y1="180" x2="500" y2="180" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="140" y1="20" x2="140" y2="205" stroke="#3498db" stroke-width="2.5"/>
+                <path d="M160 180 Q320 110 160 40" fill="none" stroke="#2e8b57" stroke-width="3"/>
+                <circle cx="220" cy="180" r="4" fill="#e67e22"/>
+                <text x="228" y="176" font-size="12">F(p/2,0)</text>
+                <text x="98" y="16" font-size="12">d: x=-p/2</text>
+                <text x="320" y="172" font-size="12">ос Ox</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Хипербола: каноничен вид, асимптоти и ексцентрицитет</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Хипербола: \(|MF_1-MF_2|=\text{const}\), по-малка от \(F_1F_2\).</div>
+        <div class="lemma"><strong>Лема.</strong> Канонично уравнение:
+            \[
+            \frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\quad a,b&gt;0.
+            \]</div>
+        <div class="theorem"><strong>Теорема.</strong> Асимптоти: \(y=\pm \frac{b}{a}x\),
+            \(c=\sqrt{a^2+b^2}\), фокуси \((\pm c,0)\), ексцентрицитет \(e=\frac ca&gt;1\).</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1. От каноничния вид при \(|x|\to\infty\):
+            \(\frac{y^2}{x^2}\to\frac{b^2}{a^2}\), откъдето асимптотите.
+            2. Фокалното свойство води до връзката \(c^2=a^2+b^2\).
+            3. По дефиниция \(e=c/a\), а от \(c&gt;a\) следва \(e&gt;1\).</div>
+        <div class="example"><strong>Пример.</strong> За \(a=3,b=4\):
+            \(c=5\), фокуси \((\pm5,0)\), асимптоти \(y=\pm\frac43x\), \(e=\frac53\).</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 210" role="img" aria-label="Хипербола с асимптоти">
+                <line x1="40" y1="105" x2="500" y2="105" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="260" y1="20" x2="260" y2="190" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="70" y1="180" x2="450" y2="30" stroke="#3498db" stroke-dasharray="6 4" stroke-width="2.5"/>
+                <line x1="70" y1="30" x2="450" y2="180" stroke="#3498db" stroke-dasharray="6 4" stroke-width="2.5"/>
+                <path d="M120 105 Q180 60 230 55" fill="none" stroke="#e67e22" stroke-width="3"/>
+                <path d="M400 105 Q340 60 290 55" fill="none" stroke="#e67e22" stroke-width="3"/>
+                <path d="M120 105 Q180 150 230 155" fill="none" stroke="#e67e22" stroke-width="3"/>
+                <path d="M400 105 Q340 150 290 155" fill="none" stroke="#e67e22" stroke-width="3"/>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Елипса: каноничен вид, оси и ексцентрицитет</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Елипса: \(MF_1+MF_2=\text{const}\), по-голяма от \(F_1F_2\).</div>
+        <div class="lemma"><strong>Лема.</strong> Каноничен вид:
+            \[
+            \frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\quad a&gt;b&gt;0.
+            \]</div>
+        <div class="theorem"><strong>Теорема.</strong> \(c=\sqrt{a^2-b^2}\), фокуси \((\pm c,0)\),
+            \(e=\frac ca\), като \(0&lt;e&lt;1\).</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1. От фокалната дефиниция и симетрията на каноничната форма се извежда връзката \(c^2=a^2-b^2\).
+            2. Понеже \(a&gt;b\), имаме \(0&lt;c&lt;a\).
+            3. Следователно \(0&lt;e=c/a&lt;1\).</div>
+        <div class="example"><strong>Пример.</strong> За \(a=5,b=3\): \(c=4\), фокуси \((\pm4,0)\), ексцентрицитет \(e=0.8\).</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 210" role="img" aria-label="Елипса с оси и фокуси">
+                <line x1="40" y1="105" x2="500" y2="105" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="260" y1="20" x2="260" y2="190" stroke="#2c3e50" stroke-width="2"/>
+                <ellipse cx="260" cy="105" rx="140" ry="80" fill="none" stroke="#2e8b57" stroke-width="3"/>
+                <circle cx="180" cy="105" r="4" fill="#e67e22"/><circle cx="340" cy="105" r="4" fill="#e67e22"/>
+                <text x="165" y="98" font-size="12">F1</text><text x="346" y="98" font-size="12">F2</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Окръжност като частен случай на елипса</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Окръжността е елипса с \(a=b=R\).</div>
+        <div class="lemma"><strong>Лема.</strong> При \(a=b\) получаваме \(c=0\), т.е. двата фокуса съвпадат в центъра.</div>
+        <div class="theorem"><strong>Теорема.</strong> Ексцентрицитетът на окръжността е нула: \(e=0\).</div>
+        <div class="proof"><strong>Доказателство.</strong> От формулата \(c=\sqrt{a^2-b^2}\) и \(a=b\)
+            следва \(c=0\), следователно \(e=c/a=0\). Това е точно граничният случай на елипсите.</div>
+        <div class="example"><strong>Пример.</strong> \(x^2+y^2=9\) е елипса с \(a=b=3\), т.е. окръжност.</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 170" role="img" aria-label="Окръжност като елипса">
+                <circle cx="260" cy="85" r="65" fill="none" stroke="#3498db" stroke-width="3"/>
+                <circle cx="260" cy="85" r="4" fill="#111"/>
+                <text x="268" y="80" font-size="12">F1=F2=O</text>
+                <text x="210" y="160" font-size="12">a=b ⇒ e=0</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Оптични свойства на парабола, хипербола, елипса</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Оптично свойство: законът за отражение върху допирателната към кониката.</div>
+        <div class="lemma"><strong>Лема.</strong>
+            Парабола: лъч от фокуса след отражение става паралелен на оста.
+            Елипса: лъч от единия фокус отразен минава през другия.
+            Хипербола: отражението свързва двата фокуса по продължение.
+        </div>
+        <div class="theorem"><strong>Теорема.</strong> Тези свойства са пряко следствие от равенства/разлики на фокални радиуси и геометрията на нормалата.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1. Допирателната в точка на коника прави равни ъгли с фокалните направления (или с оста при параболата).
+            2. По закона за отражение ъгъл падане = ъгъл отражение.
+            3. Комбинирайки 1 и 2 получаваме трите стандартни оптични свойства.</div>
+        <div class="example"><strong>Пример.</strong> Сателитна чиния е параболоид: сигналите, идващи успоредно,
+            се събират във фокуса (конвертора).</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 180" role="img" aria-label="Оптични свойства">
+                <path d="M60 150 Q130 90 60 30" fill="none" stroke="#2e8b57" stroke-width="3"/>
+                <line x1="20" y1="90" x2="60" y2="90" stroke="#3498db" stroke-width="2.5"/>
+                <line x1="60" y1="90" x2="180" y2="90" stroke="#3498db" stroke-width="2.5"/>
+                <text x="15" y="82" font-size="11">падащ</text><text x="125" y="82" font-size="11">отразен</text>
+                <ellipse cx="350" cy="90" rx="110" ry="55" fill="none" stroke="#e67e22" stroke-width="3"/>
+                <circle cx="300" cy="90" r="3" fill="#111"/><circle cx="400" cy="90" r="3" fill="#111"/>
+                <line x1="300" y1="90" x2="350" y2="55" stroke="#111" stroke-width="1.8"/>
+                <line x1="350" y1="55" x2="400" y2="90" stroke="#111" stroke-width="1.8"/>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s9" class="topic-section">
+        <h2>9. Повърхнини на въртене: параболоид и елипсоид</h2>
+        <div class="definition"><strong>Дефиниция.</strong> При завъртане на парабола/елипса около ос се получават
+            параболоид/елипсоид.</div>
+        <div class="lemma"><strong>Лема.</strong> Оптичните свойства на съответните коники се пренасят върху 3D повърхнините.</div>
+        <div class="theorem"><strong>Теорема.</strong> Параболоидът фокусира паралелни лъчи в фокус;
+            елипсоидът пренася вълнови фронт от единия фокус към другия.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1. Всяко меридионално сечение на параболоид/елипсоид е съответно парабола/елипса.
+            2. В това сечение важи двумерното оптично свойство.
+            3. Понеже сечението е произволно меридионално, свойството е валидно за цялата повърхнина.</div>
+        <div class="example"><strong>Пример.</strong> Параболични антени, рефлекторни телескопи, „стая на шепота" (елипсоидален таван).</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 170" role="img" aria-label="Параболоид и елипсоид">
+                <path d="M70 145 Q130 40 190 145" fill="none" stroke="#3498db" stroke-width="3"/>
+                <ellipse cx="360" cy="90" rx="95" ry="55" fill="none" stroke="#2e8b57" stroke-width="3"/>
+                <text x="72" y="160" font-size="12">параболоид (меридиан)</text>
+                <text x="305" y="160" font-size="12">елипсоид (меридиан)</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s10" class="topic-section">
+        <h2>10. Приложения: Loran/GPS, закони на Кеплер, кометни орбити</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Геометрията на кониките е основа за навигация, астрономия и инженерни системи.</div>
+        <div class="lemma"><strong>Лема.</strong> Loran използва хиперболични линии на положение (разлика на времена/разстояния).</div>
+        <div class="theorem"><strong>Теорема.</strong>
+            GPS локализира чрез сфери (трилатерация), а орбитите в класическия модел са коники:
+            елиптични, параболични или хиперболични.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1. Разликата на разстояния до две станции задава хипербола (Loran).
+            2. Разстоянията до сателити задават сфери; пресичането им дава позиция (GPS).
+            3. По Кеплер планетите са по елипси с фокус в Слънцето; ексцентрицитетът определя формата.
+            4. При \(e\approx1\) орбитите са близки до парабола; при \(e&gt;1\) са хиперболични.</div>
+        <div class="example"><strong>Пример.</strong> Меркурий има по-висок ексцентрицитет от Земята,
+            следователно орбитата му е по-„издължена“ елипса.</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 170" role="img" aria-label="Loran GPS орбити">
+                <circle cx="90" cy="85" r="18" fill="#f0f7ff" stroke="#3498db"/><circle cx="180" cy="85" r="18" fill="#f0f7ff" stroke="#3498db"/>
+                <path d="M135 40 Q250 85 135 130" fill="none" stroke="#e67e22" stroke-width="2.5"/>
+                <text x="58" y="118" font-size="11">станции</text>
+                <circle cx="330" cy="85" r="45" fill="none" stroke="#2e8b57"/><circle cx="390" cy="85" r="55" fill="none" stroke="#2e8b57"/>
+                <circle cx="450" cy="85" r="40" fill="none" stroke="#2e8b57"/>
+                <text x="332" y="148" font-size="11">GPS: пресичане на сфери</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s11" class="topic-section">
+        <h2>11. Подробни решени примери и изпитен алгоритъм</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Изпитният минимум е: уравнение, матрица, \(\det A\), \(A_{33}\), тип, каноничен вид.</div>
+        <div class="lemma"><strong>Лема.</strong> Последователният алгоритъм намалява грешките в знаци и класификация.</div>
+        <div class="theorem"><strong>Теорема.</strong> Работеща последователност: (1) общо уравнение → (2) матрица → (3) \(\det A\) →
+            (4) \(A_{33}\) → (5) тип + параметри.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            Тази процедура е пълна: 
+            - \(\det A\) отделя изроден/неизроден случай;
+            - \(A_{33}\) определя типа;
+            - каноничният вид дава фокуси, оси, ексцентрицитет и приложна интерпретация.
+            Следователно се покриват и теория, и задача.
+        </div>
+        <div class="example"><strong>Пример (кратък устен отговор).</strong>
+            „Крива от втора степен; матрица \(A\); критерий \(\det A\);
+            класификация по \(A_{33}\); парабола \(y^2=2px\), \(F(p/2,0)\), \(d:x=-p/2\);
+            хипербола и елипса с \(e\) и фокуси.“
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 150" role="img" aria-label="Изпитен алгоритъм">
+                <rect x="20" y="50" width="95" height="45" rx="8" fill="#f0f7ff" stroke="#3498db"/><text x="43" y="78" font-size="12">Уравнение</text>
+                <rect x="125" y="50" width="95" height="45" rx="8" fill="#f6fbf7" stroke="#2e8b57"/><text x="162" y="78" font-size="12">A</text>
+                <rect x="230" y="50" width="95" height="45" rx="8" fill="#fffdf4" stroke="#e5a100"/><text x="250" y="78" font-size="12">det A</text>
+                <rect x="335" y="50" width="95" height="45" rx="8" fill="#fff3e6" stroke="#e67e22"/><text x="358" y="78" font-size="12">A33</text>
+                <rect x="440" y="50" width="65" height="45" rx="8" fill="#f9f7ff" stroke="#6a5acd"/><text x="457" y="78" font-size="12">Тип</text>
+            </svg>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema2.html">⬅ Предишна тема</a>
+        <a href="tema4.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 24: Процедурно програмиране</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 24: Процедурно програмиране</h1>
+
+    <div class="topic-intro">Анотация от конспекта: основни типове данни, контейнери, управляващи конструкции, функции, рекурсия, генератори, итератори, декоратори. Литература: [24], [26], [28], [30], [31].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Парадигма и концепции</a></li>
+            <li><a href="#s1">1. Типове данни и контейнери</a></li>
+            <li><a href="#s2">2. Управляващи конструкции</a></li>
+            <li><a href="#s3">3. Функции и параметри</a></li>
+            <li><a href="#s4">4. Рекурсия срещу итерация</a></li>
+            <li><a href="#s5">5. Итератори, генератори, декоратори</a></li>
+            <li><a href="#s6">6. Кодови примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Парадигма и концепции</h2>
+        <div class="definition"><strong><span class="term" data-term="procedural_programming">Процедурно програмиране</span>.</strong>
+            Парадигма, в която програмата се структурира като последователност от инструкции и функции.
+        </div>
+        <div class="lemma"><strong>Ключова идея.</strong> Разделяне на решението на малки процедури с ясно вход-изход поведение.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Типове данни и контейнери</h2>
+        <div class="definition"><strong>Примитивни типове.</strong> int, float, bool, str.</div>
+        <div class="definition"><strong>Контейнери.</strong> list, tuple, dict, set.</div>
+        <div class="example"><strong>Избор на структура.</strong> dict за асоциативен достъп, set за бърза проверка на принадлежност.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Управляващи конструкции</h2>
+        <div class="definition"><strong><span class="term" data-term="control_flow">Control flow</span>.</strong> Последователност, разклонение (if/elif/else), цикли (for/while).</div>
+        <div class="theorem"><strong>Добра практика.</strong> Минимизирай вложеността и отделяй логика в функции.</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Функции и параметри</h2>
+        <div class="definition"><strong>Функция.</strong> Именован блок код с параметри и резултат.</div>
+        <div class="definition"><strong>Формални/фактически параметри.</strong> Формални са в дефиницията, фактически – при извикване.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Рекурсия срещу итерация</h2>
+        <div class="definition"><strong><span class="term" data-term="recursion">Рекурсия</span>.</strong> Функция, която извиква себе си с по-малък подпроблем.</div>
+        <div class="lemma"><strong>Условия.</strong> Базов случай + прогрес към базовия случай.</div>
+        <div class="example"><strong>Сравнение.</strong> Итерацията често е по-ефективна по памет; рекурсията често е по-ясна за дървета/разделяй и владей.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Итератори, генератори, декоратори</h2>
+        <div class="definition"><strong><span class="term" data-term="iterator">Итератор</span>.</strong> Обект с протокол за последователен достъп.</div>
+        <div class="definition"><strong><span class="term" data-term="generator">Генератор</span>.</strong> Лениво генериране на стойности с <code>yield</code>.</div>
+        <div class="definition"><strong><span class="term" data-term="decorator">Декоратор</span>.</strong> Функция, която приема функция и връща разширена функция.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">public class Factorial{ static long rec(int n){ return n&lt;=1?1:n*rec(n-1);} static long iter(int n){ long r=1; for(int i=2;i&lt;=n;i++) r*=i; return r;} public static void main(String[] a){ System.out.println(rec(5)+" "+iter(5)); }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+long rec(int n){return n&lt;=1?1:n*rec(n-1);} long iter(int n){long r=1; for(int i=2;i&lt;=n;i++) r*=i; return r;} int main(){ std::cout&lt;&lt;rec(5)&lt;&lt;" "&lt;&lt;iter(5)&lt;&lt;"\n"; }</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Разлики между рекурсия/итерация, функции и параметри, контейнери, генератори/итератори.</div>
+        <div class="example"><strong>Честа грешка.</strong> Липсващ базов случай в рекурсивна функция.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema23.html">⬅ Предишна тема</a>
+        <a href="tema25.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

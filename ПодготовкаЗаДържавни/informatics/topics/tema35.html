@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 35: Моделиране на геометрични обекти, онлайн анимация и мобилна интерактивност</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 35: Моделиране на геометрични обекти, онлайн анимация и мобилна интерактивност</h1>
+
+    <div class="topic-intro">Анотация от конспекта: геометрични обекти в 3D, свойства (позиция, ориентация, размер, цвят), алгоритми за линейно/кръгово/вложено движение, drag/оглеждане/бутони. Литература: [44].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. 3D моделиране</a></li>
+            <li><a href="#s1">1. Свойства на обектите</a></li>
+            <li><a href="#s2">2. Анимационни алгоритми</a></li>
+            <li><a href="#s3">3. Интерактивност</a></li>
+            <li><a href="#s4">4. Мобилни приложения</a></li>
+            <li><a href="#s5">5. Примерен алгоритъм</a></li>
+            <li><a href="#s6">6. Кодови примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. 3D моделиране</h2>
+        <div class="definition"><strong>3D сцена.</strong> Камера, обекти (mesh), светлини, материал и рендерер.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Свойства на обектите</h2>
+        <div class="definition"><strong>Трансформации.</strong> Position, Rotation, Scale; цвят и прозрачност чрез материал.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Анимационни алгоритми</h2>
+        <div class="definition"><strong><span class="term" data-term="animation_term">Анимация</span>.</strong> Промяна на свойства във времето чрез update loop.</div>
+        <div class="example"><strong>Видове движение.</strong> Линейно, кръгово, вложено, съставно.</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Интерактивност</h2>
+        <div class="definition"><strong>Събития.</strong> Pointer/touch/keyboard input, drag-and-drop, бутони, камера контрол.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Мобилни приложения</h2>
+        <div class="lemma"><strong>Практики.</strong> Големи touch цели, оптимизация на FPS, адаптивен UI и енергийна ефективност.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Примерен алгоритъм</h2>
+        <div class="example"><strong>Схема.</strong> initScene -> handleInput -> update(dt) -> render -> requestAnimationFrame(loop).</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">// JavaFX animation sketch
+// Timeline tl = new Timeline(new KeyFrame(Duration.millis(16), e -&gt; node.setTranslateX(Math.cos(t) * 100)));
+// tl.setCycleCount(Animation.INDEFINITE); tl.play();
+</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">// C++ SFML animation sketch
+// while(window.isOpen()){ float t=clock.getElapsedTime().asSeconds(); sprite.setPosition(std::cos(t)*100.f,std::sin(t)*100.f); }
+</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Ясен pipeline за сцена + 2 анимации + поне 2 интерактивни механизма.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema34.html">⬅ Предишна тема</a>
+        <a href="../theory_list.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

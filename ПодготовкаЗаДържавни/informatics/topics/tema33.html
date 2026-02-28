@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 33: Информационни системи и архитектури</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 33: Информационни системи и архитектури</h1>
+
+    <div class="topic-intro">Анотация от конспекта: информационни системи, клиент-сървър, многослойни архитектури, MVC, етапи на разработка, ORM, Code First и Database First. Литература: [40], [41], [42], [43], [44].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Същност на ИС</a></li>
+            <li><a href="#s1">1. Архитектури</a></li>
+            <li><a href="#s2">2. MVC модел</a></li>
+            <li><a href="#s3">3. Етапи на разработка</a></li>
+            <li><a href="#s4">4. ORM</a></li>
+            <li><a href="#s5">5. Code First vs Database First</a></li>
+            <li><a href="#s6">6. Примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Същност на ИС</h2>
+        <div class="definition"><strong>Информационна система (ИС).</strong> Хора + процеси + софтуер + данни + инфраструктура.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Архитектури</h2>
+        <div class="definition"><strong>Клиент-сървър.</strong> Клиентът заявява, сървърът обработва/връща.</div>
+        <div class="definition"><strong>3-tier / N-tier.</strong> Presentation, Business, Data слоеве.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. MVC модел</h2>
+        <div class="definition"><strong><span class="term" data-term="mvc_term">MVC</span>.</strong> Model (данни/логика), View (визуализация), Controller (управление на потока).</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Етапи на разработка</h2>
+        <div class="lemma"><strong>SDLC.</strong> Анализ -> проектиране -> реализация -> тест -> внедряване -> поддръжка.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. ORM</h2>
+        <div class="definition"><strong><span class="term" data-term="orm_term">ORM</span>.</strong> Обектно-релационно съпоставяне между класове и таблици.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Code First vs Database First</h2>
+        <div class="example"><strong>Сравнение.</strong> Code First: моделът води БД; Database First: съществуваща БД води модела.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">class StudentModel{ String name; }
+class StudentView{ void render(StudentModel m){ System.out.println(m.name); }}
+class StudentController{ StudentModel m; StudentView v; StudentController(StudentModel m,StudentView v){this.m=m;this.v=v;} void show(){ v.render(m);} }
+</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+struct StudentModel{ std::string name; };
+struct StudentView{ void render(const StudentModel&amp; m){ std::cout&lt;&lt;m.name&lt;&lt;"\n"; } };
+</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Разлика клиент-сървър и многослойна архитектура + MVC + ORM идея.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema32.html">⬅ Предишна тема</a>
+        <a href="tema34.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 7: Полиноми на повече променливи</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 7: Полиноми на повече променливи</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Полиноми на повече променливи, лексикографска наредба, лема за старшия едночлен, симетрични и елементарни симетрични полиноми. Основна теорема за симетричните полиноми (съществуване). Задача: изразяване на симетричен полином чрез елементарните симетрични полиноми. Литература: [14].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Координатна система за многовариантни полиноми</a></li>
+            <li><a href="#s1">1. Симетрични полиноми и елементарни симетрични</a></li>
+            <li><a href="#s2">2. Лема 1: главен едночлен на произведение от \(\sigma_i\)</a></li>
+            <li><a href="#s3">3. Лема 2: ред на степените в главния едночлен</a></li>
+            <li><a href="#s4">4. Основна теорема за симетричните полиноми</a></li>
+            <li><a href="#s5">5. Следствие за \(\varphi(\alpha_1,\dots,\alpha_n)\)</a></li>
+            <li><a href="#s6">6. Пример с степени на корените</a></li>
+            <li><a href="#s7">7. Дискриминанта на полином</a></li>
+            <li><a href="#s8">8. Свойства на дискриминантата</a></li>
+            <li><a href="#s9">9. Изпитен алгоритъм</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Координатна система за многовариантни полиноми</h2>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            Работим в полиномиалния пръстен \(F[x_1,\dots,x_n]\) над поле \(F\).
+            Фиксираме наредба на едночлените (например лексикографска), за да можем да говорим за
+            <span class="term" data-term="leading_monomial">главен едночлен</span>.
+            Всяка тема за симетричност е зависима от тази координатна постановка.
+        </div>
+
+        <div class="lemma"><strong>Лема.</strong>
+            Ако имаме фиксирана наредба, за всеки ненулев полином главният едночлен е еднозначно определен.
+        </div>
+
+        <div class="theorem"><strong>Твърдение.</strong>
+            Лемите и теоремата от лекцията използват именно сравнения между главни едночлени,
+            така че тази постановка е задължителна.
+        </div>
+
+        <div class="proof"><strong>Доказателство (идея).</strong>
+            В основната теорема се конструира редица \(f_0,f_1,\dots\), в която на всяка стъпка се отнема
+            точно подходящ симетричен полином, за да намалее главният едночлен.
+            Без фиксирана наредба това "намаляване" няма смисъл.
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            За \(f(x_1,x_2)=3x_1^2x_2+5x_1x_2^2+x_2\), при лексикографски ред \(x_1\succ x_2\),
+            главният едночлен е \(3x_1^2x_2\).
+        </div>
+
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 560 200" role="img" aria-label="Координатна постановка за симетрични полиноми">
+                <rect x="36" y="34" width="150" height="52" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="59" y="65" font-size="12">F[x1,...,xn]</text>
+                <rect x="206" y="34" width="150" height="52" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="227" y="65" font-size="12">наредба на едночлени</text>
+                <rect x="376" y="34" width="150" height="52" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="410" y="65" font-size="12">гл. едночлен</text>
+                <line x1="186" y1="60" x2="206" y2="60" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="356" y1="60" x2="376" y2="60" stroke="#2c3e50" stroke-width="2"></line>
+                <rect x="132" y="118" width="296" height="52" rx="8" fill="#fff3e6" stroke="#e67e22"></rect>
+                <text x="156" y="149" font-size="12">основа за доказване на теоремата</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Симетрични полиноми и елементарни симетрични</h2>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            Полином \(f(x_1,\dots,x_n)\) е <span class="term" data-term="symmetric_polynomial">симетричен</span>,
+            ако при всяка <span class="term" data-term="permutation_variables">пермутация</span> на променливите остава същият:
+            \[
+            f(x_{i_1},\dots,x_{i_n})=f(x_1,\dots,x_n).
+            \]
+            Достатъчно е да се провери инвариантност при размяна на две променливи.
+        </div>
+
+        <div class="lemma"><strong>Лема.</strong>
+            Симетричните полиноми образуват подпръстен: ако \(f,g\) са симетрични,
+            то \(f+g\), \(fg\), \(-f\) също са симетрични.
+        </div>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            <span class="term" data-term="elementary_symmetric_polynomials">Елементарни симетрични полиноми</span>:
+            \[
+            \sigma_1=x_1+\cdots+x_n,
+            \]
+            \[
+            \sigma_2=\sum_{1\le i&lt;j\le n}x_ix_j,
+            \]
+            \[
+            \ldots,\quad \sigma_n=x_1x_2\cdots x_n.
+            \]
+        </div>
+
+        <div class="theorem"><strong>Твърдение.</strong>
+            Всеки полином от вида \(g(\sigma_1,\dots,\sigma_n)\) е симетричен.
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Всяко \(\sigma_i\) е инвариантно при пермутации. Следователно всеки едночлен от \(\sigma_i\),
+            както и сума от такива едночлени, е инвариантен. Значи \(g(\sigma_1,\dots,\sigma_n)\) е симетричен.
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            \(x_1^2+x_2^2+x_3^2=(x_1+x_2+x_3)^2-2(x_1x_2+x_1x_3+x_2x_3)=\sigma_1^2-2\sigma_2\).
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 180" role="img" aria-label="Симетрични и елементарни симетрични полиноми">
+                <rect x="40" y="42" width="220" height="56" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="72" y="75" font-size="12">σ1,σ2,...,σn</text>
+                <rect x="300" y="42" width="220" height="56" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="338" y="75" font-size="12">g(σ1,...,σn)</text>
+                <line x1="260" y1="70" x2="300" y2="70" stroke="#2c3e50" stroke-width="2.4"></line>
+                <text x="164" y="134" font-size="12">винаги симетричен полином</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Лема 1: главен едночлен на произведение от \(\sigma_i\)</h2>
+
+        <div class="lemma"><strong>Лема 1.</strong>
+            За едночлен \(A x_1^{\alpha_1}\cdots x_n^{\alpha_n}\), \(A\neq 0\), е изпълнено:
+            \[
+            \operatorname{LM}\big(A\sigma_1^{\alpha_1}\sigma_2^{\alpha_2}\cdots\sigma_n^{\alpha_n}\big)
+            =A x_1^{\alpha_1+\cdots+\alpha_n}x_2^{\alpha_2+\cdots+\alpha_n}\cdots x_n^{\alpha_n}.
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство (по стъпки).</strong>
+            1) \(\operatorname{LM}(fg)=\operatorname{LM}(f)\operatorname{LM}(g)\).
+            2) \(\operatorname{LM}(\sigma_1)=x_1\), \(\operatorname{LM}(\sigma_2)=x_1x_2\), ...,
+            \(\operatorname{LM}(\sigma_n)=x_1x_2\cdots x_n\).
+            3) Повдигаме на степени и умножаваме:
+            \[
+            A\cdot x_1^{\alpha_1}(x_1x_2)^{\alpha_2}\cdots(x_1\cdots x_n)^{\alpha_n},
+            \]
+            откъдето се получават точно посочените степени.
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            При \(n=3\), \(A\sigma_1^2\sigma_2\):
+            \[
+            \operatorname{LM}(A\sigma_1^2\sigma_2)=A\cdot x_1^2\cdot(x_1x_2)=A x_1^3x_2.
+            \]
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 190" role="img" aria-label="Лема 1 за главен едночлен">
+                <rect x="40" y="42" width="230" height="56" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="56" y="76" font-size="12">A σ1^a1 σ2^a2 ... σn^an</text>
+                <rect x="300" y="42" width="220" height="56" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="324" y="76" font-size="12">LM = A x1^* x2^* ... xn^*</text>
+                <line x1="270" y1="70" x2="300" y2="70" stroke="#2c3e50" stroke-width="2.4"></line>
+                <text x="120" y="136" font-size="12">правило: LM на произведение = произведение на LM</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Лема 2: ред на степените в главния едночлен</h2>
+
+        <div class="lemma"><strong>Лема 2.</strong>
+            Ако \(f\) е ненулев симетричен полином и
+            \[
+            \operatorname{LM}(f)=A x_1^{\alpha_1}x_2^{\alpha_2}\cdots x_n^{\alpha_n},
+            \]
+            то
+            \[
+            \alpha_1\ge \alpha_2\ge \cdots\ge \alpha_n.
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство (идея + детайл).</strong>
+            Разменяме \(x_1\) и \(x_2\). Понеже \(f\) е симетричен, полученият полином е същият.
+            Следователно едночленът \(A x_1^{\alpha_2}x_2^{\alpha_1}\cdots x_n^{\alpha_n}\) също участва във \(f\).
+            Той не може да е по-голям от \(\operatorname{LM}(f)\), следователно \(\alpha_2\le\alpha_1\).
+            Повтаряме със \(x_2\leftrightarrow x_3\), после \(x_3\leftrightarrow x_4\), и т.н.
+            Получаваме веригата \(\alpha_1\ge\alpha_2\ge\cdots\ge\alpha_n\).
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            \(f=x_1^2x_2+x_1x_2^2\) е симетричен в две променливи. Главният едночлен е \(x_1^2x_2\),
+            където степените са \(2\ge 1\).
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 190" role="img" aria-label="Лема 2 - степените са намаляващи">
+                <rect x="58" y="44" width="200" height="56" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="86" y="77" font-size="12">x1 ↔ x2</text>
+                <rect x="302" y="44" width="200" height="56" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="336" y="77" font-size="12">α2 ≤ α1</text>
+                <line x1="258" y1="72" x2="302" y2="72" stroke="#2c3e50" stroke-width="2.3"></line>
+                <text x="180" y="136" font-size="12">аналогично: α3 ≤ α2 ≤ ... ≤ α1</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Основна теорема за симетричните полиноми</h2>
+
+        <div class="theorem"><strong>Теорема (Основна).</strong>
+            Нека \(F\) е поле. Всеки симетричен полином
+            \(f(x_1,\dots,x_n)\in F[x_1,\dots,x_n]\) може да се представи във вид
+            \[
+            f(x_1,\dots,x_n)=g(\sigma_1,\sigma_2,\dots,\sigma_n),
+            \]
+            за подходящ \(g\in F[x_1,\dots,x_n]\).
+            Това е <span class="term" data-term="fundamental_theorem_symmetric">основната теорема за симетричните полиноми</span>.
+        </div>
+
+        <div class="proof"><strong>Доказателство (подробно, по лекцията).</strong>
+            Нека \(f\neq 0\),
+            \[
+            \operatorname{LM}(f)=A x_1^{\alpha_1}x_2^{\alpha_2}\cdots x_n^{\alpha_n}.
+            \]
+            По Лема 2: \(\alpha_1\ge\cdots\ge\alpha_n\), затова степените
+            \(\alpha_1-\alpha_2,\alpha_2-\alpha_3,\dots,\alpha_n\) са неотрицателни.
+
+            Построяваме
+            \[
+            \varphi_1=A\sigma_1^{\alpha_1-\alpha_2}\sigma_2^{\alpha_2-\alpha_3}\cdots\sigma_{n-1}^{\alpha_{n-1}-\alpha_n}\sigma_n^{\alpha_n}.
+            \]
+            По Лема 1: \(\operatorname{LM}(\varphi_1)=\operatorname{LM}(f)\).
+            Слагаме \(f_1=f-\varphi_1\). Ако \(f_1=0\), готово.
+            Ако \(f_1\neq 0\), той е симетричен и \(\operatorname{LM}(f_1)&lt;\operatorname{LM}(f)\).
+
+            Повтаряме: за \(f_1\) строим \(\varphi_2\), за \(f_2=f_1-\varphi_2\) строим \(\varphi_3\), ...
+            Получаваме редица
+            \[
+            f_0=f,\ f_1,\ f_2,\dots
+            \]
+            с строго намаляващи главни едночлени.
+
+            Остава да покажем, че процесът спира. Ако не спира, имаме безкрайно много различни
+            главни едночлени. Но по Лема 2 техните степени образуват наредени \(n\)-орки от цели числа,
+            ограничени в краен интервал \([0,\alpha_1]\), т.е. възможностите са краен брой.
+            Противоречие. Значи на някоя стъпка \(f_k=0\), и
+            \[
+            f=\varphi_1+\varphi_2+\cdots+\varphi_k,
+            \]
+            като всяка \(\varphi_i\) е едночлен в \(\sigma_1,\dots,\sigma_n\).
+            Следователно \(f=g(\sigma_1,\dots,\sigma_n)\).
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            За \(n=2\):
+            \[
+            x_1^3+x_2^3=(x_1+x_2)^3-3x_1x_2(x_1+x_2)=\sigma_1^3-3\sigma_1\sigma_2.
+            \]
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 220" role="img" aria-label="Итеративна конструкция в основната теорема">
+                <rect x="30" y="30" width="96" height="42" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="58" y="56" font-size="12">f0=f</text>
+                <rect x="146" y="30" width="96" height="42" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="172" y="56" font-size="12">f1</text>
+                <rect x="262" y="30" width="96" height="42" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="288" y="56" font-size="12">f2</text>
+                <rect x="378" y="30" width="96" height="42" rx="8" fill="#fff3e6" stroke="#e67e22"></rect>
+                <text x="404" y="56" font-size="12">...</text>
+                <rect x="494" y="30" width="36" height="42" rx="8" fill="#ffeef0" stroke="#c0392b"></rect>
+                <text x="505" y="56" font-size="12">0</text>
+
+                <line x1="126" y1="51" x2="146" y2="51" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="242" y1="51" x2="262" y2="51" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="358" y1="51" x2="378" y2="51" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="474" y1="51" x2="494" y2="51" stroke="#2c3e50" stroke-width="2"></line>
+
+                <rect x="62" y="110" width="436" height="72" rx="8" fill="#f8fbff" stroke="#8aa4bf"></rect>
+                <text x="90" y="138" font-size="12">на всяка стъпка: fi = fi-1 - φi</text>
+                <text x="90" y="160" font-size="12">LM(fi) &lt; LM(fi-1), а φi е едночлен от σ1,...,σn</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Следствие за \(\varphi(\alpha_1,\dots,\alpha_n)\)</h2>
+
+        <div class="theorem"><strong>Следствие.</strong>
+            Нека \(f(x)\in F[x]\), \(\deg f=n\ge 1\), и в разширение \(E\ge F\)
+            \[
+            f(x)=A(x-\alpha_1)(x-\alpha_2)\cdots(x-\alpha_n).
+            \]
+            Ако \(\varphi(x_1,\dots,x_n)\in F[x_1,\dots,x_n]\) е симетричен, тогава
+            \[
+            \varphi(\alpha_1,\dots,\alpha_n)\in F.
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            По основната теорема има \(\psi\in F[x_1,\dots,x_n]\), така че
+            \(\varphi=\psi(\sigma_1,\dots,\sigma_n)\).
+            Следователно
+            \[
+            \varphi(\alpha_1,\dots,\alpha_n)=\psi\big(\sigma_1(\alpha),\dots,\sigma_n(\alpha)\big).
+            \]
+            По Виет стойностите \(\sigma_i(\alpha_1,\dots,\alpha_n)\) са рационални изрази в коефициентите на \(f\),
+            следователно принадлежат на \(F\). Коефициентите на \(\psi\) също са от \(F\), затова стойността е в \(F\).
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            Ако \(f\in\mathbb{Q}[x]\) и \(\alpha_i\) са корените му, тогава
+            \(\alpha_1^2+\cdots+\alpha_n^2\in\mathbb{Q}\), защото това е симетричен полином.
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 180" role="img" aria-label="Следствие за стойност на симетричен полином в корени">
+                <rect x="34" y="44" width="228" height="56" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="58" y="77" font-size="12">φ(α1,...,αn)=ψ(σ1,...,σn)</text>
+                <rect x="296" y="44" width="228" height="56" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="370" y="77" font-size="12">∈ F</text>
+                <line x1="262" y1="72" x2="296" y2="72" stroke="#2c3e50" stroke-width="2.4"></line>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Пример с степени на корените</h2>
+
+        <div class="example"><strong>Пример (от лекцията, разписан).</strong>
+            Нека \(f(x)\in\mathbb{R}[x]\), \(\deg f=n\), и \(\alpha_1,\dots,\alpha_n\) са корените в някакво разширение.
+            За всяко \(k\in\mathbb{N}\) полиномът
+            \[
+            x_1^k+x_2^k+\cdots+x_n^k
+            \]
+            е симетричен. Следователно
+            \[
+            \alpha_1^k+\alpha_2^k+\cdots+\alpha_n^k\in\mathbb{R}.
+            \]
+            Ако \(f\in\mathbb{Q}[x]\), тогава същата сума е в \(\mathbb{Q}\).
+        </div>
+
+        <div class="proof"><strong>Обяснение.</strong>
+            Това е директно приложение на следствието от предишния раздел,
+            като вземем \(\varphi(x_1,\dots,x_n)=x_1^k+\cdots+x_n^k\).
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Дискриминанта на полином</h2>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            Нека \(f(x)=a_0+a_1x+\cdots+a_nx^n\in F[x]\), \(a_n\neq 0\), \(n\ge 2\),
+            и в разширение \(E\) има разлагане
+            \[
+            f(x)=A\prod_{i=1}^n(x-\alpha_i).
+            \]
+            <span class="term" data-term="polynomial_discriminant">Дискриминанта</span>:
+            \[
+            D(f)=a_n^{2n-2}\prod_{1\le i&lt;j\le n}(\alpha_i-\alpha_j)^2.
+            \]
+        </div>
+
+        <div class="theorem"><strong>Твърдение.</strong>
+            \(D(f)\in F\) и не зависи от избраното разширение \(E\).
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Полиномът
+            \[
+            h(x_1,\dots,x_n)=a_n^{2n-2}\prod_{i&lt;j}(x_i-x_j)^2
+            \]
+            е симетричен. По следствието от раздел 5,
+            \[
+            D(f)=h(\alpha_1,\dots,\alpha_n)\in F.
+            \]
+            Следователно дефиницията е коректна и не зависи от избора на поле на разлагане.
+        </div>
+
+        <div class="example"><strong>Пример (квадратичен случай).</strong>
+            За \(f(x)=ax^2+bx+c\), \(a\neq 0\):
+            \[
+            D(f)=b^2-4ac.
+            \]
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 180" role="img" aria-label="Дискриминанта през корени">
+                <rect x="44" y="42" width="230" height="56" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="68" y="75" font-size="12">корени αi, разлики αi-αj</text>
+                <rect x="296" y="42" width="220" height="56" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="332" y="75" font-size="12">D(f) = an^(2n-2) Π(αi-αj)^2</text>
+                <line x1="274" y1="70" x2="296" y2="70" stroke="#2c3e50" stroke-width="2.3"></line>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Свойства на дискриминантата</h2>
+
+        <div class="theorem"><strong>Твърдение 1.</strong>
+            За \(\deg f\ge 2\):
+            \[
+            f\text{ има кратен корен }\iff D(f)=0.
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            В произведението за \(D(f)\) участва множител \((\alpha_i-\alpha_j)^2\).
+            Той е 0 точно когато два корена съвпадат, т.е. има кратен корен.
+            Обратно, ако има кратен корен, поне един такъв множител е 0, следователно \(D(f)=0\).
+        </div>
+
+        <div class="theorem"><strong>Твърдение 2.</strong>
+            Ако \(f\in\mathbb{R}[x]\), \(\deg f\ge 2\), и \(D(f)&lt;0\), тогава \(f\) има нереален корен.
+        </div>
+
+        <div class="proof"><strong>Обяснение.</strong>
+            Ако всички корени са реални, тогава всяка разлика \((\alpha_i-\alpha_j)^2\ge 0\), следователно \(D(f)\ge 0\).
+            Контрапозицията дава твърдението.
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            \(x^2+1\): \(D=-4&lt;0\), корени \(\pm i\), нереални.
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 200" role="img" aria-label="Интерпретация на дискриминанта">
+                <rect x="42" y="36" width="220" height="56" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="79" y="70" font-size="12">D(f)=0</text>
+                <text x="66" y="86" font-size="12">има кратен корен</text>
+
+                <rect x="300" y="36" width="220" height="56" rx="8" fill="#fff3e6" stroke="#e67e22"></rect>
+                <text x="336" y="70" font-size="12">D(f)&lt;0 в R[x]</text>
+                <text x="324" y="86" font-size="12">има нереален корен</text>
+
+                <rect x="170" y="122" width="220" height="50" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="206" y="152" font-size="12">D(f)&gt;0: корените са различни</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s9" class="topic-section">
+        <h2>9. Изпитен алгоритъм</h2>
+
+        <div class="definition"><strong>Алгоритъм за представяне.</strong>
+            <ol class="formula-list">
+                <li>Дай дефиниция за симетричен полином и елементарните \(\sigma_1,\dots,\sigma_n\).</li>
+                <li>Формулирай Лема 1 и Лема 2 (ролята на главния едночлен).</li>
+                <li>Изложи основната теорема чрез итерацията \(f_i=f_{i-1}-\varphi_i\).</li>
+                <li>Покажи следствието за \(\varphi(\alpha_1,\dots,\alpha_n)\in F\) с Виет.</li>
+                <li>Дай дефиниция за дискриминанта и докажи, че е елемент на \(F\).</li>
+                <li>Използвай критериите: \(D=0\) за кратен корен и \(D&lt;0\) в \(\mathbb{R}[x]\) за нереален корен.</li>
+            </ol>
+        </div>
+
+        <div class="diagram"><strong>Чертеж (карта на темата).</strong>
+            <svg viewBox="0 0 560 220" role="img" aria-label="Карта на тема 7">
+                <rect x="30" y="30" width="110" height="42" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="58" y="56" font-size="12">σ1,...,σn</text>
+                <rect x="160" y="30" width="110" height="42" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="193" y="56" font-size="12">Леми</text>
+                <rect x="290" y="30" width="110" height="42" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="313" y="56" font-size="12">Теорема</text>
+                <rect x="420" y="30" width="110" height="42" rx="8" fill="#fff3e6" stroke="#e67e22"></rect>
+                <text x="445" y="56" font-size="12">Следствие</text>
+                <line x1="140" y1="51" x2="160" y2="51" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="270" y1="51" x2="290" y2="51" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="400" y1="51" x2="420" y2="51" stroke="#2c3e50" stroke-width="2"></line>
+
+                <rect x="160" y="118" width="240" height="72" rx="8" fill="#ffeef0" stroke="#c0392b"></rect>
+                <text x="193" y="146" font-size="12">дискриминанта D(f)</text>
+                <text x="193" y="168" font-size="12">кратност и реалност на корени</text>
+            </svg>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema6.html">⬅ Предишна тема</a>
+        <a href="tema8.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

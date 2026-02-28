@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 15: Забележителни неравенства</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 15: Забележителни неравенства</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Неравенство на Коши-Буняковски и неравенство между средно аритметично и средно геометрично (СА-СГ). Изисква се поне едно доказателство на всяко неравенство и приложения в екстремални задачи. Примерна задача: радиус на цилиндър с максимален обем, вписан в сфера с даден радиус. Литература: [9].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Основна идея</a></li>
+            <li><a href="#s1">1. Неравенство СА-СГ (Коши)</a></li>
+            <li><a href="#s2">2. Неравенство на Коши-Буняковски (Шварц)</a></li>
+            <li><a href="#s3">3. Решена задача: максимален обем на вписан цилиндър</a></li>
+            <li><a href="#s4">4. Кога кое неравенство използваме</a></li>
+            <li><a href="#s5">5. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Основна идея</h2>
+
+        <div class="definition"><strong>Идея.</strong>
+            Когато имаме задача за максимум/минимум, често не е нужно диференциране.
+            Достатъчно е да преобразуваме израза до форма, към която да приложим
+            стандартно неравенство.
+        </div>
+
+        <div class="lemma"><strong>Ключов принцип за равенство.</strong>
+            При почти всички класически неравенства екстремумът се постига при
+            "баланс" между участващите величини (обикновено равенство или пропорционалност).
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Неравенство СА-СГ (Коши)</h2>
+
+        <div class="theorem"><strong>Теорема (средно аритметично ≥ средно геометрично).</strong>
+            За неотрицателни числа \(a_1,a_2,\dots,a_n\ge0\):
+            \[
+            \frac{a_1+a_2+\cdots+a_n}{n}\ge\sqrt[n]{a_1a_2\cdots a_n}.
+            \]
+            Равенство има тогава и само тогава, когато
+            \[
+            a_1=a_2=\cdots=a_n.
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство за \(n=2\).</strong>
+            Започваме от неотрицателен квадрат:
+            \[
+            (\sqrt{a_1}-\sqrt{a_2})^2\ge0.
+            \]
+            Разкриваме:
+            \[
+            a_1-2\sqrt{a_1a_2}+a_2\ge0.
+            \]
+            Прехвърляме:
+            \[
+            a_1+a_2\ge2\sqrt{a_1a_2}.
+            \]
+            Делим на 2:
+            \[
+            \frac{a_1+a_2}{2}\ge\sqrt{a_1a_2}.
+            \]
+        </div>
+
+        <div class="example"><strong>Приложение при екстремуми.</strong>
+            <ul class="formula-list">
+                <li>При фиксирана сума произведението е максимално при равни числа.</li>
+                <li>При фиксирано произведение сумата е минимална при равни числа.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Неравенство на Коши-Буняковски (Шварц)</h2>
+
+        <div class="theorem"><strong>Теорема.</strong>
+            За произволни реални \(a_1,\dots,a_n\) и \(b_1,\dots,b_n\):
+            \[
+            (a_1b_1+a_2b_2+\cdots+a_nb_n)^2
+            \le
+            (a_1^2+a_2^2+\cdots+a_n^2)(b_1^2+b_2^2+\cdots+b_n^2).
+            \]
+            Равенство има тогава и само тогава, когато редиците са пропорционални:
+            \[
+            (a_1,\dots,a_n)=\lambda(b_1,\dots,b_n).
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство с квадратен трином.</strong>
+            Разглеждаме
+            \[
+            f(x)=\sum_{i=1}^n(a_ix-b_i)^2\ge0.
+            \]
+            След разкриване:
+            \[
+            f(x)=Ax^2-2Bx+C\ge0,
+            \]
+            където
+            \[
+            A=\sum a_i^2,\quad B=\sum a_ib_i,\quad C=\sum b_i^2.
+            \]
+            Понеже триномът е неотрицателен за всяко \(x\), дискриминантата е
+            \(D\le0\):
+            \[
+            (2B)^2-4AC\le0\iff B^2\le AC,
+            \]
+            което дава неравенството.
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Решена задача: максимален обем на вписан цилиндър</h2>
+
+        <div class="task">
+            Да се намери радиусът \(r\) на цилиндър с максимален обем,
+            вписан в сфера с радиус \(R\).
+        </div>
+
+        <div class="proof"><strong>Решение (със СА-СГ, без производни).</strong>
+            Нека \(h\) е височината на цилиндъра. От сечение през оста:
+            \[
+            r^2+\left(\frac h2\right)^2=R^2
+            \quad\Rightarrow\quad
+            r^2=R^2-\frac{h^2}{4}.
+            \]
+            Обемът е
+            \[
+            V=\pi r^2h=\pi\left(R^2-\frac{h^2}{4}\right)h.
+            \]
+            Полагаме
+            \[
+            x=\frac{h^2}{4}\ (x\ge0).
+            \]
+            Тогава
+            \[
+            V^2=\pi^2h^2\left(R^2-\frac{h^2}{4}\right)^2
+            =4\pi^2\,x\,(R^2-x)^2.
+            \]
+            Сега прилагаме СА-СГ за трите неотрицателни числа
+            \(2x,\ R^2-x,\ R^2-x\):
+            \[
+            \sqrt[3]{2x(R^2-x)(R^2-x)}
+            \le
+            \frac{2x+(R^2-x)+(R^2-x)}{3}
+            =\frac{2R^2}{3}.
+            \]
+            Максимумът на произведението се постига при равенство:
+            \[
+            2x=R^2-x
+            \Rightarrow 3x=R^2
+            \Rightarrow x=\frac{R^2}{3}.
+            \]
+            Следователно
+            \[
+            \frac{h^2}{4}=\frac{R^2}{3}.
+            \]
+            Тогава
+            \[
+            r^2=R^2-x=R^2-\frac{R^2}{3}=\frac{2R^2}{3},
+            \]
+            т.е.
+            \[
+            r=R\sqrt{\frac{2}{3}}=\frac{R\sqrt6}{3}.
+            \]
+        </div>
+
+        <div class="theorem"><strong>Отговор.</strong>
+            Радиусът на цилиндъра с максимален обем е
+            \[
+            r=R\sqrt{\frac{2}{3}}.
+            \]
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Кога кое неравенство използваме</h2>
+
+        <div class="example"><strong>Сравнителна таблица.</strong>
+            <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                <tr>
+                    <th style="text-align:left; border-bottom:1px solid #dde6ee; padding:8px;">Неравенство</th>
+                    <th style="text-align:left; border-bottom:1px solid #dde6ee; padding:8px;">Кога е удобно</th>
+                    <th style="text-align:left; border-bottom:1px solid #dde6ee; padding:8px;">Типични задачи</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td style="padding:8px; border-bottom:1px solid #eef2f6;">СА-СГ</td>
+                    <td style="padding:8px; border-bottom:1px solid #eef2f6;">Сума/произведение на положителни променливи</td>
+                    <td style="padding:8px; border-bottom:1px solid #eef2f6;">Максимум на обем, минимум на лице/сума</td>
+                </tr>
+                <tr>
+                    <td style="padding:8px;">Коши-Буняковски</td>
+                    <td style="padding:8px;">Сума от произведения, квадратични форми, линейни ограничения</td>
+                    <td style="padding:8px;">Минимум на \(x^2+y^2\), оценки на скаларни произведения</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Изпитни акценти</h2>
+
+        <div class="definition"><strong>Какво да можеш сигурно.</strong>
+            <ul class="formula-list">
+                <li>Формулировка + условие за равенство при СА-СГ.</li>
+                <li>Формулировка + условие за равенство при Коши-Буняковски.</li>
+                <li>Доказателство на СА-СГ за \(n=2\).</li>
+                <li>Доказателствената идея на Коши-Буняковски чрез \(\sum(a_ix-b_i)^2\).</li>
+                <li>Моделиране на геометрична оптимизационна задача и избор на правилното неравенство.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Чести грешки.</strong>
+            <ul class="formula-list">
+                <li>Прилагане на СА-СГ за отрицателни числа.</li>
+                <li>Пропуск на условието за равенство.</li>
+                <li>Грешно моделиране (например пропуск на връзката \(r^2+(h/2)^2=R^2\)).</li>
+                <li>Смесване на Коши-Буняковски със СА-СГ в неподходящ етап.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema14.html">⬅ Предишна тема</a>
+        <a href="tema16.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

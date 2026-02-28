@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 8: Непрекъснати функции в затворен интервал</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 8: Непрекъснати функции в затворен интервал</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Основни теореми за непрекъснати функции в краен затворен интервал [a,b]: ограниченост и достигане на минимум/максимум (Вайерщрас), теорема за нулата (Болцано), теорема за междинните стойности (Коши), равномерна непрекъснатост (Кантор). Включени примерни задачи по анотацията. Литература: [3], [6], [7].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Координатна система и графична постановка</a></li>
+            <li><a href="#s1">1. Непрекъснатост в точка: основно определение</a></li>
+            <li><a href="#s2">2. Еквивалентни определения: Коши и Хайне</a></li>
+            <li><a href="#s3">3. Локално запазване на знака (Теорема 1)</a></li>
+            <li><a href="#s4">4. Алгебрични свойства и непрекъснатост на съставна функция</a></li>
+            <li><a href="#s5">5. Монотонни функции: едностранни граници и скок</a></li>
+            <li><a href="#s6">6. Характеризация на непрекъсната монотонна функция (Теорема 2)</a></li>
+            <li><a href="#s7">7. Болцано и междинни стойности в [a,b]</a></li>
+            <li><a href="#s8">8. Теорема на Вайерщрас и следствия</a></li>
+            <li><a href="#s9">9. Изпитен алгоритъм</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Координатна система и графична постановка</h2>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            Работим в <span class="term" data-term="coordinate_system_plane">декартова координатна система в равнината</span>.
+            Графиката на функция \(y=f(x)\) е множество от точки \((x,f(x))\).
+            Непрекъснатостта се описва аналитично чрез граници и геометрично чрез "без откъсване" на графиката.
+        </div>
+
+        <div class="lemma"><strong>Лема.</strong>
+            Ако \(f\) е непрекъсната в \(x_0\), то в малка околност на \(x_0\) стойностите на \(f(x)\) са близки до \(f(x_0)\).
+        </div>
+
+        <div class="theorem"><strong>Твърдение.</strong>
+            Координатната постановка позволява еднакво ясно формулиране на локалните (в точка) и глобалните (в интервал) свойства.
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            \(f(x)=x^3-x-\sin x\) е дефинирана за всички \(x\in\mathbb{R}\) и има гладка непрекъсната графика.
+        </div>
+
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 560 210" role="img" aria-label="Графична постановка на непрекъснатост">
+                <line x1="40" y1="160" x2="520" y2="160" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="90" y1="24" x2="90" y2="190" stroke="#2c3e50" stroke-width="2"></line>
+                <path d="M40,180 C120,120 180,130 240,90 C290,60 340,80 400,62 C450,48 490,30 520,24"
+                      fill="none" stroke="#3498db" stroke-width="2.8"></path>
+                <circle cx="300" cy="75" r="4" fill="#e67e22"></circle>
+                <text x="306" y="71" font-size="12">(x0,f(x0))</text>
+                <text x="500" y="176" font-size="12">x</text>
+                <text x="96" y="36" font-size="12">y</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Непрекъснатост в точка: основно определение</h2>
+
+        <div class="definition"><strong>Определение 1.</strong>
+            Функция \(f\), дефинирана в интервал и точка \(x_0\), е
+            <span class="term" data-term="continuity_point">непрекъсната в точка</span> \(x_0\), ако
+            \[
+            \lim_{x\to x_0}f(x)=f(x_0).
+            \]
+            Ако това не е изпълнено - функцията е прекъсната в \(x_0\).
+        </div>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            Функцията е <span class="term" data-term="continuity_interval">непрекъсната в интервал</span>,
+            ако е непрекъсната във всяка точка от интервала.
+        </div>
+
+        <div class="example"><strong>Пример 1 (непрекъсната).</strong>
+            \(f(x)=x^3-x-\sin x\) е непрекъсната в \(\mathbb{R}\), защото е комбинация от непрекъснати функции.
+        </div>
+
+        <div class="example"><strong>Пример 2 (прекъсната в точка).</strong>
+            \[
+            f(x)=\begin{cases}
+            0,&0\le x\le 1,\\
+            1,&1&lt;x\le 2.
+            \end{cases}
+            \]
+            В \(x_0=1\) има скок: \(f(1-0)=0\), \(f(1+0)=1\).
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 210" role="img" aria-label="Пример за скок в x=1">
+                <line x1="40" y1="170" x2="520" y2="170" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="80" y1="30" x2="80" y2="190" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="80" y1="130" x2="300" y2="130" stroke="#3498db" stroke-width="3"></line>
+                <circle cx="300" cy="130" r="4" fill="#3498db"></circle>
+                <line x1="300" y1="90" x2="450" y2="90" stroke="#e67e22" stroke-width="3"></line>
+                <circle cx="300" cy="90" r="4" fill="#fff" stroke="#e67e22" stroke-width="2"></circle>
+                <line x1="300" y1="170" x2="300" y2="50" stroke="#95a5a6" stroke-dasharray="5 4"></line>
+                <text x="292" y="186" font-size="12">1</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Еквивалентни определения: Коши и Хайне</h2>
+
+        <div class="definition"><strong>Определение 2 (Коши).</strong>
+            \(f\) е непрекъсната в \(x_0\), ако за всяко \(\varepsilon&gt;0\) съществува \(\delta&gt;0\), така че
+            \[
+            |x-x_0|&lt;\delta \Rightarrow |f(x)-f(x_0)|&lt;\varepsilon.
+            \]
+            Това е <span class="term" data-term="cauchy_epsilon_delta">\(\varepsilon\)-\(\delta\) условието</span>.
+        </div>
+
+        <div class="definition"><strong>Определение 2 (Хайне).</strong>
+            \(f\) е непрекъсната в \(x_0\), ако за всяка редица \(x_n\to x_0\) е изпълнено
+            \(f(x_n)\to f(x_0)\). Това е <span class="term" data-term="heine_sequential">последователното определение</span>.
+        </div>
+
+        <div class="theorem"><strong>Теорема.</strong>
+            Двете определения са еквивалентни.
+        </div>
+
+        <div class="proof"><strong>Доказателство (идея).</strong>
+            Еквивалентността следва от еквивалентността на определенията за граница на функция:
+            Коши (локално условие с \(\varepsilon\)-\(\delta\)) и Хайне (условие по редици).
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            За \(f(x)=x^2\), \(x_0=2\), редицата \(x_n=2+\frac1n\) дава
+            \(f(x_n)=(2+\frac1n)^2\to 4=f(2)\).
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Локално запазване на знака (Теорема 1)</h2>
+
+        <div class="theorem"><strong>Теорема 1.</strong>
+            Ако \(f\) е непрекъсната в \(x_0\) и \(f(x_0)&gt;0\) (съответно \(f(x_0)&lt;0\)),
+            съществува околност на \(x_0\), в която \(f(x)&gt;\frac{f(x_0)}2\)
+            (съответно \(f(x)&lt;\frac{f(x_0)}2\)).
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            За \(f(x_0)&gt;0\) избираме \(\varepsilon=\frac{f(x_0)}2\).
+            По непрекъснатост (Коши) има \(\delta&gt;0\) с
+            \[
+            |x-x_0|&lt;\delta \Rightarrow |f(x)-f(x_0)|&lt;\frac{f(x_0)}2.
+            \]
+            Оттук
+            \[
+            f(x)&gt;f(x_0)-\frac{f(x_0)}2=\frac{f(x_0)}2&gt;0.
+            \]
+            Случаят \(f(x_0)&lt;0\) е аналогичен.
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            Ако \(f(x_0)=6\), то в достатъчно малка околност имаме \(f(x)&gt;3\).
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Алгебрични свойства и непрекъснатост на съставна функция</h2>
+
+        <div class="theorem"><strong>Свойство 1.</strong>
+            Ако \(f\) и \(g\) са непрекъснати в интервал, тогава \(f\pm g\), \(f\cdot g\)
+            са непрекъснати, а \(\frac{f}{g}\) е непрекъсната там, където \(g\neq 0\).
+        </div>
+
+        <div class="theorem"><strong>Свойство 2 (съставна функция).</strong>
+            Ако \(f\) е непрекъсната в \((a,b)\), \(g\) е непрекъсната върху интервал,
+            съдържащ стойностите на \(f\), тогава
+            \[
+            h(x)=g(f(x))
+            \]
+            е непрекъсната в \((a,b)\).
+        </div>
+
+        <div class="proof"><strong>Доказателство (по Хайне, както в лекцията).</strong>
+            Нека \(x_n\to x_0\). От непрекъснатостта на \(f\): \(f(x_n)\to f(x_0)\).
+            Обозначаваме \(y_n=f(x_n)\), \(y_0=f(x_0)\). От непрекъснатостта на \(g\) в \(y_0\):
+            \(g(y_n)\to g(y_0)\), тоест \(h(x_n)\to h(x_0)\).
+            Следователно \(h\) е непрекъсната.
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            \(f(x)=x^2+1\), \(g(y)=\sin y\). Тогава
+            \(h(x)=\sin(x^2+1)\) е непрекъсната за всички \(x\).
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 170" role="img" aria-label="Непрекъснатост на съставна функция">
+                <rect x="46" y="52" width="140" height="50" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="89" y="82" font-size="12">x</text>
+                <rect x="210" y="52" width="140" height="50" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="266" y="82" font-size="12">f(x)</text>
+                <rect x="374" y="52" width="140" height="50" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="430" y="82" font-size="12">g(f(x))</text>
+                <line x1="186" y1="77" x2="210" y2="77" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="350" y1="77" x2="374" y2="77" stroke="#2c3e50" stroke-width="2"></line>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Монотонни функции: едностранни граници и скок</h2>
+
+        <div class="theorem"><strong>Лема 1.</strong>
+            Ако \(f\) е <span class="term" data-term="monotone_function">монотонна</span> в интервал,
+            тогава във всяка вътрешна точка съществуват
+            <span class="term" data-term="one_sided_limits">едностранни граници</span>
+            \(f(x_0-0)\), \(f(x_0+0)\), както и подходящите гранични стойности към краищата.
+        </div>
+
+        <div class="proof"><strong>Доказателство (идея).</strong>
+            За монотонно растяща функция разглеждаме множеството стойности вляво от \(x_0\).
+            То е ограничено отгоре, следователно има супремум \(M\). Показва се, че
+            \(\lim_{x\to x_0-0}f(x)=M\). Аналогично за другите граници.
+        </div>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            <span class="term" data-term="jump_discontinuity">Скок</span> в \(x_0\):
+            \[
+            J(x_0)=f(x_0+0)-f(x_0-0).
+            \]
+            Монотонна функция е непрекъсната в \(x_0\) тогава и само тогава, когато \(J(x_0)=0\).
+        </div>
+
+        <div class="example"><strong>Пример.</strong>
+            За стъпковата функция от раздел 1 в \(x_0=1\): \(J(1)=1-0=1\neq 0\), значи функцията е прекъсната.
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Характеризация на непрекъсната монотонна функция (Теорема 2)</h2>
+
+        <div class="theorem"><strong>Теорема 2.</strong>
+            Нека \(f\) е монотонна в \((a,b)\). Тогава \(f\) е непрекъсната в \((a,b)\)
+            тогава и само тогава, когато множеството от стойности
+            \[
+            R=\{f(x):x\in(a,b)\}
+            \]
+            е интервал.
+        </div>
+
+        <div class="proof"><strong>Доказателство (схема).</strong>
+            1) Ако \(R\) е интервал, ненулев скок е невъзможен, защото би "прескочил" стойности.
+            Значи функцията е непрекъсната.
+            2) Ако функцията е непрекъсната и монотонна, по свойството за междинни стойности между
+            всяка две стойности се приема всяка междинна, следователно \(R\) е интервал.
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 180" role="img" aria-label="Монотонност и образ интервал">
+                <rect x="42" y="44" width="220" height="56" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="78" y="77" font-size="12">f монотонна + непрекъсната</text>
+                <rect x="296" y="44" width="220" height="56" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="364" y="77" font-size="12">R е интервал</text>
+                <line x1="262" y1="72" x2="296" y2="72" stroke="#2c3e50" stroke-width="2.4"></line>
+                <line x1="296" y1="84" x2="262" y2="84" stroke="#2c3e50" stroke-width="2.4"></line>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Болцано и междинни стойности в [a,b]</h2>
+
+        <div class="theorem"><strong>Теорема 3 (Болцано).</strong>
+            Ако \(f\) е непрекъсната в \([a,b]\) и
+            \[
+            f(a)\cdot f(b)&lt;0,
+            \]
+            тогава съществува \(x_0\in(a,b)\) с \(f(x_0)=0\).
+        </div>
+
+        <div class="proof"><strong>Доказателство (по лекцията, със супремум).</strong>
+            За случай \(f(a)&gt;0\), \(f(b)&lt;0\), разглеждаме
+            \[
+            A=\{x\in[a,b]:f(x)&gt;0\},\quad x_0=\sup A.
+            \]
+            Ако \(f(x_0)&gt;0\), по локално запазване на знака има околност вдясно от \(x_0\), в която \(f&gt;0\),
+            което противоречи на определението на супремум.
+            Ако \(f(x_0)&lt;0\), аналогично получаваме противоречие отляво.
+            Следователно \(f(x_0)=0\).
+        </div>
+
+        <div class="theorem"><strong>Следствие 1 (<span class="term" data-term="intermediate_value_theorem">междинни стойности</span>).</strong>
+            Ако \(f\) е непрекъсната в \([a,b]\), тогава за всяко число \(M\) между \(f(a)\) и \(f(b)\)
+            съществува \(x_0\in[a,b]\) с \(f(x_0)=M\).
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Прилагаме Теорема 3 към \(g(x)=f(x)-M\).
+        </div>
+
+        <div class="theorem"><strong>Следствие 2.</strong>
+            Ако \(f\) е непрекъсната в \([a,b]\), множеството от стойности \(R=\{f(x):x\in[a,b]\}\) е интервал.
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 210" role="img" aria-label="Болцано и междинни стойности">
+                <line x1="40" y1="160" x2="520" y2="160" stroke="#2c3e50" stroke-width="2"></line>
+                <path d="M70,100 C140,70 210,180 290,120 C360,68 420,132 500,92"
+                      fill="none" stroke="#3498db" stroke-width="2.8"></path>
+                <line x1="40" y1="120" x2="520" y2="120" stroke="#e67e22" stroke-width="2" stroke-dasharray="6 4"></line>
+                <circle cx="246" cy="120" r="4" fill="#e67e22"></circle>
+                <text x="252" y="115" font-size="12">f(x0)=M</text>
+                <text x="46" y="176" font-size="12">a</text>
+                <text x="500" y="176" font-size="12">b</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Теорема на Вайерщрас и следствия</h2>
+
+        <div class="theorem"><strong>Теорема 4 (<span class="term" data-term="weierstrass_theorem">Вайерщрас</span>).</strong>
+            Ако функция е дефинирана и непрекъсната в краен затворен интервал \([a,b]\),
+            то тя е ограничена и достига най-голяма и най-малка стойност.
+        </div>
+
+        <div class="proof"><strong>Доказателство (основни стъпки по лекцията).</strong>
+            1) Ограниченост: допускане на противното дава редица \(x_n\in[a,b]\) с \(|f(x_n)|\ge n\).
+            По Болцано-Вайерщрас има сходяща подредица \(x_{n_k}\to x_0\in[a,b]\).
+            От непрекъснатостта \(f(x_{n_k})\to f(x_0)\), следователно е ограничена - противоречие.
+
+            2) Достигане на максимум:
+            \(M=\sup f([a,b])\). Ако \(f(x)&lt;M\) за всяко \(x\), то
+            \(g(x)=\frac1{M-f(x)}\) е непрекъсната в \([a,b]\), значи ограничена,
+            откъдето следва \(f(x)\le M-\frac1C\), противоречие с определението на супремум.
+            Значи има \(x_1\) с \(f(x_1)=M\).
+
+            3) Аналогично за минимум с \(m=\inf f([a,b])\) и
+            \(h(x)=\frac1{f(x)-m}\).
+        </div>
+
+        <div class="theorem"><strong>Следствие 3.</strong>
+            Образът на \([a,b]\) при непрекъсната функция е краен затворен интервал.
+        </div>
+
+        <div class="diagram"><strong>Чертеж.</strong>
+            <svg viewBox="0 0 560 220" role="img" aria-label="Вайерщрас - минимум и максимум">
+                <line x1="40" y1="180" x2="520" y2="180" stroke="#2c3e50" stroke-width="2"></line>
+                <path d="M70,130 C120,40 180,210 250,100 C320,40 390,190 500,80"
+                      fill="none" stroke="#3498db" stroke-width="2.8"></path>
+                <circle cx="120" cy="40" r="4" fill="#2e8b57"></circle>
+                <text x="126" y="36" font-size="12">max</text>
+                <circle cx="185" cy="208" r="4" fill="#c0392b"></circle>
+                <text x="192" y="214" font-size="12">min</text>
+                <line x1="70" y1="180" x2="70" y2="120" stroke="#95a5a6" stroke-dasharray="5 4"></line>
+                <line x1="500" y1="180" x2="500" y2="80" stroke="#95a5a6" stroke-dasharray="5 4"></line>
+                <text x="64" y="196" font-size="12">a</text>
+                <text x="494" y="196" font-size="12">b</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s9" class="topic-section">
+        <h2>9. Изпитен алгоритъм</h2>
+
+        <div class="definition"><strong>Алгоритъм за представяне на темата.</strong>
+            <ol class="formula-list">
+                <li>Започни с дефиницията за непрекъснатост в точка: \(\lim f(x)=f(x_0)\).</li>
+                <li>Дай еквивалентните формулировки на Коши и Хайне.</li>
+                <li>Формулирай локалното запазване на знака.</li>
+                <li>Изброй алгебричните свойства и докажи непрекъснатост на съставна функция.</li>
+                <li>За монотонна функция: едностранни граници, скок, критерий за непрекъснатост.</li>
+                <li>Представи Болцано и междинните стойности.</li>
+                <li>Завърши с Вайерщрас и следствието за образа като затворен интервал.</li>
+            </ol>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema7.html">⬅ Предишна тема</a>
+        <a href="tema9.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

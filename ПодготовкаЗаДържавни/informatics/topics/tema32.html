@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 32: Бази данни и SQL</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 32: Бази данни и SQL</h1>
+
+    <div class="topic-intro">Анотация от конспекта: видове БД, релационен модел, СУБД, връзки, нормализация, SQL типове и CRUD, филтриране/групиране/агрегиране. Литература: [36], [37], [38], [39], [40], [41], [44].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. БД и СУБД</a></li>
+            <li><a href="#s1">1. Релационен модел</a></li>
+            <li><a href="#s2">2. Нормализация</a></li>
+            <li><a href="#s3">3. SQL основи</a></li>
+            <li><a href="#s4">4. CRUD</a></li>
+            <li><a href="#s5">5. Филтриране/групиране</a></li>
+            <li><a href="#s6">6. SQL примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. БД и СУБД</h2>
+        <div class="definition"><strong><span class="term" data-term="database_term">База данни</span>.</strong> Организирано хранилище на данни.</div>
+        <div class="definition"><strong><span class="term" data-term="dbms_term">СУБД</span>.</strong> Софтуер за управление, защита и заявки към БД.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Релационен модел</h2>
+        <div class="definition"><strong>Таблици и ключове.</strong> Първичен ключ (PK), външен ключ (FK), връзки 1:1, 1:N, N:M.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Нормализация</h2>
+        <div class="definition"><strong><span class="term" data-term="normalization_term">Нормализация</span>.</strong> Намалява дублиране и аномалии (1NF, 2NF, 3NF, BCNF).</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. SQL основи</h2>
+        <div class="definition"><strong><span class="term" data-term="sql_term">SQL</span>.</strong> DDL, DML, DCL, TCL команди.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. CRUD</h2>
+        <div class="lemma"><strong>CRUD.</strong> Create, Read, Update, Delete.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Филтриране/групиране</h2>
+        <div class="definition"><strong>SELECT + WHERE + GROUP BY + HAVING + ORDER BY.</strong> Основа за аналитични заявки.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. SQL примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">// Java JDBC sketch
+// Connection c = DriverManager.getConnection("jdbc:sqlite:demo.db");
+// Statement st = c.createStatement();
+// st.executeUpdate("CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT)");
+// st.executeUpdate("INSERT INTO students(name) VALUES('Ana')");
+</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">// C++ SQLite sketch
+// sqlite3* db = nullptr;
+// sqlite3_open("demo.db", &amp;db);
+// sqlite3_exec(db, "CREATE TABLE IF NOT EXISTS students(id INTEGER PRIMARY KEY, name TEXT);", nullptr, nullptr, nullptr);
+// sqlite3_close(db);
+</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> PK/FK, връзки, нормализация, поне един пълен SQL сценарий (DDL + DML + SELECT).</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema31.html">⬅ Предишна тема</a>
+        <a href="tema33.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

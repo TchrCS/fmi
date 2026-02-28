@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 10: Теореми за средните стойности (Рол, Лагранж, Коши)</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 10: Теореми за средните стойности (Рол, Лагранж, Коши)</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Локален екстремум и необходимо условие на Ферма за диференцируема функция. Теореми на Рол, Лагранж и Коши (с доказателства), включително следствието, че при условията на Коши е изпълнено g(b)≠g(a). Извеждане на формулата на Тейлър с остатъчен член във форма на Лагранж. Литература: [3], [6], [7], [8].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Анотация и логика на темата</a></li>
+            <li><a href="#s1">1. Помощни понятия: локален екстремум</a></li>
+            <li><a href="#s2">2. Теореми на Вайерщрас и Ферма</a></li>
+            <li><a href="#s3">3. Теорема на Рол</a></li>
+            <li><a href="#s4">4. Теорема на Лагранж</a></li>
+            <li><a href="#s5">5. Теорема на Коши</a></li>
+            <li><a href="#s6">6. Формула на Тейлър (общ вид)</a></li>
+            <li><a href="#s7">7. Остатъчен член на Лагранж и Коши</a></li>
+            <li><a href="#s8">8. Типова задача от темата (с Рол)</a></li>
+            <li><a href="#s9">9. Изпитен алгоритъм и чести грешки</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Анотация и логика на темата</h2>
+
+        <div class="definition"><strong>Анотация.</strong>
+            Темата включва:
+            <ul class="formula-list">
+                <li>Теорема на Рол с доказателство чрез Вайерщрас и Ферма.</li>
+                <li>Теорема на Лагранж за крайните нараствания.</li>
+                <li>Теорема на Коши като обобщение на Лагранж.</li>
+                <li>Формула на Тейлър с остатък във форма на Лагранж и Коши.</li>
+            </ul>
+        </div>
+
+        <div class="lemma"><strong>Лема (структурна идея).</strong>
+            Доказателствената верига е:
+            \(\text{Вайерщрас} + \text{Ферма} \Rightarrow \text{Рол} \Rightarrow \text{Лагранж} \Rightarrow \text{Коши} \Rightarrow \text{Тейлър}.\)
+            Ако тази последователност е ясна, темата става механично възпроизводима на изпит.
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема на зависимостите).</strong>
+            <svg viewBox="0 0 560 170" role="img" aria-label="Схема на зависимостите между теоремите">
+                <rect x="18" y="58" width="94" height="36" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="34" y="81" font-size="13">Вайерщрас</text>
+
+                <rect x="128" y="58" width="84" height="36" rx="8" fill="#f9f7ff" stroke="#6a5acd"></rect>
+                <text x="151" y="81" font-size="13">Ферма</text>
+
+                <rect x="230" y="58" width="72" height="36" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="248" y="81" font-size="13">Рол</text>
+
+                <rect x="320" y="58" width="92" height="36" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="336" y="81" font-size="13">Лагранж</text>
+
+                <rect x="430" y="58" width="78" height="36" rx="8" fill="#fff3e6" stroke="#e67e22"></rect>
+                <text x="451" y="81" font-size="13">Коши</text>
+
+                <line x1="112" y1="76" x2="128" y2="76" stroke="#7f8c8d" marker-end="url(#arr)"></line>
+                <line x1="212" y1="76" x2="230" y2="76" stroke="#7f8c8d" marker-end="url(#arr)"></line>
+                <line x1="302" y1="76" x2="320" y2="76" stroke="#7f8c8d" marker-end="url(#arr)"></line>
+                <line x1="412" y1="76" x2="430" y2="76" stroke="#7f8c8d" marker-end="url(#arr)"></line>
+
+                <rect x="210" y="118" width="150" height="34" rx="8" fill="#f8fbfd" stroke="#95a5a6"></rect>
+                <text x="242" y="139" font-size="13">Тейлър + остатък</text>
+                <line x1="469" y1="94" x2="332" y2="118" stroke="#7f8c8d" marker-end="url(#arr)"></line>
+
+                <defs>
+                    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                        <polygon points="0 0, 8 3.5, 0 7" fill="#7f8c8d"></polygon>
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Помощни понятия: локален екстремум</h2>
+
+        <div class="definition"><strong>Определение 1.</strong>
+            Нека \(D \subseteq \mathbb{R}\), \(f:D\to\mathbb{R}\), \(a\in D\).
+            <ul class="formula-list">
+                <li>\(f\) има <strong>локален максимум</strong> в \(a\), ако има околност \(U_a\), такава че
+                    \(f(a)\ge f(u)\) за всеки \(u\in U_a\).</li>
+                <li>\(f\) има <strong>локален минимум</strong> в \(a\), ако има околност \(U_a\), такава че
+                    \(f(a)\le f(u)\) за всеки \(u\in U_a\).</li>
+                <li>Локален максимум или минимум наричаме <strong>локален екстремум</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Бърз пример.</strong>
+            \(f(x)=x^2\) има локален минимум в \(x=0\), защото в малка околност на 0 важи
+            \(f(x)=x^2\ge 0=f(0)\).
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Теореми на Вайерщрас и Ферма</h2>
+
+        <div class="theorem"><strong>Теорема 2 (Вайерщрас).</strong>
+            Ако \(f:[a,b]\to\mathbb{R}\) е непрекъсната, то приема минимум и максимум в \([a,b]\).
+        </div>
+
+        <div class="proof"><strong>Доказателствена идея.</strong>
+            Непрекъснат образ на компактен интервал е компактен в \(\mathbb{R}\), следователно
+            е ограничен и затворен, т.е. съдържа \(\inf\) и \(\sup\), които реално се достигат.
+        </div>
+
+        <div class="theorem"><strong>Теорема 3 (Ферма).</strong>
+            Ако \(f\) е диференцируема в точка \(a\) и има локален екстремум в \(a\), тогава
+            \(f'(a)=0\).
+        </div>
+
+        <div class="proof"><strong>Доказателствена идея.</strong>
+            При локален минимум: за малки \(h&gt;0\),
+            \(\frac{f(a+h)-f(a)}{h}\ge 0\); за \(h&lt;0\),
+            \(\frac{f(a+h)-f(a)}{h}\le 0\).
+            Понеже лява и дясна производна съвпадат, получаваме единствено \(f'(a)=0\).
+            За локален максимум е аналогично.
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Теорема на Рол</h2>
+
+        <div class="theorem"><strong>Теорема 4 (Рол).</strong>
+            Нека \(a&lt;b\), \(f:[a,b]\to\mathbb{R}\), като:
+            <ul class="formula-list">
+                <li>\(f\) е непрекъсната в \([a,b]\);</li>
+                <li>\(f\) е диференцируема в \((a,b)\);</li>
+                <li>\(f(a)=f(b)\).</li>
+            </ul>
+            Тогава съществува \(c\in(a,b)\), за което \(f'(c)=0\).
+        </div>
+
+        <div class="proof"><strong>Доказателство (пълен скелет).</strong>
+            По Вайерщрас \(f\) достига минимум и максимум в \([a,b]\).
+            Ако \(f\) е константа, тогава \(f'(x)=0\) за всяко \(x\), готово.
+            Ако не е константа, поне един от екстремумите е вътрешен (не може и двата да са само в краищата,
+            защото \(f(a)=f(b)\)). В тази вътрешна точка по Ферма имаме \(f'(c)=0\).
+        </div>
+
+        <div class="example"><strong>Геометричен смисъл.</strong>
+            Ако краищата на дъгата са на една височина, има поне една вътрешна точка с хоризонтална допирателна.
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Теорема на Лагранж</h2>
+
+        <div class="theorem"><strong>Теорема 5 (Лагранж за крайните нараствания).</strong>
+            Нека \(a&lt;b\), \(f:[a,b]\to\mathbb{R}\), \(f\) е непрекъсната в \([a,b]\)
+            и диференцируема в \((a,b)\).
+            Тогава съществува \(c\in(a,b)\), такова че
+            \[ f'(c)=\frac{f(b)-f(a)}{b-a}. \]
+        </div>
+
+        <div class="proof"><strong>Доказателство чрез Рол.</strong>
+            Дефинираме
+            \[ g(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a). \]
+            Тогава \(g\) е непрекъсната в \([a,b]\), диференцируема в \((a,b)\), и
+            \(g(a)=g(b)\). По Рол има \(c\) с \(g'(c)=0\). Следователно
+            \[ f'(c)-\frac{f(b)-f(a)}{b-a}=0, \]
+            откъдето формулата.
+        </div>
+
+        <div class="example"><strong>Смисъл.</strong>
+            Някъде вътре в интервала моментният наклон съвпада със средния наклон на секущата
+            през краищата \((a,f(a))\) и \((b,f(b))\).
+        </div>
+
+        <div class="example"><strong>Сметнат пример (стъпка по стъпка).</strong>
+            Нека \(f(x)=x^2\) в интервала \([1,3]\). По Лагранж:
+            \[
+            f'(c)=\frac{f(3)-f(1)}{3-1}
+            =\frac{9-1}{2}
+            =4.
+            \]
+            Но \(f'(x)=2x\), значи
+            \[
+            2c=4 \Rightarrow c=2.
+            \]
+            Проверка: \(2\in(1,3)\), следователно всичко е коректно.
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Теорема на Коши</h2>
+
+        <div class="theorem"><strong>Теорема 6 (Коши).</strong>
+            Нека \(a&lt;b\), \(f,g:[a,b]\to\mathbb{R}\), като:
+            <ul class="formula-list">
+                <li>\(f,g\) са непрекъснати в \([a,b]\);</li>
+                <li>\(f,g\) са диференцируеми в \((a,b)\);</li>
+                <li>\(g'(x)\neq 0\) за \(x\in(a,b)\).</li>
+            </ul>
+            Тогава съществува \(c\in(a,b)\), такова че
+            \[ \frac{f'(c)}{g'(c)} = \frac{f(b)-f(a)}{g(b)-g(a)}. \]
+        </div>
+
+        <div class="lemma"><strong>Лема.</strong>
+            От \(g'(x)\neq 0\) в \((a,b)\) следва \(g(a)\neq g(b)\); иначе по Рол за \(g\)
+            би имало точка с \(g'(c)=0\), противоречие.
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Слагаме
+            \[ h(x)=f(x)-\lambda g(x),\quad \lambda=\frac{f(b)-f(a)}{g(b)-g(a)}. \]
+            Тогава \(h\) е непрекъсната в \([a,b]\), диференцируема в \((a,b)\), и
+            \(h(a)=h(b)\). По Рол съществува \(c\) с \(h'(c)=0\), т.е.
+            \[ f'(c)-\lambda g'(c)=0 \Rightarrow \frac{f'(c)}{g'(c)}=\lambda. \]
+        </div>
+
+        <div class="example"><strong>Сметнат пример (Коши).</strong>
+            Вземаме \(f(x)=x^2\), \(g(x)=x\), \([a,b]=[1,3]\).
+            Тогава
+            \[
+            \frac{f(b)-f(a)}{g(b)-g(a)}
+            =
+            \frac{9-1}{3-1}
+            =4.
+            \]
+            Теоремата на Коши дава \(c\in(1,3)\), за което
+            \[
+            \frac{f'(c)}{g'(c)}
+            =
+            \frac{2c}{1}
+            =4
+            \Rightarrow c=2.
+            \]
+            Вижда се, че в този пример резултатът съвпада с този от Лагранж.
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Формула на Тейлър (общ вид)</h2>
+
+        <div class="theorem"><strong>Теорема 7 (Тейлър, локален запис).</strong>
+            Нека \(f\) има производни до ред \(n+1\) в околност на \(\xi\). Тогава
+            \[ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(\xi)}{k!}(x-\xi)^k + R_n(x), \]
+            където \(R_n(x)\to 0\) при \(x\to\xi\).
+        </div>
+
+        <div class="definition"><strong>Тейлъров полином от ред \(n\).</strong>
+            \[ T_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(\xi)}{k!}(x-\xi)^k. \]
+            Разликата \(R_n(x)=f(x)-T_n(x)\) е остатъчен член.
+        </div>
+
+        <div class="proof"><strong>Идея за доказване в курса.</strong>
+            Въвежда се помощна функция
+            \[ \varphi(t)=f(x)-\sum_{k=0}^{n}\frac{f^{(k)}(t)}{k!}(x-t)^k. \]
+            Тогава \(\varphi(x)=0\), \(\varphi(\xi)=R_n(x)\), и
+            \[ \varphi'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n. \]
+            След това с подходящ избор на втора функция \(\psi\) и теоремата на Коши
+            се изразява \(R_n(x)\) в конкретни форми.
+        </div>
+
+        <div class="example"><strong>Тейлър за \(e^x\) около 0 (ясно изчисление).</strong>
+            За \(f(x)=e^x\), \(\xi=0\), \(n=2\):
+            \[
+            f(0)=1,\quad f'(0)=1,\quad f''(0)=1.
+            \]
+            Следователно
+            \[
+            T_2(x)=1+x+\frac{x^2}{2}.
+            \]
+            По Лагранжовия остатък:
+            \[
+            R_2(x)=\frac{f^{(3)}(c)}{3!}x^3=\frac{e^c}{6}x^3,\quad c\in(0,x).
+            \]
+            Значи
+            \[
+            e^x=1+x+\frac{x^2}{2}+\frac{e^c}{6}x^3.
+            \]
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Остатъчен член на Лагранж и Коши</h2>
+
+        <div class="definition"><strong>Форма на Лагранж.</strong>
+            За някое \(c\) между \(x\) и \(\xi\):
+            \[ R_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-\xi)^{n+1}. \]
+        </div>
+
+        <div class="definition"><strong>Форма на Коши.</strong>
+            За някое \(c\) между \(x\) и \(\xi\):
+            \[ R_n(x)=\frac{f^{(n+1)}(c)}{n!}(x-c)^n(x-\xi). \]
+        </div>
+
+        <div class="lemma"><strong>Как се получават формите.</strong>
+            <ul class="formula-list">
+                <li>За Лагранж се избира \(\psi(t)=(x-t)^{n+1}\).</li>
+                <li>За Коши се избира \(\psi(t)=x-t\).</li>
+            </ul>
+            И в двата случая се прилага теоремата на Коши към \(\varphi\) и \(\psi\).
+        </div>
+
+        <div class="example"><strong>Практически смисъл.</strong>
+            Формата на Лагранж е най-удобна за оценка на грешка при числени приближения,
+            защото отделя фактор \(|x-\xi|^{n+1}\).
+        </div>
+
+        <div class="example"><strong>Оценка на грешката (конкретно).</strong>
+            Да апроксимираме \(e^{0.1}\) с \(1+x+\frac{x^2}{2}\) при \(x=0.1\).
+            Имаме
+            \[
+            |R_2(0.1)|
+            =
+            \left|\frac{e^c}{6}(0.1)^3\right|
+            \le
+            \frac{e^{0.1}}{6}\cdot 0.001
+            <0.000185.
+            \]
+            Тоест грешката е под \(1.85\cdot 10^{-4}\), което прави апроксимацията
+            много точна още при втори ред.
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Типова задача от темата (с Рол)</h2>
+
+        <div class="task">
+            Нека \(f(t)=a(1-t)\cos(at)-\sin(at)\), където \(a\in\mathbb{R}\).
+            Да се докаже, че уравнението \(f(t)=0\) има поне един корен в \((0,1)\).
+        </div>
+
+        <div class="proof"><strong>Решение.</strong>
+            1) Вземаме функция
+            \[ F(t)=(1-t)\sin(at). \]
+            2) Диференцираме по правилото за произведение:
+            \[ F'(t)=a(1-t)\cos(at)-\sin(at)=f(t). \]
+            3) Изчисляваме краищата:
+            \[ F(0)=1\cdot\sin(0)=0,\quad F(1)=0\cdot\sin(a)=0. \]
+            4) Проверка на условията за Рол:
+            \(F\) е непрекъсната в \([0,1]\), диференцируема в \((0,1)\), и \(F(0)=F(1)\).
+            5) По Рол съществува \(c\in(0,1)\), такова че
+            \[ F'(c)=0. \]
+            6) Понеже \(F'(c)=f(c)\), получаваме \(f(c)=0\), т.е. уравнението има корен в \((0,1)\).
+        </div>
+    </section>
+
+    <section id="s9" class="topic-section">
+        <h2>9. Изпитен алгоритъм и чести грешки</h2>
+
+        <div class="definition"><strong>Изпитен алгоритъм (кратък).</strong>
+            <ul class="formula-list">
+                <li>Стъпка 1: изпиши точно условията (непрекъснатост в \([a,b]\), диференцируемост в \((a,b)\)).</li>
+                <li>Стъпка 2: избери правилна помощна функция.</li>
+                <li>Стъпка 3: приложи Рол/Лагранж/Коши.</li>
+                <li>Стъпка 4: довърши с алгебрично преобразуване.</li>
+                <li>Стъпка 5: финална проверка, че използваната теорема е приложима.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Чести грешки.</strong>
+            <ul class="formula-list">
+                <li>Пропуск на непрекъснатост на затворения интервал.</li>
+                <li>Смесване на Рол и Лагранж без коректна спомагателна функция.</li>
+                <li>Делене на \(g(b)-g(a)\) в Коши без обосновка, че е ненула.</li>
+                <li>Грешно изписване на остатъчния член при Тейлър.</li>
+            </ul>
+        </div>
+
+        <div class="theorem"><strong>Изпитен минимум за пълен отговор.</strong>
+            Коректен отговор по темата съдържа:
+            (1) формулировки на Рол, Лагранж, Коши;
+            (2) ясна доказателствена схема;
+            (3) формула на Тейлър и поне една форма на остатъка;
+            (4) поне една задача/приложение.
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema9.html">⬅ Предишна тема</a>
+        <a href="tema11.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

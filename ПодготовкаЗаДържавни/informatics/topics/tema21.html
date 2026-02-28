@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 21: Операционни системи – функции, интерфейс, файлова система</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 21: Операционни системи – функции, интерфейс, файлова система</h1>
+
+    <div class="topic-intro">
+        Анотация от конспекта: същност и функции на <span class="term" data-term="operating_system">операционна система</span>, класификация,
+        структурни компоненти (ядро, драйвери, интерфейс), графичен и команден интерфейс, физическа и логическа организация на файлове,
+        йерархична файлова система, операции с файлове/папки, приложни програми. Литература: [17], [18], [19], [20], [22], [25], [32], [33].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Какво е операционна система</a></li>
+            <li><a href="#s1">1. Функции и архитектура на ОС</a></li>
+            <li><a href="#s2">2. Интерфейси: CLI и GUI</a></li>
+            <li><a href="#s3">3. Процеси, нишки, памет, файлова система</a></li>
+            <li><a href="#s4">4. Файлове и директории: практика</a></li>
+            <li><a href="#s5">5. Windows vs Unix/Linux</a></li>
+            <li><a href="#s6">6. Код и командни примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Какво е операционна система</h2>
+        <div class="definition"><strong>Дефиниция.</strong>
+            Операционната система е системен софтуер, който управлява хардуера,
+            осигурява услуги за приложенията и интерфейс към потребителя.
+        </div>
+
+        <div class="lemma"><strong>Основни роли.</strong>
+            <ul class="formula-list">
+                <li>Мениджмънт на процесор и процеси.</li>
+                <li>Управление на памет, файлове и устройства.</li>
+                <li>Сигурност, права на достъп, изолация.</li>
+                <li>Мрежови услуги и системни API.</li>
+            </ul>
+        </div>
+
+        <div class="theorem"><strong>Класификация.</strong>
+            <ul class="formula-list">
+                <li>По брой потребители: single-user / multi-user.</li>
+                <li>По брой задачи: single-tasking / multitasking.</li>
+                <li>По предназначение: desktop, server, mobile, embedded, real-time.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Функции и архитектура на ОС</h2>
+
+        <div class="definition"><strong>Компоненти.</strong>
+            <ul class="formula-list">
+                <li><span class="term" data-term="kernel">Kernel (ядро)</span> – работи в привилегирован режим.</li>
+                <li>Device drivers – слой към хардуера.</li>
+                <li>System libraries и системни повиквания (syscalls).</li>
+                <li>Shell / GUI слой за взаимодействие с потребителя.</li>
+            </ul>
+        </div>
+
+        <div class="theorem"><strong>Ядро: основни подсистеми.</strong>
+            scheduler, memory manager, file system manager, I/O subsystem, network stack.
+        </div>
+
+        <div class="diagram">
+            <strong>Схема: слоеве на ОС.</strong>
+            <svg viewBox="0 0 760 220" role="img" aria-label="Слоеве на ОС">
+                <rect x="120" y="20" width="520" height="40" rx="8" fill="#eef5fb" stroke="#3498db"></rect>
+                <text x="380" y="45" text-anchor="middle" font-size="14">Приложения</text>
+                <rect x="120" y="70" width="520" height="40" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="380" y="95" text-anchor="middle" font-size="14">API / System Libraries</text>
+                <rect x="120" y="120" width="520" height="40" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="380" y="145" text-anchor="middle" font-size="14">Kernel + Drivers</text>
+                <rect x="120" y="170" width="520" height="35" rx="8" fill="#fff3e6" stroke="#e67e22"></rect>
+                <text x="380" y="193" text-anchor="middle" font-size="14">Хардуер</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Интерфейси: CLI и GUI</h2>
+
+        <div class="definition"><strong>CLI (Command Line Interface).</strong>
+            Текстов интерфейс с команди; силен за автоматизация и скриптиране.
+        </div>
+
+        <div class="definition"><strong>GUI (Graphical User Interface).</strong>
+            Графичен интерфейс с прозорци, менюта, икони, pointer.
+        </div>
+
+        <div class="example"><strong>Сравнение.</strong>
+            <ul class="formula-list">
+                <li>CLI: бързина и автоматизация (администратори, DevOps).</li>
+                <li>GUI: по-нисък праг за начинаещи, визуална навигация.</li>
+            </ul>
+        </div>
+
+        <div class="lemma"><strong>Потребителски и системен режим.</strong>
+            Приложенията работят в user mode, kernel в privileged mode. Това е базов механизъм за сигурност.
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Процеси, нишки, памет, файлова система</h2>
+
+        <div class="definition"><strong>Процес и нишка.</strong>
+            <span class="term" data-term="process">Процес</span> е изпълняваща се програма със собствен адресен контекст.
+            <span class="term" data-term="thread">Нишка</span> е поток от изпълнение в рамките на процес.
+        </div>
+
+        <div class="theorem"><strong>Планиране (scheduling).</strong>
+            Scheduler избира кой процес/нишка да ползва CPU според политика (round-robin, priority и др.).
+        </div>
+
+        <div class="definition"><strong>Файлова система.</strong>
+            Логическа структура за съхранение: файлове, директории, метаданни, права.
+            Физически дискът е разделен на сектори/блокове/клъстери.
+        </div>
+
+        <div class="example"><strong>Основни атрибути на файл.</strong>
+            име, разширение, размер, owner/group, права (rwx), timestamps.
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Файлове и директории: практика</h2>
+
+        <div class="definition"><strong>Път до файл.</strong>
+            <ul class="formula-list">
+                <li>Абсолютен път: започва от root (напр. `/home/user/docs/a.txt`).</li>
+                <li>Относителен път: спрямо текущата директория (напр. `./docs/a.txt`).</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Операции.</strong>
+            create, read, write, append, rename, move, copy, delete.
+        </div>
+
+        <div class="example"><strong>Маски (glob patterns).</strong>
+            `*.txt` (всички txt файлове), `data_??.csv` (точно 2 символа), `img_[0-9].png`.
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Windows vs Unix/Linux</h2>
+
+        <div class="theorem"><strong>Ключови разлики.</strong>
+            <ul class="formula-list">
+                <li>Kernel и ecosystem: NT kernel vs Linux kernel/BSD variants.</li>
+                <li>Права и ownership модел: ACL + permissions.</li>
+                <li>Shell култура: PowerShell/CMD vs bash/zsh.</li>
+                <li>Package management: winget/choco vs apt/dnf/pacman.</li>
+            </ul>
+        </div>
+
+        <div class="lemma"><strong>Общи принципи.</strong>
+            Независимо от платформата, концепциите процес/нишка/памет/файлова система са еднакви по същност.
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Код и командни примери</h2>
+
+        <div class="example"><strong>Python: четене на директория и филтриране.</strong></div>
+
+
+        <div class="example"><strong>Linux/macOS shell.</strong></div>
+
+
+        <div class="example"><strong>Windows PowerShell.</strong></div>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">import java.nio.file.*;
+public class FileOps{ public static void main(String[] a) throws Exception { Path p=Path.of("note.txt"); Files.writeString(p,"hello\n"); System.out.println(Files.readString(p).trim()); }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+int main(){ std::ofstream("note.txt")&lt;&lt;"hello\n"; std::ifstream in("note.txt"); std::string s; std::getline(in,s); std::cout&lt;&lt;s&lt;&lt;"\n"; }</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+
+        <div class="definition"><strong>Какво да покриеш задължително.</strong>
+            <ul class="formula-list">
+                <li>Дефиниция и функции на ОС.</li>
+                <li>Kernel, драйвери, системни повиквания, интерфейси.</li>
+                <li>Йерархична файлова система и операции с файлове/папки.</li>
+                <li>Сравнение CLI/GUI + примери.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Чести грешки.</strong>
+            <ul class="formula-list">
+                <li>Смесване на процес и нишка.</li>
+                <li>Неправилно обяснение на права за достъп.</li>
+                <li>Неразличаване на физическа и логическа организация на диска.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema20.html">⬅ Предишна тема</a>
+        <a href="tema22.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 19: Тристенен и многостенен ъгъл</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 19: Тристенен и многостенен ъгъл</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Определения за тристенен и многостенен ъгъл. Формулировка и доказателство на синусова и косинусова теореми за тристенен ъгъл. Решаване на задачи за многостенни ъгли. Литература: [1] и учебниците по математика за средното училище.
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Дефиниции и означения</a></li>
+            <li><a href="#s1">1. Сферичен модел на тристенен ъгъл</a></li>
+            <li><a href="#s2">2. Косинусова теорема за тристенен ъгъл</a></li>
+            <li><a href="#s3">3. Синусова теорема за тристенен ъгъл</a></li>
+            <li><a href="#s4">4. Необходими условия за съществуване</a></li>
+            <li><a href="#s5">5. Многостенен ъгъл</a></li>
+            <li><a href="#s6">6. Решени задачи</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Дефиниции и означения</h2>
+
+        <div class="definition"><strong>Дефиниция (тристенен ъгъл).</strong>
+            Тристенен ъгъл е фигура, образувана от три полуплоскости с обща гранична точка \(O\)
+            (връх), като двойките полуплоскости задават три двустенни ъгъла.
+        </div>
+
+        <div class="definition"><strong>Означения.</strong>
+            Нека ребрените ъгли са \(a,b,c\), а двустенните ъгли срещу тях - \(\alpha,\beta,\gamma\).
+            Връзките между тях са аналогични на сферична тригонометрия.
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Сферичен модел на тристенен ъгъл</h2>
+
+        <div class="definition"><strong>Построение.</strong>
+            С център във върха \(O\) построяваме единична сфера. Трите ръба пресичат сферата
+            в точки \(A,B,C\). Полученият сферичен триъгълник \(ABC\) кодира тристенния ъгъл:
+            страните му са ребрените ъгли \(a,b,c\), а ъглите му са двустенните \(\alpha,\beta,\gamma\).
+        </div>
+
+        <div class="example"><strong>Смисъл.</strong>
+            Вместо пространствена конфигурация решаваме задача в сферичен триъгълник.
+            Това дава синусова и косинусова теорема в готов вид.
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Косинусова теорема за тристенен ъгъл</h2>
+
+        <div class="theorem"><strong>Теорема 1 (косинусова форма).</strong>
+            За тристенен ъгъл е изпълнено:
+            \[
+            \cos a = \cos b\cos c + \sin b\sin c\cos\alpha,
+            \]
+            и циклично:
+            \[
+            \cos b = \cos c\cos a + \sin c\sin a\cos\beta,
+            \]
+            \[
+            \cos c = \cos a\cos b + \sin a\sin b\cos\gamma.
+            \]
+        </div>
+
+        <div class="proof"><strong>Идея на доказателството.</strong>
+            Формулата е косинусова теорема за съответния сферичен триъгълник.
+            Извежда се чрез скаларни произведения на единични вектори по ръбовете
+            или чрез стандартната формула в сферична тригонометрия.
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Синусова теорема за тристенен ъгъл</h2>
+
+        <div class="theorem"><strong>Теорема 2 (синусова форма).</strong>
+            \[
+            \frac{\sin\alpha}{\sin a}=\frac{\sin\beta}{\sin b}=\frac{\sin\gamma}{\sin c}.
+            \]
+        </div>
+
+        <div class="proof"><strong>Идея на доказателството.</strong>
+            Следва от синусовата теорема за сферичен триъгълник \(ABC\),
+            който отговаря на разглеждания тристенен ъгъл.
+        </div>
+
+        <div class="example"><strong>Практическа употреба.</strong>
+            Ако са известни два ребрени ъгъла и един двустенен, чрез косинусова теорема намираме
+            третия ребрен ъгъл, след което синусовата дава останалите двустенни ъгли.
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Необходими условия за съществуване</h2>
+
+        <div class="theorem"><strong>Теорема 3 (неравенства за ребрените ъгли).</strong>
+            За тристенен ъгъл важат неравенства от тип триъгълник:
+            \[
+            a&lt;b+c,\quad b&lt;c+a,\quad c&lt;a+b,
+            \]
+            и
+            \[
+            a+b+c&lt;2\pi.
+            \]
+        </div>
+
+        <div class="proof"><strong>Идея.</strong>
+            Те са еквивалентни на условията за съществуване на сферичен триъгълник
+            с страни \(a,b,c\) върху единична сфера.
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Многостенен ъгъл</h2>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            Многостенен ъгъл е фигура с общ връх \(O\), образувана от краен брой полуплоскости
+            \(\Pi_1,\dots,\Pi_n\). Ръбовете са лъчите на пресичане на съседни стени.
+        </div>
+
+        <div class="example"><strong>Сечение със сфера.</strong>
+            Сечение с единична сфера дава сферичен \(n\)-ъгъл.
+            Задачите за многостенни ъгли често се свеждат до задачи за сферични многоъгълници.
+        </div>
+
+        <div class="definition"><strong>Стратегия.</strong>
+            Разбиваме многостенния ъгъл на тристенни ъгли, прилагаме теоремите за всеки от тях
+            и съгласуваме общите ребра/ъгли.
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Решени задачи</h2>
+
+        <div class="example"><strong>Пример 1.</strong>
+            Дадени са \(b=70^\circ\), \(c=50^\circ\), \(\alpha=60^\circ\).
+            Намерете \(a\).
+            По косинусова теорема:
+            \[
+            \cos a=\cos70^\circ\cos50^\circ+\sin70^\circ\sin50^\circ\cos60^\circ.
+            \]
+            Числено \(\cos a\approx0.5868\), следователно \(a\approx54.1^\circ\).
+        </div>
+
+        <div class="example"><strong>Пример 2.</strong>
+            Известни са \(a=45^\circ\), \(b=60^\circ\), \(\alpha=70^\circ\).
+            От синусова теорема:
+            \[
+            \frac{\sin\beta}{\sin60^\circ}=\frac{\sin70^\circ}{\sin45^\circ}
+            \Rightarrow
+            \sin\beta=\sin60^\circ\cdot\frac{\sin70^\circ}{\sin45^\circ}.
+            \]
+            След числено пресмятане избираме геометрично допустимото решение за \(\beta\).
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+
+        <div class="definition"><strong>Задължително.</strong>
+            <ul class="formula-list">
+                <li>Ясни дефиниции за тристенен и многостенен ъгъл.</li>
+                <li>Формулировка и доказателствена идея на синусова и косинусова теорема.</li>
+                <li>Сферичен модел и практическа употреба при задачи.</li>
+                <li>Поне една числена задача, доведена до краен отговор.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema18.html">⬅ Предишна тема</a>
+        <a href="../theory_list.html">Към списъка с теми ➡</a>
+    </div>
+</div>
+</body>
+</html>

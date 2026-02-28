@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 9: Редици и редове от реални числа</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 9: Редици и редове от реални числа</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Дефиниция за граница на числова редица и доказване на основните свойства на сходящите редици. Дефиниции за сходящ и абсолютно сходящ ред. Доказване, че всяка монотонно растяща и ограничена отгоре редица е сходяща. Приложение към редове с неотрицателни членове и принцип за сравнение. Доказване, че всеки абсолютно сходящ ред е сходящ. Литература: [3], [6], [7].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Основни дефиниции</a></li>
+            <li><a href="#s1">1. Свойства на сходящите редици</a></li>
+            <li><a href="#s2">2. Монотонни и ограничени редици</a></li>
+            <li><a href="#s3">3. Безкрайни редове и частични суми</a></li>
+            <li><a href="#s4">4. Редове с неотрицателни членове и сравнение</a></li>
+            <li><a href="#s5">5. Абсолютна и условна сходимост</a></li>
+            <li><a href="#s6">6. Подробни решени примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти и чести грешки</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Основни дефиниции</h2>
+
+        <div class="definition"><strong>Дефиниция (граница на редица).</strong>
+            Нека \((a_n)_{n\ge 1}\) е числова редица и \(a\in\mathbb{R}\).
+            Казваме, че \(a_n\to a\), ако
+            \[
+            (\forall \varepsilon&gt;0)(\exists N\in\mathbb{N})(\forall n\ge N): |a_n-a|&lt;\varepsilon.
+            \]
+        </div>
+
+        <div class="definition"><strong>Еквивалентна форма.</strong>
+            \(a_n\to a\) тогава и само тогава, когато за всяка околност \(U(a)\) всички достатъчно големи членове
+            на редицата попадат в \(U(a)\).
+        </div>
+
+        <div class="definition"><strong>Дефиниция (ред и частични суми).</strong>
+            На безкрайния ред
+            \[
+            \sum_{n=1}^{\infty} u_n
+            \]
+            съпоставяме частичните суми
+            \[
+            s_n=u_1+u_2+\cdots+u_n.
+            \]
+            Редът е <em>сходящ</em>, ако \((s_n)\) е сходяща редица.
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Свойства на сходящите редици</h2>
+
+        <div class="theorem"><strong>Теорема 1 (алгебра на граници).</strong>
+            Ако \(a_n\to a\) и \(b_n\to b\), то:
+            <ul class="formula-list">
+                <li>\(a_n\pm b_n\to a\pm b\);</li>
+                <li>\(a_n b_n\to ab\);</li>
+                <li>ако \(b\ne 0\) и \(b_n\ne 0\) за големи \(n\), тогава \(\frac{a_n}{b_n}\to\frac{a}{b}\).</li>
+            </ul>
+        </div>
+
+        <div class="proof"><strong>Доказателство (накратко за сумата).</strong>
+            \[
+            |(a_n+b_n)-(a+b)|\le |a_n-a|+|b_n-b|.
+            \]
+            За \(\varepsilon&gt;0\) избираме \(N_1,N_2\) с \(|a_n-a|&lt;\varepsilon/2\), \(|b_n-b|&lt;\varepsilon/2\)
+            за \(n\ge N_1,N_2\). За \(n\ge\max\{N_1,N_2\}\) получаваме търсеното.
+            Произведението и частното се доказват чрез стандартни оценки.
+        </div>
+
+        <div class="theorem"><strong>Теорема 2 (преминаване към неравенство).</strong>
+            Ако \(a_n\le b_n\) за всяко \(n\), \(a_n\to a\), \(b_n\to b\), тогава \(a\le b\).
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Ако \(a&gt;b\), слагаме \(\varepsilon=(a-b)/3\). За големи \(n\):
+            \(a_n&gt;a-\varepsilon\), \(b_n&lt;b+\varepsilon\), откъдето
+            \(a_n&gt;b_n\) - противоречие с \(a_n\le b_n\).
+        </div>
+
+        <div class="theorem"><strong>Теорема 3 (единственост на границата).</strong>
+            Сходящата редица има единствена граница.
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Монотонни и ограничени редици</h2>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            \((a_n)\) е монотонно растяща, ако \(a_n\le a_{n+1}\) за всяко \(n\).
+            Аналогично - монотонно намаляваща.
+        </div>
+
+        <div class="theorem"><strong>Теорема 4 (монотонна теорема).</strong>
+            Всяка монотонно растяща и ограничена отгоре редица е сходяща.
+            Границата е \(\sup\{a_n:n\in\mathbb N\}\).
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Нека \(s=\sup\{a_n\}\). За всяко \(\varepsilon&gt;0\), по дефиниция на супремум,
+            има \(N\) с \(a_N&gt;s-\varepsilon\). Понеже редицата е растяща,
+            за \(n\ge N\): \(s-\varepsilon&lt;a_N\le a_n\le s\), т.е. \(|a_n-s|&lt;\varepsilon\).
+            Следователно \(a_n\to s\).
+        </div>
+
+        <div class="example"><strong>Следствие.</strong>
+            Всяка монотонно намаляваща и ограничена отдолу редица е сходяща.
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Безкрайни редове и частични суми</h2>
+
+        <div class="definition"><strong>Критерий на Коши за редове.</strong>
+            Редът \(\sum u_n\) е сходящ тогава и само тогава, когато
+            \[
+            (\forall\varepsilon&gt;0)(\exists N)(\forall m&gt;n\ge N): |u_{n+1}+\cdots+u_m|&lt;\varepsilon.
+            \]
+        </div>
+
+        <div class="definition"><strong>Необходимо условие за сходимост.</strong>
+            Ако \(\sum u_n\) е сходящ, то \(u_n\to 0\).
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            \(u_n=s_n-s_{n-1}\), а \(s_n\to s\), \(s_{n-1}\to s\), следователно \(u_n\to 0\).
+        </div>
+
+        <div class="example"><strong>Важно.</strong>
+            \(u_n\to 0\) е само необходимо, но не достатъчно условие.
+            Хармоничният ред \(\sum\frac1n\) е класически контрапример.
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Редове с неотрицателни членове и сравнение</h2>
+
+        <div class="theorem"><strong>Теорема 5.</strong>
+            Ако \(u_n\ge 0\), тогава редът \(\sum u_n\) е сходящ тогава и само тогава,
+            когато редицата на частичните суми \(s_n\) е ограничена отгоре.
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Понеже \(u_n\ge 0\), \(s_n\) е монотонно растяща.
+            Ако е ограничена отгоре, по Теорема 4 е сходяща, следователно редът е сходящ.
+            Обратно, ако редът е сходящ, \(s_n\to s\), значи \(s_n\le s+1\) за големи \(n\),
+            а за крайния брой останали индекси вземаме максимум.
+        </div>
+
+        <div class="theorem"><strong>Принцип за сравнение.</strong>
+            Нека \(0\le a_n\le b_n\) за всички \(n\).
+            Ако \(\sum b_n\) е сходящ, то \(\sum a_n\) също е сходящ.
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Частичните суми удовлетворяват \(0\le \sum_{k=1}^n a_k\le\sum_{k=1}^n b_k\).
+            Дясната страна е ограничена (защото \(\sum b_n\) сходи), значи лявата е ограничена.
+            Прилагаме Теорема 5.
+        </div>
+
+        <div class="example"><strong>Сравнение по предел (често използвано).</strong>
+            Ако \(a_n,b_n&gt;0\) и \(\lim\frac{a_n}{b_n}=c\in(0,\infty)\),
+            то \(\sum a_n\) и \(\sum b_n\) са едновременно сходящи или разходящи.
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Абсолютна и условна сходимост</h2>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            Редът \(\sum u_n\) е <em>абсолютно сходящ</em>, ако редът \(\sum |u_n|\) е сходящ.
+        </div>
+
+        <div class="theorem"><strong>Теорема 6.</strong>
+            Всеки абсолютно сходящ ред е сходящ.
+        </div>
+
+        <div class="proof"><strong>Доказателство (чрез критерий на Коши).</strong>
+            Ако \(\sum |u_n|\) е сходящ, то за всяко \(\varepsilon&gt;0\) има \(N\), че
+            \[
+            |u_{n+1}|+\cdots+|u_m|&lt;\varepsilon\quad (m&gt;n\ge N).
+            \]
+            От неравенството на триъгълника:
+            \[
+            |u_{n+1}+\cdots+u_m|\le |u_{n+1}|+\cdots+|u_m|&lt;\varepsilon.
+            \]
+            Следователно \(\sum u_n\) удовлетворява критерия на Коши и е сходящ.
+        </div>
+
+        <div class="example"><strong>Бележка.</strong>
+            Обратното не е вярно: редът \(\sum(-1)^{n+1}\frac1n\) е сходящ,
+            но не е абсолютно сходящ, защото \(\sum\frac1n\) е разходящ.
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Подробни решени примери</h2>
+
+        <div class="example"><strong>Пример 1: \(\sum\frac1{n(n+1)}\).</strong>
+            Разлагаме:
+            \[
+            \frac1{n(n+1)}=\frac1n-\frac1{n+1}.
+            \]
+            Частичните суми:
+            \[
+            s_n=\sum_{k=1}^{n}\left(\frac1k-\frac1{k+1}\right)=1-\frac1{n+1}.
+            \]
+            \(s_n\to 1\), значи редът е сходящ и сумата е 1.
+        </div>
+
+        <div class="example"><strong>Пример 2: \(\sum\frac1{n^2+1}\).</strong>
+            За \(n\ge 1\): \(0&lt;\frac1{n^2+1}\le\frac1{n^2}\).
+            Понеже \(\sum\frac1{n^2}\) е сходящ, по сравнение
+            \(\sum\frac1{n^2+1}\) е сходящ.
+        </div>
+
+        <div class="example"><strong>Пример 3: \(\sum (-1)^{n+1}\frac1n\).</strong>
+            Редът е сходящ (критерий на Лайбниц), но не абсолютно сходящ,
+            защото \(\sum|(-1)^{n+1}\frac1n|=\sum\frac1n\) е разходящ.
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти и чести грешки</h2>
+
+        <div class="definition"><strong>Минимум за пълен устен отговор.</strong>
+            <ul class="formula-list">
+                <li>Дефиниция за граница на редица и алгебра на граници.</li>
+                <li>Монотонна теорема с доказателство чрез супремум.</li>
+                <li>Дефиниция за ред, частични суми, необходимо условие \(u_n\to 0\).</li>
+                <li>Сходимост за редове с \(u_n\ge 0\) и принцип за сравнение.</li>
+                <li>Дефиниция за абсолютна сходимост и доказателство, че абсолютна сходимост влече сходимост.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Чести грешки.</strong>
+            <ul class="formula-list">
+                <li>Използване на \(u_n\to 0\) като достатъчно условие за сходимост на ред.</li>
+                <li>Пропускане на неотрицателност в принципа за сравнение.</li>
+                <li>Смесване на ред и редица (\(u_n\) срещу \(s_n\)).</li>
+                <li>Липса на обосновка защо сравняващият ред е сходящ.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema8.html">⬅ Предишна тема</a>
+        <a href="tema10.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 30: Графи – представяне, обхождане и алгоритми</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 30: Графи – представяне, обхождане и алгоритми</h1>
+
+    <div class="topic-intro">Анотация от конспекта: структура граф, представяне, DFS/BFS, минимален път (Dijkstra), максимален подграф без цикъл (MST), свързани компоненти. Литература: [26], [27], [29].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Граф основи</a></li>
+            <li><a href="#s1">1. Представяне</a></li>
+            <li><a href="#s2">2. DFS и BFS</a></li>
+            <li><a href="#s3">3. Най-кратък път</a></li>
+            <li><a href="#s4">4. Минимално покриващо дърво</a></li>
+            <li><a href="#s5">5. Свързани компоненти</a></li>
+            <li><a href="#s6">6. Кодови примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Граф основи</h2>
+        <div class="definition"><strong><span class="term" data-term="graph_term">Граф</span>.</strong> Множество върхове V и ребра E.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Представяне</h2>
+        <div class="definition"><strong>Матрица на съседство.</strong> O(V^2) памет.</div>
+        <div class="definition"><strong>Списък на съседство.</strong> O(V+E) памет, предпочитан за разредени графи.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. DFS и BFS</h2>
+        <div class="lemma"><strong>DFS.</strong> Търси в дълбочина, полезен за цикли и топологично сортиране.</div>
+        <div class="lemma"><strong>BFS.</strong> Намира най-кратък път в невзвесен граф.</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Най-кратък път</h2>
+        <div class="definition"><strong><span class="term" data-term="dijkstra_term">Алгоритъм на Dijkstra</span>.</strong> Най-кратък път от източник при неотрицателни тегла.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Минимално покриващо дърво</h2>
+        <div class="definition"><strong>MST.</strong> Подграф без цикли с минимална сумарна тежест (Kruskal/Prim).</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Свързани компоненти</h2>
+        <div class="example"><strong>Компоненти.</strong> Повтаряме DFS/BFS от непосетени върхове и броим стартиранията.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">import java.util.*;
+class GraphBfs{ static Set&lt;Integer&gt; bfs(Map&lt;Integer,List&lt;Integer&gt;&gt; g,int s){ Queue&lt;Integer&gt; q=new ArrayDeque&lt;&gt;(); Set&lt;Integer&gt; seen=new HashSet&lt;&gt;(); q.add(s); seen.add(s); while(!q.isEmpty()){ int v=q.remove(); for(int nb:g.getOrDefault(v,List.of())) if(seen.add(nb)) q.add(nb);} return seen; }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;queue&gt;
+#include &lt;vector&gt;
+std::vector&lt;int&gt; bfs(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; g,int s){ std::vector&lt;int&gt; seen(g.size(),0); std::queue&lt;int&gt; q; q.push(s); seen[s]=1; while(!q.empty()){ int v=q.front(); q.pop(); for(int nb:g[v]) if(!seen[nb]){seen[nb]=1; q.push(nb);} } return seen; }</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Представяне + DFS/BFS + Dijkstra идея + MST идея.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema29.html">⬅ Предишна тема</a>
+        <a href="tema31.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

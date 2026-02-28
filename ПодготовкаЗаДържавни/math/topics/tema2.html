@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 2: Уравнения на права и равнина в пространството</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 2: Уравнения на права и равнина в пространството</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Векторно-параметрично уравнение на равнина. Координатни (скаларни) параметрични уравнения на равнина в пространството. Теорема за общо уравнение на равнина. Взаимни положения между две равнини. Нормално уравнение на равнина. Разстояние от точка до равнина. Полупространства. Уравнения на права в пространството. Литература: [16].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. <span class="term" data-term="affine_coordinate_system">Координатна система</span> в \(\mathbb R^3\)</a></li>
+            <li><a href="#s1">1. <span class="term" data-term="vector_parametric_plane">Векторно-параметрично уравнение</span> на равнина</a></li>
+            <li><a href="#s2">2. <span class="term" data-term="scalar_parametric_plane">Скаларни параметрични уравнения</span> на равнина</a></li>
+            <li><a href="#s3">3. <span class="term" data-term="general_plane_equation">Общо уравнение</span> на равнина</a></li>
+            <li><a href="#s4">4. Взаимни положения между две равнини</a></li>
+            <li><a href="#s5">5. <span class="term" data-term="normal_plane_equation">Нормално уравнение</span> на равнина</a></li>
+            <li><a href="#s6">6. <span class="term" data-term="point_plane_distance">Разстояние от точка до равнина</span></a></li>
+            <li><a href="#s7">7. <span class="term" data-term="half_space">Полупространства</span></a></li>
+            <li><a href="#s8">8. Уравнения на <span class="term" data-term="space_line">права в пространството</span></a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Координатна система в пространството</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> В пространството \(\mathbb R^3\) фиксираме <span class="term" data-term="affine_coordinate_system">афинна координатна система</span>
+            \((O,\vec e_1,\vec e_2,\vec e_3)\). В декартовия случай базисът е ортонормиран и осите са взаимно перпендикулярни.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Всяка точка \(M\) има единствено представяне
+            \[
+            \overrightarrow{OM}=x\vec e_1+y\vec e_2+z\vec e_3,
+            \]
+            т.е. единствени координати \(M(x,y,z)\).
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема (работна постановка).</strong> Линейните уравнения на прави и равнини са афинни обекти,
+            а формули за ъгли и разстояния използват декартова (евклидова) специализация.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Афинната структура е достатъчна за линейна зависимост, колинеарност и копланарност,
+            защото те се изразяват чрез линейни комбинации и рангове. За разстояние и ъгъл е нужна норма,
+            която идва от скаларното произведение в ортонормиран базис:
+            \[
+            \|\vec u\|=\sqrt{\vec u\cdot\vec u},\qquad
+            \cos\varphi=\frac{\vec u\cdot\vec v}{\|\vec u\|\,\|\vec v\|}.
+            \]
+            Следователно в задачите ще използваме едни и същи координати, но при метрични величини
+            приемаме декартова интерпретация.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> Точка \(A(2,-1,3)\) означава
+            \(\overrightarrow{OA}=2\vec e_1-\vec e_2+3\vec e_3\).
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 260" role="img" aria-label="Координатна система в пространството">
+                <line x1="70" y1="200" x2="480" y2="200" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="120" y1="240" x2="120" y2="30" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="120" y1="200" x2="45" y2="130" stroke="#2c3e50" stroke-width="2"></line>
+                <text x="485" y="205" font-size="13">x</text>
+                <text x="125" y="35" font-size="13">z</text>
+                <text x="28" y="128" font-size="13">y</text>
+                <circle cx="120" cy="200" r="4" fill="#2c3e50"></circle>
+                <text x="128" y="196" font-size="13">O</text>
+                <circle cx="220" cy="130" r="4" fill="#e67e22"></circle>
+                <text x="228" y="126" font-size="13">A(2,-1,3)</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Векторно-параметрично уравнение на равнина</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Нека е дадена точка \(M_0\) и два неколинеарни вектора
+            \(\vec a,\vec b\). Те определят <span class="term" data-term="plane">равнина</span>.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Точка \(M\) лежи в равнината тогава и само тогава, когато
+            \[
+            \overrightarrow{M_0M}=\lambda\vec a+\mu\vec b,
+            \qquad \lambda,\mu\in\mathbb R.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> <span class="term" data-term="vector_parametric_plane">Векторно-параметричното уравнение</span> на равнина е
+            \[
+            \vec r=\vec r_0+\lambda\vec a+\mu\vec b,
+            \qquad \lambda,\mu\in\mathbb R.
+            \]
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нека \(\Pi\) е равнината през \(M_0\), породена от \(\vec a,\vec b\).
+            По дефиниция всяка посока в \(\Pi\) е линейна комбинация на \(\vec a,\vec b\), т.е.
+            \[
+            \overrightarrow{M_0M}=\lambda\vec a+\mu\vec b.
+            \]
+            Добавяме \(\vec r_0=\overrightarrow{OM_0}\) към двете страни:
+            \[
+            \vec r=\overrightarrow{OM}=\vec r_0+\lambda\vec a+\mu\vec b.
+            \]
+            Обратно, всяка точка от този вид се получава от \(M_0\) с преместване по вектори,
+            лежащи в \(\Pi\), следователно принадлежи на равнината.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> През \(M_0(1,0,2)\), \(\vec a=(1,2,0)\), \(\vec b=(0,1,3)\):
+            \[
+            \vec r=(1,0,2)+\lambda(1,2,0)+\mu(0,1,3).
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 260" role="img" aria-label="Равнина с два направляващи вектора">
+                <polygon points="90,190 340,210 470,120 220,95" fill="#eaf6ff" stroke="#3498db" stroke-width="2"></polygon>
+                <circle cx="220" cy="160" r="4" fill="#2c3e50"></circle>
+                <text x="228" y="156" font-size="13">M₀</text>
+                <line x1="220" y1="160" x2="300" y2="175" stroke="#2c3e50" stroke-width="2.5"></line>
+                <line x1="220" y1="160" x2="255" y2="118" stroke="#2c3e50" stroke-width="2.5"></line>
+                <text x="304" y="178" font-size="13">a</text>
+                <text x="260" y="114" font-size="13">b</text>
+                <circle cx="285" cy="142" r="4" fill="#e67e22"></circle>
+                <text x="293" y="138" font-size="13">M</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Координатни (скаларни) параметрични уравнения на равнина</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Ако
+            \(\vec a=(a_1,a_2,a_3)\), \(\vec b=(b_1,b_2,b_3)\), \(M_0(x_0,y_0,z_0)\),
+            тогава векторната форма се разписва по координати.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> От
+            \(\vec r=\vec r_0+\lambda\vec a+\mu\vec b\) следва системата
+            \[
+            \begin{cases}
+            x=x_0+\lambda a_1+\mu b_1,\\
+            y=y_0+\lambda a_2+\mu b_2,\\
+            z=z_0+\lambda a_3+\mu b_3.
+            \end{cases}
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> Това са <span class="term" data-term="scalar_parametric_plane">координатните параметрични уравнения</span>
+            на равнината в пространството.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Сравняваме компонентите на векторите в уравнението:
+            \[
+            (x,y,z)=(x_0,y_0,z_0)+\lambda(a_1,a_2,a_3)+\mu(b_1,b_2,b_3).
+            \]
+            Събирайки по координати, получаваме трите равенства. Обратно, ако те са изпълнени,
+            точката има точно вида \(\vec r_0+\lambda\vec a+\mu\vec b\), следователно лежи в равнината.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> За предишните данни:
+            \[
+            \begin{cases}
+            x=1+\lambda,\\
+            y=2\lambda+\mu,\\
+            z=2+3\mu.
+            \end{cases}
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Параметрични координати на равнина">
+                <rect x="70" y="40" width="380" height="140" rx="10" fill="#f8fbfd" stroke="#b6c8d8"></rect>
+                <text x="95" y="80" font-size="15">x = x₀ + λa₁ + μb₁</text>
+                <text x="95" y="115" font-size="15">y = y₀ + λa₂ + μb₂</text>
+                <text x="95" y="150" font-size="15">z = z₀ + λa₃ + μb₃</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Теорема за общо уравнение на равнина</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Вектор \(\vec n=(A,B,C)\\neq(0,0,0)\) се нарича <span class="term" data-term="plane_normal_vector">нормален вектор</span>
+            на равнина.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Ако \(M_0(x_0,y_0,z_0)\\in\Pi\) и \(\vec n=(A,B,C)\) е нормала, то за
+            всяка \(M(x,y,z)\\in\Pi\):
+            \[
+            A(x-x_0)+B(y-y_0)+C(z-z_0)=0.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> Всяка равнина има <span class="term" data-term="general_plane_equation">общо уравнение</span>
+            \[
+            Ax+By+Cz+D=0,
+            \]
+            където \(A^2+B^2+C^2>0\), и обратно всяко такова уравнение задава равнина.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> От лемата:
+            \[
+            A(x-x_0)+B(y-y_0)+C(z-z_0)=0
+            \]
+            \[
+            \Longleftrightarrow Ax+By+Cz+(-Ax_0-By_0-Cz_0)=0.
+            \]
+            Полагаме \(D=-Ax_0-By_0-Cz_0\) и получаваме общото уравнение.
+            Обратно, ако е дадено \(Ax+By+Cz+D=0\) с ненулева тройка \((A,B,C)\),
+            множеството решения е афинно подпространство от размерност 2, т.е. равнина,
+            а \((A,B,C)\) е нормален вектор към нея.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> През \(M_0(1,-1,2)\) с нормала \(\vec n=(2,1,-3)\):
+            \[
+            2(x-1)+(y+1)-3(z-2)=0
+            \Longrightarrow 2x+y-3z+5=0.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 240" role="img" aria-label="Равнина и нормален вектор">
+                <polygon points="70,170 320,200 450,110 200,80" fill="#f0f7ff" stroke="#3498db" stroke-width="2"></polygon>
+                <circle cx="250" cy="145" r="4" fill="#2c3e50"></circle>
+                <line x1="250" y1="145" x2="250" y2="70" stroke="#2c3e50" stroke-width="2.5"></line>
+                <text x="258" y="74" font-size="13">n(A,B,C)</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Взаимни положения между две равнини</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Нека
+            \[
+            \Pi_1:A_1x+B_1y+C_1z+D_1=0,
+            \qquad
+            \Pi_2:A_2x+B_2y+C_2z+D_2=0.
+            \]
+            Нормалите са \(\vec n_1=(A_1,B_1,C_1)\), \(\vec n_2=(A_2,B_2,C_2)\).
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> \(\Pi_1\parallel\Pi_2\\iff \vec n_1\) и \(\vec n_2\) са колинеарни.
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема (критерии).</strong>
+            <ul class="formula-list">
+                <li>Пресичащи се по права: \(\frac{A_1}{A_2},\frac{B_1}{B_2},\frac{C_1}{C_2}\) не са едновременно равни.</li>
+                <li>Успоредни различни: \(\frac{A_1}{A_2}=\frac{B_1}{B_2}=\frac{C_1}{C_2}\), но \(\frac{D_1}{D_2}\) е различно.</li>
+                <li>Съвпадащи: \(\frac{A_1}{A_2}=\frac{B_1}{B_2}=\frac{C_1}{C_2}=\frac{D_1}{D_2}.\)</li>
+            </ul>
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нормалният вектор определя ориентацията на равнината.
+            Ако нормалите не са колинеарни, равнините не могат да са успоредни и се пресичат по права.
+            Ако нормалите са колинеарни, равнините са успоредни; дали съвпадат се решава от свободните членове.
+            При пропорционалност на всички четири коефициента получаваме едно и също уравнение до множител,
+            т.е. една и съща равнина.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> \(\Pi_1:x+y+z-1=0\), \(\Pi_2:2x+2y+2z+3=0\).
+            Нормалите са колинеарни, но \(\frac{-1}{3}\neq\frac{1}{2}\), следователно равнините са успоредни различни.
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 240" role="img" aria-label="Взаимни положения на две равнини">
+                <polygon points="70,165 290,195 430,120 210,90" fill="#eaf6ff" stroke="#3498db" stroke-width="2"></polygon>
+                <polygon points="100,200 320,230 460,155 240,125" fill="#fff3e6" stroke="#e67e22" stroke-width="2"></polygon>
+                <text x="88" y="82" font-size="13">Π₁</text>
+                <text x="116" y="220" font-size="13">Π₂</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Нормално уравнение на равнина</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> <span class="term" data-term="normal_plane_equation">Нормално уравнение</span> на равнина е
+            \[
+            x\cos\alpha+y\cos\beta+z\cos\gamma-p=0,
+            \]
+            където \((\cos\alpha,\cos\beta,\cos\gamma)\) са посочни косинуси на единичната нормала,
+            а \(p\ge0\) е разстоянието от началото до равнината.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Ако \(Ax+By+Cz+D=0\), то след деление на \(\sqrt{A^2+B^2+C^2}\)
+            се получава нормализирана форма.
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> Всяка равнина с ненулев нормален вектор може да се приведе до нормално уравнение.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нека
+            \[
+            Ax+By+Cz+D=0,
+            \qquad \rho=\sqrt{A^2+B^2+C^2}>0.
+            \]
+            Делим на \(\rho\):
+            \[
+            \frac A\rho x+\frac B\rho y+\frac C\rho z+\frac D\rho=0.
+            \]
+            Поставяме
+            \[
+            \cos\alpha=\frac A\rho,
+            \;\cos\beta=\frac B\rho,
+            \;\cos\gamma=\frac C\rho,
+            \;p=-\frac D\rho.
+            \]
+            Получаваме
+            \[
+            x\cos\alpha+y\cos\beta+z\cos\gamma-p=0.
+            \]
+            При нужда умножаваме по \(-1\), за да е \(p\ge0\).
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> \(2x-2y+z-6=0\), \(\rho=3\):
+            \[
+            \frac23x-\frac23y+\frac13z-2=0.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Нормална форма на равнина">
+                <polygon points="80,170 300,195 430,120 210,95" fill="#f0f7ff" stroke="#3498db" stroke-width="2"></polygon>
+                <circle cx="140" cy="135" r="4" fill="#2c3e50"></circle>
+                <text x="148" y="131" font-size="13">O</text>
+                <line x1="140" y1="135" x2="245" y2="130" stroke="#2c3e50" stroke-width="2"></line>
+                <text x="190" y="124" font-size="13">p</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Разстояние от точка до равнина</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Разстоянието от точка \(M_1\) до равнина \(\Pi\) е дължината на перпендикуляра
+            от \(M_1\) към \(\Pi\).
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> За \(\Pi:Ax+By+Cz+D=0\) и \(\vec n=(A,B,C)\):
+            \[
+            d=\frac{|\vec n\cdot\overrightarrow{M_0M_1}|}{\|\vec n\|},
+            \qquad M_0\in\Pi.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> <span class="term" data-term="point_plane_distance">Разстоянието от точка до равнина</span> е
+            \[
+            d(M_1,\Pi)=\frac{|Ax_1+By_1+Cz_1+D|}{\sqrt{A^2+B^2+C^2}}.
+            \]
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нека \(M_0(x_0,y_0,z_0)\\in\Pi\), тогава
+            \[
+            Ax_0+By_0+Cz_0+D=0.
+            \]
+            По формулата за проекция върху нормалния вектор:
+            \[
+            d=\frac{|A(x_1-x_0)+B(y_1-y_0)+C(z_1-z_0)|}{\sqrt{A^2+B^2+C^2}}.
+            \]
+            Числителят става
+            \[
+            Ax_1+By_1+Cz_1-(Ax_0+By_0+Cz_0)=Ax_1+By_1+Cz_1+D.
+            \]
+            Замествайки, получаваме търсената формула.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> \(M(1,-2,3)\), \(\Pi:2x-y+2z-4=0\):
+            \[
+            d=\frac{|2\cdot1-(-2)+2\cdot3-4|}{\sqrt{2^2+(-1)^2+2^2}}=
+            \frac{6}{3}=2.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 230" role="img" aria-label="Разстояние от точка до равнина">
+                <polygon points="70,170 300,200 430,120 200,90" fill="#eaf6ff" stroke="#3498db" stroke-width="2"></polygon>
+                <circle cx="320" cy="55" r="5" fill="#e67e22"></circle>
+                <text x="328" y="52" font-size="13">M₁</text>
+                <line x1="320" y1="55" x2="275" y2="140" stroke="#2c3e50" stroke-width="2.5"></line>
+                <text x="292" y="102" font-size="13">d</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Полупространства</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Равнината \(L(x,y,z)=Ax+By+Cz+D=0\) разделя пространството на две области:
+            \(L&gt;0\) и \(L&lt;0\), наречени <span class="term" data-term="half_space">полупространства</span>.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Точки \(P,Q\) са в едно и също полупространство тогава и само тогава, когато
+            \[
+            L(P)\cdot L(Q)&gt;0.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> Знакът на \(L\) е постоянен във всяко полупространство и се сменя само при
+            преминаване през граничната равнина \(L=0\).
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> \(L\) е линейна и непрекъсната функция в \(\mathbb R^3\).
+            Промяна на знака изисква нула по пътя (теорема за междинните стойности), тоест пресичане на \(L=0\).
+            Затова компонентите на \(\mathbb R^3\setminus\{L=0\}\) се описват с условията \(L&gt;0\) и \(L&lt;0\).
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> За \(L=x+y+z-2\):
+            \(P(2,1,1)\\Rightarrow L(P)=2&gt;0\), \(Q(0,0,0)\\Rightarrow L(Q)=-2&lt;0\).
+            Точките са в различни полупространства.
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 230" role="img" aria-label="Полупространства">
+                <polygon points="70,170 300,200 430,120 200,90" fill="#eaf6ff" stroke="#3498db" stroke-width="2"></polygon>
+                <text x="90" y="80" font-size="13">L &gt; 0</text>
+                <text x="355" y="206" font-size="13">L &lt; 0</text>
+                <text x="315" y="112" font-size="13">L = 0</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Уравнения на права в пространството</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Права в пространството се задава от точка \(M_0(x_0,y_0,z_0)\) и
+            ненулев насочващ вектор \(\vec s=(l,m,n)\).
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Векторно-параметричната форма е
+            \[
+            \vec r=\vec r_0+t\vec s,\qquad t\in\mathbb R,
+            \]
+            а координатната е
+            \[
+            x=x_0+lt,\;y=y_0+mt,\;z=z_0+nt.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> При \(l,m,n\\neq0\) каноничната форма е
+            \[
+            \frac{x-x_0}{l}=\frac{y-y_0}{m}=\frac{z-z_0}{n}.
+            \]
+            Също така права в пространството може да се зададе като сечение на две непаралелни равнини.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> По дефиниция на права:
+            \[
+            \overrightarrow{M_0M}=t\vec s=(lt,mt,nt).
+            \]
+            Следователно
+            \[
+            (x-x_0,y-y_0,z-z_0)=(lt,mt,nt),
+            \]
+            откъдето следват трите параметрични равенства. Ако \(l,m,n\\neq0\), изразяваме
+            \[
+            t=\frac{x-x_0}{l}=\frac{y-y_0}{m}=\frac{z-z_0}{n},
+            \]
+            което е каноничната форма. Обратно, от каноничната форма съществува параметър \(t\),
+            който връща параметричната система, следователно множеството е права.
+            За представяне като сечение, вземаме две равнини с нормали, които не са колинеарни;
+            тяхното общо множество е едномерно афинно множество, т.е. права.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> През \(M_0(1,-1,2)\), \(\vec s=(2,1,-1)\):
+            \[
+            \begin{cases}
+            x=1+2t,\\
+            y=-1+t,\\
+            z=2-t
+            \end{cases}
+            \qquad
+            \Longleftrightarrow
+            \qquad
+            \frac{x-1}{2}=y+1=2-z.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 240" role="img" aria-label="Права в пространството">
+                <line x1="80" y1="190" x2="430" y2="60" stroke="#e67e22" stroke-width="3"></line>
+                <circle cx="190" cy="150" r="4" fill="#2c3e50"></circle>
+                <text x="198" y="146" font-size="13">M₀</text>
+                <line x1="190" y1="150" x2="260" y2="124" stroke="#2c3e50" stroke-width="2.5"></line>
+                <text x="266" y="122" font-size="13">s(l,m,n)</text>
+                <circle cx="300" cy="110" r="4" fill="#e67e22"></circle>
+                <text x="308" y="106" font-size="13">M</text>
+            </svg>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema1.html">⬅ Предишна тема</a>
+        <a href="tema3.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

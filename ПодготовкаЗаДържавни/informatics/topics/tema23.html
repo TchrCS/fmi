@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 23: Мрежови протоколи SMTP, DNS, FTP, HTTP. Услуги и киберсигурност</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 23: Мрежови протоколи SMTP, DNS, FTP, HTTP. Услуги и киберсигурност</h1>
+
+    <div class="topic-intro">
+        Анотация от конспекта: приложни протоколи HTTP/HTTPS, SMTP, IMAP, POP3, DNS, FTP, DHCP,
+        услуги (електронна поща, трансфер на файлове), основни мрежови атаки и средства за защита.
+        Литература: [23], [32], [33].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Приложно ниво и мрежови услуги</a></li>
+            <li><a href="#s1">1. HTTP/HTTPS</a></li>
+            <li><a href="#s2">2. SMTP, IMAP, POP3 (електронна поща)</a></li>
+            <li><a href="#s3">3. DNS, DHCP, FTP</a></li>
+            <li><a href="#s4">4. Основни мрежови атаки</a></li>
+            <li><a href="#s5">5. Защитни механизми</a></li>
+            <li><a href="#s6">6. Практически команди и код</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Приложно ниво и мрежови услуги</h2>
+
+        <div class="definition"><strong>Приложно ниво.</strong>
+            Нивото, на което работят протоколите за уеб, поща, DNS, файлов трансфер и др.
+        </div>
+
+        <div class="lemma"><strong>Протокол vs услуга.</strong>
+            Услугата е функционалност (напр. поща), а протоколът е правилата за реализация (SMTP/IMAP/POP3).
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. HTTP/HTTPS</h2>
+
+        <div class="definition"><strong>HTTP.</strong>
+            Протокол request/response за уеб. Методите включват GET, POST, PUT, DELETE.
+        </div>
+
+        <div class="definition"><strong>HTTPS.</strong>
+            HTTP върху TLS. Осигурява confidentiality, integrity, authentication.
+        </div>
+
+        <div class="example"><strong>Структура на HTTP заявка.</strong></div>
+
+
+        <div class="example"><strong>Статус кодове.</strong>
+            2xx успех, 3xx пренасочване, 4xx клиентска грешка, 5xx сървърна грешка.
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. SMTP, IMAP, POP3 (електронна поща)</h2>
+
+        <div class="definition"><strong>SMTP.</strong>
+            Изпращане/relay на поща между клиенти и сървъри, и между mail сървъри.
+        </div>
+
+        <div class="definition"><strong>POP3.</strong>
+            Протокол за сваляне на писма локално (по-прост модел).
+        </div>
+
+        <div class="definition"><strong>IMAP.</strong>
+            Синхронизация на поща на сървъра (папки, флагове, multi-device достъп).
+        </div>
+
+        <div class="diagram">
+            <strong>Схема: път на е-писмо.</strong>
+            <svg viewBox="0 0 760 190" role="img" aria-label="mail flow">
+                <rect x="20" y="65" width="160" height="60" rx="10" fill="#eef5fb" stroke="#3498db"></rect>
+                <text x="100" y="100" text-anchor="middle" font-size="13">Mail Client</text>
+                <rect x="290" y="65" width="180" height="60" rx="10" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="380" y="100" text-anchor="middle" font-size="13">SMTP Server</text>
+                <rect x="580" y="65" width="160" height="60" rx="10" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="660" y="100" text-anchor="middle" font-size="13">Recipient Mailbox</text>
+                <line x1="180" y1="95" x2="290" y2="95" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="470" y1="95" x2="580" y2="95" stroke="#2c3e50" stroke-width="2"></line>
+                <text x="230" y="85" font-size="12">SMTP</text>
+                <text x="520" y="85" font-size="12">SMTP</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. DNS, DHCP, FTP</h2>
+
+        <div class="definition"><strong>DNS.</strong>
+            Разрешава домейн име -> IP адрес. Работи с типове записи A, AAAA, CNAME, MX, TXT, NS.
+        </div>
+
+        <div class="definition"><strong>DHCP.</strong>
+            Автоматично дава IP конфигурация: IP, маска, gateway, DNS.
+            Процес DORA: Discover, Offer, Request, Ack.
+        </div>
+
+        <div class="definition"><strong>FTP.</strong>
+            Протокол за файлов трансфер (контролен + data канал). Secure варианти: FTPS/SFTP.
+        </div>
+
+        <div class="example"><strong>DNS lookup.</strong>
+            Клиентът пита resolver; ако няма кеш, resolver прави итеративни заявки до root -> TLD -> authoritative.
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Основни мрежови атаки</h2>
+
+        <div class="definition"><strong>Фишинг.</strong>
+            Социално инженерство за кражба на идентификационни данни.
+        </div>
+
+        <div class="definition"><strong>DDoS.</strong>
+            Разпределена атака за претоварване на услуга.
+        </div>
+
+        <div class="definition"><strong>MITM.</strong>
+            Нападателят се поставя между две страни и подслушва/променя трафик.
+        </div>
+
+        <div class="definition"><strong>SQL Injection / XSS (уеб контекст).</strong>
+            Инжектиране на нежелан код през входни полета при лоша валидация.
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Защитни механизми</h2>
+
+        <div class="theorem"><strong>Защита на ниво мрежа и приложение.</strong>
+            <ul class="formula-list">
+                <li>TLS/HTTPS за криптиране на каналите.</li>
+                <li>SPF/DKIM/DMARC за защита на email домейн.</li>
+                <li>Firewall и IDS/IPS.</li>
+                <li>MFA, силни пароли, least privilege.</li>
+                <li>Patch management и сегментация на мрежата.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Минимална добра практика.</strong>
+            Забрана на plaintext протоколи за администрация, logging, централизиран мониторинг,
+            резервни копия и тест за възстановяване.
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Практически команди и код</h2>
+
+        <div class="example"><strong>Проверка на DNS.</strong></div>
+
+
+        <div class="example"><strong>HTTP тест с curl.</strong></div>
+
+
+        <div class="example"><strong>Python: проста SMTP връзка (демо).</strong></div>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">import java.net.*;
+public class HttpGet{ public static void main(String[] a) throws Exception{ HttpURLConnection c=(HttpURLConnection)new URL("https://example.com").openConnection(); c.setRequestMethod("GET"); System.out.println(c.getResponseCode()); }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;curl/curl.h&gt;
+#include &lt;iostream&gt;
+int main(){ CURL* c=curl_easy_init(); if(!c) return 1; curl_easy_setopt(c,CURLOPT_URL,"https://example.com"); std::cout&lt;&lt;(curl_easy_perform(c)==CURLE_OK?"OK":"ERR")&lt;&lt;"\n"; curl_easy_cleanup(c);} </code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+
+        <div class="definition"><strong>Задължително покритие.</strong>
+            <ul class="formula-list">
+                <li>Роля на HTTP/HTTPS, SMTP/IMAP/POP3, DNS, DHCP, FTP.</li>
+                <li>Какви услуги реализират тези протоколи.</li>
+                <li>Поне 3 типични атаки и 3 реални мерки за защита.</li>
+                <li>Пример с команда или кратък код.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema22.html">⬅ Предишна тема</a>
+        <a href="tema24.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

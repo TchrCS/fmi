@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 4: Комплексни числа. Формули на Моавър</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 4: Комплексни числа. Формули на Моавър</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Определение на комплексни числа. Действия и основни свойства. Връзка между алгебричен и тригонометричен вид на комплексно число. Формули на Моавър за степенуване и коренуване; n-ти корени на единицата. Примерна задача: пресмятания с комплексни числа. Литература: [15].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Постановка: разширение от R към C</a></li>
+            <li><a href="#s1">1. Алгебричен вид и действия</a></li>
+            <li><a href="#s2">2. Комплексно спрегнато число и модул</a></li>
+            <li><a href="#s3">3. Геометрична интерпретация (Арганова равнина)</a></li>
+            <li><a href="#s4">4. Делене и обратен елемент</a></li>
+            <li><a href="#s5">5. Тригонометричен вид и аргумент</a></li>
+            <li><a href="#s6">6. Умножение/деление в тригонометричен вид</a></li>
+            <li><a href="#s7">7. Формула на Моавър за степени</a></li>
+            <li><a href="#s8">8. Формула на Моавър за корени</a></li>
+            <li><a href="#s9">9. Подробни примери (sqrt(i), 3rd-root(i), sqrt(3+4i))</a></li>
+            <li><a href="#s10">10. Фундаментална теорема на алгебрата</a></li>
+            <li><a href="#s11">11. Изпитен алгоритъм</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Постановка: разширение от R към C</h2>
+        <div class="definition"><strong>Дефиниция.</strong>
+            Въвеждаме имагинерната единица \(i\), за която \(i^2=-1\).
+            Комплексно число в алгебричен вид е \(z=a+bi\), \(a,b\in\mathbb R\).
+        </div>
+        <div class="lemma"><strong>Лема.</strong> Всеки реален брой е комплексен: \(a=a+0i\), т.е. \(\mathbb R\subset\mathbb C\).</div>
+        <div class="theorem"><strong>Теорема.</strong> Уравнения от вида \(x^2+1=0\), нерешими в \(\mathbb R\), имат решения в \(\mathbb C\): \(x=\pm i\).</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1) По дефиниция \(i^2=-1\). 2) Тогава \((\pm i)^2=-1\). 3) Следователно
+            \((\pm i)^2+1=0\). Това показва защо разширяваме \(\mathbb R\) до \(\mathbb C\).
+        </div>
+        <div class="example"><strong>Пример.</strong> \(x^2-2x+5=0\Rightarrow x=1\pm2i\).</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 150" role="img" aria-label="Разширение към комплексни числа">
+                <rect x="40" y="55" width="120" height="45" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="91" y="83" font-size="13">N</text>
+                <rect x="175" y="55" width="120" height="45" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="227" y="83" font-size="13">Z</text>
+                <rect x="310" y="55" width="120" height="45" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="363" y="83" font-size="13">Q, R</text>
+                <rect x="445" y="55" width="60" height="45" rx="8" fill="#fff3e6" stroke="#e67e22"></rect>
+                <text x="463" y="83" font-size="13">C</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Алгебричен вид и действия</h2>
+        <div class="definition"><strong>Дефиниция.</strong>
+            За \(z_1=a_1+b_1i\), \(z_2=a_2+b_2i\):
+            \[
+            z_1+z_2=(a_1+a_2)+(b_1+b_2)i,
+            \]
+            \[
+            z_1z_2=(a_1a_2-b_1b_2)+(a_1b_2+a_2b_1)i.
+            \]
+        </div>
+        <div class="lemma"><strong>Лема.</strong> Равенство на комплексни числа: \(a_1+b_1i=a_2+b_2i\iff a_1=a_2, b_1=b_2\).</div>
+        <div class="theorem"><strong>Теорема.</strong> Множеството \(\mathbb C\) с тези операции е числово поле.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            Комутативност, асоциативност, дистрибутивност и неутрални елементи се проверяват
+            чрез директно пресмятане по формулите за реални и имагинерни части.
+            Обратимост при умножение за \(z\neq0\) ще се докаже в раздел 4.
+        </div>
+        <div class="example"><strong>Пример.</strong>
+            За \(z_1=2+i\), \(z_2=3+2i\):
+            \(z_1+z_2=5+3i\), \(z_1-z_2=-1-i\), \(z_1z_2=4+7i\).
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 150" role="img" aria-label="Действия в алгебричен вид">
+                <rect x="35" y="55" width="140" height="45" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="62" y="83" font-size="12">(a+bi)+(c+di)</text>
+                <rect x="190" y="55" width="140" height="45" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="215" y="83" font-size="12">(a+bi)(c+di)</text>
+                <rect x="345" y="55" width="140" height="45" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="376" y="83" font-size="12">събиране по части</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Комплексно спрегнато число и модул</h2>
+        <div class="definition"><strong>Дефиниция.</strong> За \(z=a+bi\):
+            \(\overline z=a-bi\),
+            \(|z|=\sqrt{z\overline z}=\sqrt{a^2+b^2}\).
+        </div>
+        <div class="lemma"><strong>Лема.</strong> \(z=\overline z\iff z\in\mathbb R\).</div>
+        <div class="theorem"><strong>Теорема.</strong>
+            \(|z_1z_2|=|z_1||z_2|\),
+            \(|z_1+z_2|\le|z_1|+|z_2|\) (неравенство на триъгълника).
+        </div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1) \(|z_1z_2|^2=(z_1z_2)(\overline{z_1z_2})=z_1\overline z_1\,z_2\overline z_2=|z_1|^2|z_2|^2\).
+            Коренуваме и получаваме \(|z_1z_2|=|z_1||z_2|\).
+            2) \(|z_1+z_2|^2=|z_1|^2+2\Re(z_1\overline z_2)+|z_2|^2\le(|z_1|+|z_2|)^2\),
+            откъдето следва триъгълното неравенство.
+        </div>
+        <div class="example"><strong>Пример.</strong> За \(z=3+4i\): \(\overline z=3-4i\), \(|z|=5\).</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 190" role="img" aria-label="Спрегнато и модул">
+                <line x1="40" y1="145" x2="500" y2="145" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="120" y1="20" x2="120" y2="175" stroke="#2c3e50" stroke-width="2"></line>
+                <circle cx="260" cy="65" r="4" fill="#3498db"></circle>
+                <circle cx="260" cy="145" r="4" fill="#e67e22"></circle>
+                <text x="268" y="60" font-size="12">z=a+bi</text>
+                <text x="268" y="140" font-size="12">z̄=a-bi</text>
+                <line x1="120" y1="145" x2="260" y2="65" stroke="#2e8b57" stroke-width="2.5"></line>
+                <text x="175" y="100" font-size="12">|z|</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Геометрична интерпретация (Арганова равнина)</h2>
+        <div class="definition"><strong>Дефиниция.</strong> На \(z=a+bi\) съответства точката \(M(a,b)\) в равнината.</div>
+        <div class="lemma"><strong>Лема.</strong> Модулът \(|z|\) е дължината на радиус-вектора \(OM\).</div>
+        <div class="theorem"><strong>Теорема.</strong> Събирането на комплексни числа съответства на векторно събиране.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            \((a_1,b_1)+(a_2,b_2)=(a_1+a_2,b_1+b_2)\), което е точно правилото за сума на вектори.
+            Следователно геометричната интерпретация е консистентна с алгебричните действия.
+        </div>
+        <div class="example"><strong>Пример.</strong> \(z_1=1+2i\), \(z_2=2-i\), тогава \(z_1+z_2=3+i\).
+            Геометрично: диагонал на паралелограм.</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 190" role="img" aria-label="Арганова равнина">
+                <line x1="40" y1="145" x2="500" y2="145" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="120" y1="20" x2="120" y2="175" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="120" y1="145" x2="210" y2="95" stroke="#3498db" stroke-width="2.5"></line>
+                <line x1="120" y1="145" x2="260" y2="125" stroke="#2e8b57" stroke-width="2.5"></line>
+                <line x1="210" y1="95" x2="350" y2="75" stroke="#2e8b57" stroke-dasharray="5 4" stroke-width="2"></line>
+                <line x1="260" y1="125" x2="350" y2="75" stroke="#3498db" stroke-dasharray="5 4" stroke-width="2"></line>
+                <line x1="120" y1="145" x2="350" y2="75" stroke="#e67e22" stroke-width="2.8"></line>
+                <text x="357" y="72" font-size="12">z1+z2</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Делене и обратен елемент</h2>
+        <div class="definition"><strong>Дефиниция.</strong> За \(z=a+bi\neq0\):
+            \[
+            z^{-1}=\frac{1}{z}=\frac{\overline z}{z\overline z}=\frac{a-bi}{a^2+b^2}.
+            \]
+            За \(z_2\neq0\):
+            \[
+            \frac{z_1}{z_2}=\frac{z_1\overline z_2}{|z_2|^2}.
+            \]
+        </div>
+        <div class="lemma"><strong>Лема.</strong> \(zz^{-1}=1\) за всяко \(z\neq0\).</div>
+        <div class="theorem"><strong>Теорема.</strong> В \(\mathbb C\) всяко ненулево число има единствен обратен елемент.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            Ако \(z=a+bi\neq0\), тогава \(a^2+b^2&gt;0\). Формулата за \(z^{-1}\) е коректно дефинирана.
+            Проверка:
+            \[
+            (a+bi)\frac{a-bi}{a^2+b^2}=\frac{a^2+b^2}{a^2+b^2}=1.
+            \]
+            Единствеността следва от полева аксиома: ако \(zu=zv=1\), тогава \(u=v\).
+        </div>
+        <div class="example"><strong>Пример.</strong>
+            \(z=2-i\Rightarrow z^{-1}=\frac{2+i}{5}=\frac25+\frac15i\).
+            За \(z_1=2+i\), \(z_2=3+2i\):
+            \(\frac{z_1}{z_2}=\frac{8}{13}-\frac{1}{13}i\).
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 145" role="img" aria-label="Делене чрез спрегнато">
+                <rect x="30" y="50" width="210" height="45" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="45" y="79" font-size="12">z1/z2 = (z1 * z̄2)/|z2|²</text>
+                <rect x="270" y="50" width="220" height="45" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="286" y="79" font-size="12">знаменателят става реално число</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Тригонометричен вид и аргумент</h2>
+        <div class="definition"><strong>Дефиниция.</strong>
+            За \(z=a+bi\neq0\): \(r=|z|\), \(\theta=\arg z\),
+            \[
+            z=r(\cos\theta+i\sin\theta),\quad a=r\cos\theta,\; b=r\sin\theta.
+            \]
+        </div>
+        <div class="lemma"><strong>Лема.</strong> Аргументите се различават с \(2k\pi\):
+            ако \(\theta\) е аргумент, то \(\theta+2k\pi\) също е аргумент.</div>
+        <div class="theorem"><strong>Теорема.</strong> Две числа в тригонометричен вид са равни
+            тогава и само тогава, когато модулите са равни и аргументите им се различават с \(2k\pi\).</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            Равенството в \(\mathbb C\) означава равни реални и имагинерни части.
+            От \(a=r\cos\theta\), \(b=r\sin\theta\) следва еднозначност на \(r\) и периодичност на аргумента.
+        </div>
+        <div class="example"><strong>Пример.</strong>
+            \(1+i=\sqrt2(\cos\frac\pi4+i\sin\frac\pi4)\),
+            \(i=\cos\frac\pi2+i\sin\frac\pi2\).
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 190" role="img" aria-label="Модул и аргумент">
+                <line x1="40" y1="145" x2="500" y2="145" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="120" y1="20" x2="120" y2="175" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="120" y1="145" x2="290" y2="65" stroke="#e67e22" stroke-width="3"></line>
+                <path d="M160 145 A40 40 0 0 1 193 130" fill="none" stroke="#3498db" stroke-width="2"></path>
+                <text x="196" y="132" font-size="12">θ</text>
+                <text x="200" y="98" font-size="12">r=|z|</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Умножение/деление в тригонометричен вид</h2>
+        <div class="definition"><strong>Дефиниция.</strong>
+            За \(z_1=r_1(\cos\theta_1+i\sin\theta_1)\),
+            \(z_2=r_2(\cos\theta_2+i\sin\theta_2)\):
+            \[
+            z_1z_2=r_1r_2\big(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\big),
+            \]
+            \[
+            \frac{z_1}{z_2}=\frac{r_1}{r_2}\big(\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\big).
+            \]
+        </div>
+        <div class="lemma"><strong>Лема.</strong> При умножение модулите се умножават, аргументите се събират.</div>
+        <div class="theorem"><strong>Теорема.</strong> При деление модулите се делят, аргументите се изваждат.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            Разкриваме произведението и използваме формулите за \(\cos(\alpha\pm\beta)\),
+            \(\sin(\alpha\pm\beta)\). За деление умножаваме със спрегнатото в тригонометрична форма.
+        </div>
+        <div class="example"><strong>Пример.</strong>
+            \(z_1=2(\cos\frac\pi6+i\sin\frac\pi6)\),
+            \(z_2=3(\cos\frac\pi3+i\sin\frac\pi3)\)
+            \(\Rightarrow z_1z_2=6\big(\cos\frac\pi2+i\sin\frac\pi2\big)=6i\).
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 150" role="img" aria-label="Умножение в полярна форма">
+                <rect x="35" y="55" width="200" height="45" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="60" y="83" font-size="12">|z1z2| = |z1||z2|</text>
+                <rect x="260" y="55" width="220" height="45" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="280" y="83" font-size="12">arg(z1z2)=arg z1 + arg z2</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Формула на Моавър за степени</h2>
+        <div class="definition"><strong>Дефиниция.</strong>
+            \[
+            \big(r(\cos\theta+i\sin\theta)\big)^n=r^n(\cos n\theta+i\sin n\theta),\quad n\in\mathbb Z.
+            \]
+        </div>
+        <div class="lemma"><strong>Лема.</strong> Формулата важи за \(n\in\mathbb N\) по математическа индукция,
+            после се разширява за \(n=0\) и \(n&lt;0\).</div>
+        <div class="theorem"><strong>Теорема.</strong> Моавър дава бързо пресмятане на степени и тригонометрични тъждества.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            1) База: \(n=1\) е очевидно.
+            2) Индукционна стъпка:
+            \(z^{n+1}=z^n z\) и формулите за синус/косинус от сбор.
+            3) За \(n=0\): \(z^0=1\).
+            4) За \(n&lt;0\): \(z^n=1/z^{-n}\) и формулата следва от положителната степен.
+        </div>
+        <div class="example"><strong>Пример.</strong> \(i^n\) е периодична с период 4:
+            \(1,i,-1,-i,\dots\)</div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 170" role="img" aria-label="Периодичност на степените на i">
+                <circle cx="260" cy="85" r="60" fill="none" stroke="#3498db" stroke-width="2.5"></circle>
+                <text x="258" y="28" font-size="12">i</text>
+                <text x="316" y="89" font-size="12">1</text>
+                <text x="255" y="150" font-size="12">-i</text>
+                <text x="198" y="89" font-size="12">-1</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Формула на Моавър за корени</h2>
+        <div class="definition"><strong>Дефиниция.</strong> За \(z=r(\cos\theta+i\sin\theta)\), \(n\ge2\):
+            \[
+            \sqrt[n]{z}=\sqrt[n]{r}\left(\cos\frac{\theta+2k\pi}{n}+i\sin\frac{\theta+2k\pi}{n}\right),
+            \quad k=0,1,\dots,n-1.
+            \]
+        </div>
+        <div class="lemma"><strong>Лема.</strong> Уравнението \(w^n=z\) има точно \(n\) различни корена в \(\mathbb C\).</div>
+        <div class="theorem"><strong>Теорема.</strong> Корените са върхове на правилен \(n\)-ъгъл в комплексната равнина.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            Нека \(w=\rho(\cos\varphi+i\sin\varphi)\).
+            От \(w^n=z\) и формулата на Моавър:
+            \(\rho^n=r\Rightarrow \rho=\sqrt[n]{r}\),
+            \(n\varphi=\theta+2k\pi\Rightarrow\varphi=(\theta+2k\pi)/n\).
+            Различните \(k=0,...,n-1\) дават точно \(n\) различни стойности.
+        </div>
+        <div class="example"><strong>Пример.</strong>
+            \(\sqrt{i}=\pm\left(\frac{\sqrt2}{2}+i\frac{\sqrt2}{2}\right)\).
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 170" role="img" aria-label="Корени n-ти степени">
+                <circle cx="260" cy="85" r="65" fill="none" stroke="#2e8b57" stroke-width="2.5"></circle>
+                <circle cx="325" cy="85" r="4" fill="#e67e22"></circle>
+                <circle cx="227" cy="142" r="4" fill="#e67e22"></circle>
+                <circle cx="227" cy="28" r="4" fill="#e67e22"></circle>
+                <text x="335" y="89" font-size="12">k=0</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s9" class="topic-section">
+        <h2>9. Подробни примери (sqrt(i), 3rd-root(i), sqrt(3+4i))</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Ще решим три класически задачи по два подхода: тригонометричен и алгебричен.</div>
+        <div class="lemma"><strong>Лема.</strong> При корени на комплексни числа е полезно сравнение на двата подхода.</div>
+        <div class="theorem"><strong>Теорема.</strong>
+            \(\sqrt{i}=\pm\left(\frac{\sqrt2}{2}+i\frac{\sqrt2}{2}\right)\),
+            \(\sqrt[3]{i}\) има 3 стойности,
+            \(\sqrt{3+4i}=2+i\) или \(-2-i\).
+        </div>
+        <div class="proof"><strong>Доказателство (схема).</strong>
+            1) За \(\sqrt{i}\): полярна форма на \(i\), после формула за корени.
+            2) Алтернативно: \(a+bi\), приравняване на реална/имагинерна част след степенуване.
+            3) За \(\sqrt[3]{i}\): същата процедура с \(n=3\).
+            4) За \(\sqrt{3+4i}\): решаваме система
+            \(a^2-b^2=3\), \(2ab=4\).
+        </div>
+        <div class="example"><strong>Пример.</strong>
+            От \(a^2-b^2=3\), \(ab=2\) получаваме \(a=\pm2\), \(b=\pm1\) със съгласувани знаци,
+            т.е. \(2+i\) и \(-2-i\).
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 150" role="img" aria-label="Решение на система за квадратен корен">
+                <rect x="40" y="50" width="190" height="45" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="66" y="79" font-size="12">a² - b² = 3</text>
+                <rect x="260" y="50" width="220" height="45" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="286" y="79" font-size="12">2ab = 4  ⇒  ab = 2</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s10" class="topic-section">
+        <h2>10. Фундаментална теорема на алгебрата</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Всеки полином с комплексни коефициенти и степен \(n\ge1\)
+            има поне един комплексен корен.</div>
+        <div class="lemma"><strong>Лема.</strong> Всеки полином от степен \(n\) има точно \(n\) корена (с кратности).</div>
+        <div class="theorem"><strong>Теорема.</strong>
+            Ако \(p(z)\) е с реални коефициенти и \(z_0\) е корен, то \(\overline{z_0}\) също е корен.
+        </div>
+        <div class="proof"><strong>Доказателство.</strong>
+            От фундаменталната теорема полиномът се разлага на линейни множители в \(\mathbb C\).
+            За реални коефициенти имаме \(\overline{p(z)}=p(\overline z)\). Ако \(p(z_0)=0\), то
+            \(p(\overline{z_0})=\overline{p(z_0)}=0\).
+        </div>
+        <div class="example"><strong>Пример.</strong>
+            Ако корен е \(2+3i\), то другият спрегнат корен е \(2-3i\).
+            Полином от втора степен: \(z^2-4z+13\).
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 160" role="img" aria-label="Спрегнати корени">
+                <line x1="40" y1="120" x2="500" y2="120" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="260" y1="20" x2="260" y2="145" stroke="#2c3e50" stroke-width="2"></line>
+                <circle cx="340" cy="70" r="4" fill="#3498db"></circle>
+                <circle cx="340" cy="120" r="4" fill="#e67e22"></circle>
+                <text x="348" y="66" font-size="12">2+3i</text>
+                <text x="348" y="116" font-size="12">2-3i</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s11" class="topic-section">
+        <h2>11. Изпитен алгоритъм</h2>
+        <div class="definition"><strong>Дефиниция.</strong> Пълен отговор включва: алгебричен вид, тригонометричен вид, Моавър, корени и ФТА.</div>
+        <div class="lemma"><strong>Лема.</strong> За задачи винаги избирай „удобния вид“: алгебричен или тригонометричен.</div>
+        <div class="theorem"><strong>Теорема.</strong> Минимален работещ шаблон:
+            1) преобразувай вида,
+            2) приложи операция,
+            3) върни в търсения вид,
+            4) провери резултата.</div>
+        <div class="proof"><strong>Доказателство.</strong>
+            Този шаблон е универсален за всички подзадачи в темата: действия, степени, корени,
+            полиноми. Гарантира ясна логика и избягва технически грешки.
+        </div>
+        <div class="example"><strong>Пример (устен отговор).</strong>
+            „Определение на \(\mathbb C\), действия в \(a+bi\), спрегнато и модул,
+            тригонометричен вид, формула на Моавър, корени и следствие за спрегнати корени при реални коефициенти.“
+        </div>
+        <div class="diagram"><strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 145" role="img" aria-label="Изпитна схема за тема 4">
+                <rect x="20" y="50" width="95" height="45" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="34" y="78" font-size="12">a+bi</text>
+                <rect x="125" y="50" width="95" height="45" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="140" y="78" font-size="12">r(cos+isin)</text>
+                <rect x="230" y="50" width="95" height="45" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="254" y="78" font-size="12">Moavre</text>
+                <rect x="335" y="50" width="95" height="45" rx="8" fill="#fff3e6" stroke="#e67e22"></rect>
+                <text x="359" y="78" font-size="12">roots</text>
+                <rect x="440" y="50" width="65" height="45" rx="8" fill="#f9f7ff" stroke="#6a5acd"></rect>
+                <text x="457" y="78" font-size="12">FTA</text>
+            </svg>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema3.html">⬅ Предишна тема</a>
+        <a href="tema5.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

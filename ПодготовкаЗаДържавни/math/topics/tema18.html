@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 18: Теореми на Менелай и Чева</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 18: Теореми на Менелай и Чева</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Доказателства на теоремите на Менелай и Чева. Използване на теоремата на Чева за определяне на центъра на вписаната окръжност, медицентъра, ортоцентъра, точката на Жергон и точката на Нагел. Приложения на Менелай и Чева при решаване на задачи. Литература: [1], [10], [11].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Постановка и означения</a></li>
+            <li><a href="#s1">1. Теорема на Менелай</a></li>
+            <li><a href="#s2">2. Теорема на Чева</a></li>
+            <li><a href="#s3">3. Инцентър, медицентър, ортоцентър чрез Чева</a></li>
+            <li><a href="#s4">4. Точки на Жергон и Нагел</a></li>
+            <li><a href="#s5">5. Решени задачи</a></li>
+            <li><a href="#s6">6. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Постановка и означения</h2>
+
+        <div class="definition"><strong>Означения.</strong>
+            В триъгълник \(ABC\) точките
+            \(A_1\in BC\), \(B_1\in CA\), \(C_1\in AB\).
+            Използваме насочени отсечки.
+        </div>
+
+        <div class="definition"><strong>Важна бележка.</strong>
+            При насочени отсечки формулите работят едновременно за вътрешни и външни точки.
+            Ако се работи с ненасочени дължини, трябва отделен анализ на случаи.
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Теорема на Менелай</h2>
+
+        <div class="theorem"><strong>Теорема 1 (Менелай).</strong>
+            Точките \(A_1\in BC\), \(B_1\in CA\), \(C_1\in AB\) са колинеарни
+            тогава и само тогава, когато
+            \[
+            \frac{BA_1}{A_1C}\cdot\frac{CB_1}{B_1A}\cdot\frac{AC_1}{C_1B}=-1.
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство (чрез лица или подобни триъгълници).</strong>
+            Ако \(A_1,B_1,C_1\) лежат на една права, сравняваме отношения на лица на триъгълници
+            с общи височини, получаваме трите отношения и произведението е \(-1\).
+            Обратно, от условието за произведението извеждаме, че права през две от точките
+            пресича третата страна точно в третата точка, следователно трите точки са колинеарни.
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Теорема на Чева</h2>
+
+        <div class="theorem"><strong>Теорема 2 (Чева).</strong>
+            Чевианите \(AA_1\), \(BB_1\), \(CC_1\) са конкурентни
+            тогава и само тогава, когато
+            \[
+            \frac{BA_1}{A_1C}\cdot\frac{CB_1}{B_1A}\cdot\frac{AC_1}{C_1B}=1.
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Нека \(AA_1,BB_1,CC_1\) се пресичат в \(P\).
+            От отношения на лица:
+            \[
+            \frac{BA_1}{A_1C}=\frac{[PBA]}{[PCA]},\quad
+            \frac{CB_1}{B_1A}=\frac{[PCB]}{[PAB]},\quad
+            \frac{AC_1}{C_1B}=\frac{[PCA]}{[PCB]}.
+            \]
+            След умножение получаваме 1.
+            Обратно, от условието 1 и Менелай върху подходящо избрани триъгълници следва конкуретност.
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Инцентър, медицентър, ортоцентър чрез Чева</h2>
+
+        <div class="example"><strong>Медиани (медицентър).</strong>
+            За медианите имаме
+            \(\frac{BA_1}{A_1C}=\frac{CB_1}{B_1A}=\frac{AC_1}{C_1B}=1\).
+            Произведението е 1, следователно трите медиани са конкурентни.
+        </div>
+
+        <div class="example"><strong>Ъглополовящи (инцентър).</strong>
+            По теоремата за ъглополовящата:
+            \[
+            \frac{BA_1}{A_1C}=\frac{AB}{AC},\quad
+            \frac{CB_1}{B_1A}=\frac{BC}{BA},\quad
+            \frac{AC_1}{C_1B}=\frac{CA}{CB}.
+            \]
+            Произведението е 1, следователно вътрешните ъглополовящи са конкурентни.
+        </div>
+
+        <div class="example"><strong>Височини (ортоцентър).</strong>
+            Използвайки проекции и тригонометричен вариант на Чева,
+            получаваме условието за конкурентност на височините, следователно те се пресичат в ортоцентъра.
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Точки на Жергон и Нагел</h2>
+
+        <div class="definition"><strong>Точка на Жергон.</strong>
+            Нека вписаната окръжност допира страните в \(X,Y,Z\).
+            Правите \(AX\), \(BY\), \(CZ\) са конкурентни (точка на Жергон).
+        </div>
+
+        <div class="proof"><strong>Доказателство с Чева.</strong>
+            От равенство на допирателните от една точка:
+            \(BZ=BX\), \(CX=CY\), \(AY=AZ\).
+            Тогава
+            \[
+            \frac{BZ}{ZC}\cdot\frac{CX}{XA}\cdot\frac{AY}{YB}=1,
+            \]
+            и по Чева следва конкуретност.
+        </div>
+
+        <div class="definition"><strong>Точка на Нагел.</strong>
+            Аналогично, за допирните точки на външновписаните окръжности,
+            получаваме конкурентност на съответните три чевиани - точка на Нагел.
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Решени задачи</h2>
+
+        <div class="example"><strong>Пример 1.</strong>
+            В \(\triangle ABC\):
+            \(\frac{BA_1}{A_1C}=2\), \(\frac{CB_1}{B_1A}=3\).
+            Да се намери \(\frac{AC_1}{C_1B}\), така че \(AA_1,BB_1,CC_1\) да са конкурентни.
+            По Чева:
+            \[
+            2\cdot 3\cdot \frac{AC_1}{C_1B}=1
+            \Rightarrow \frac{AC_1}{C_1B}=\frac16.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 2.</strong>
+            Нека \(A_1,B_1,C_1\) са точки на страните на \(\triangle ABC\), за които
+            \(\frac{BA_1}{A_1C}=\frac12\), \(\frac{CB_1}{B_1A}=2\), \(\frac{AC_1}{C_1B}=-1\).
+            Произведението е \(-1\), следователно по Менелай точките са колинеарни.
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Изпитни акценти</h2>
+
+        <div class="definition"><strong>Задължително съдържание.</strong>
+            <ul class="formula-list">
+                <li>Точни формулировки и доказателства на Менелай и Чева.</li>
+                <li>Правилна работа с насочени отсечки.</li>
+                <li>Поне три приложения чрез Чева: инцентър, медицентър, ортоцентър.</li>
+                <li>Споменаване на Жергон и Нагел с логика на доказване.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema17.html">⬅ Предишна тема</a>
+        <a href="tema19.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

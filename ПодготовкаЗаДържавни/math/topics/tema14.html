@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 14: Коренуване. Степен с рационален показател</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 14: Коренуване. Степен с рационален показател</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Теорема за съществуване на n-ти корен, определение за степен с рационален показател и доказване на коректността на това определение. Литература: [2].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Дефиниция и област на допустимост</a></li>
+            <li><a href="#s1">1. Основни правила за действия</a></li>
+            <li><a href="#s2">2. Свойства: положителност и монотонност</a></li>
+            <li><a href="#s3">3. Бързи числови примери</a></li>
+            <li><a href="#s4">4. Алгебрични преобразувания</a></li>
+            <li><a href="#s5">5. Сравняване на степени</a></li>
+            <li><a href="#s6">6. Изпитни акценти и грешки</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Дефиниция и област на допустимост</h2>
+
+        <div class="definition"><strong>Дефиниция.</strong>
+            За \(a\ge 0\), \(m\in\mathbb{Z}\), \(n\in\mathbb{N}\), \(n\ge2\):
+            \[
+            a^{\frac{m}{n}} = \sqrt[n]{a^m}.
+            \]
+        </div>
+
+        <div class="example"><strong>Примери.</strong>
+            \[
+            5^{\frac{2}{3}}=\sqrt[3]{5^2}=\sqrt[3]{25},
+            \qquad
+            \left(\frac{8}{27}\right)^{\frac13}=\frac23,
+            \qquad
+            a^{\frac52}=\sqrt{a^5}=a^2\sqrt a.
+            \]
+        </div>
+
+        <div class="lemma"><strong>Забележки за допустимост.</strong>
+            <ul class="formula-list">
+                <li>По стандарт \(a^{m/n}\) се въвежда за \(a\ge0\).</li>
+                <li>При \(a&lt;0\) изразът има смисъл само ако знаменателят \(n\) е нечетен.</li>
+                <li>Изразите \(0^0, 0^{-1}, 0^{-2},\dots\) са неопределени.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Основни правила за действия</h2>
+
+        <div class="theorem"><strong>Правила (за \(a,b&gt;0\), \(r,s\in\mathbb{Q}\)).</strong>
+            \[
+            a^r\cdot a^s=a^{r+s},
+            \qquad
+            \frac{a^r}{a^s}=a^{r-s},
+            \qquad
+            (a^r)^s=a^{rs},
+            \]
+            \[
+            (ab)^r=a^r b^r,
+            \qquad
+            \left(\frac{a}{b}\right)^r=\frac{a^r}{b^r}\ (b\ne0),
+            \qquad
+            a^{-r}=\frac{1}{a^r}.
+            \]
+        </div>
+
+        <div class="definition"><strong>Частни случаи.</strong>
+            \[
+            a^0=1\ (a\ne0),
+            \qquad
+            a^{-n}=\frac1{a^n}.
+            \]
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Свойства: положителност и монотонност</h2>
+
+        <div class="lemma"><strong>Положителност.</strong>
+            Ако \(a&gt;0\) и \(r\in\mathbb{Q}\), то \(a^r&gt;0\).
+        </div>
+
+        <div class="theorem"><strong>Монотонност на \(a^r\) като функция на \(r\).</strong>
+            <ul class="formula-list">
+                <li>Ако \(0&lt;a&lt;1\), тогава от \(r_1&lt;r_2\) следва \(a^{r_1}&gt;a^{r_2}\) (намаляваща).</li>
+                <li>Ако \(a&gt;1\), тогава от \(r_1&lt;r_2\) следва \(a^{r_1}&lt;a^{r_2}\) (нарастваща).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Бързи числови примери</h2>
+
+        <div class="example"><strong>Пример 1.</strong>
+            \[
+            81^{\frac14}=\sqrt[4]{81}=\sqrt[4]{3^4}=3.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 2.</strong>
+            \[
+            16^{-\frac14} = \frac{1}{16^{1/4}}=\frac{1}{\sqrt[4]{16}}=\frac12.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 3.</strong>
+            \[
+            \left(\frac{1}{49}\right)^{-\frac32}
+            =49^{\frac32}
+            =(\sqrt{49})^3
+            =7^3=343.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 4.</strong>
+            \[
+            0.01^{-\frac32}
+            =\left(\frac1{100}\right)^{-\frac32}
+            =100^{\frac32}
+            =(\sqrt{100})^3
+            =10^3=1000.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 5.</strong>
+            \[
+            0.001^{-\frac13}
+            =(10^{-3})^{-\frac13}
+            =10^{(-3)(-1/3)}=10.
+            \]
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Алгебрични преобразувания</h2>
+
+        <div class="example"><strong>Пример 6.</strong>
+            \[
+            7^{\frac13}\cdot 7^{-\frac56}
+            =7^{\frac13-\frac56}
+            =7^{-\frac12}.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 7.</strong>
+            \[
+            \frac{5^{2/3}\cdot 5^{-1}}{5^{-2/3}}
+            =5^{2/3-1-(-2/3)}
+            =5^{1/3}.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 8.</strong>
+            \[
+            \frac{a^{5/2}\cdot a^{-7/4}}{a}
+            =a^{\frac52-\frac74-1}
+            =a^{-1/4},\quad a&gt;0.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 9.</strong>
+            \[
+            \sqrt[4]{\sqrt[3]{3}}
+            =(3^{1/3})^{1/4}
+            =3^{1/12}.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 10.</strong>
+            \[
+            \sqrt[3]{a^2\sqrt a}
+            =\left(a^2\cdot a^{1/2}\right)^{1/3}
+            =a^{(2+1/2)/3}
+            =a^{5/6}.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 11.</strong>
+            \[
+            \left(a^{1/2}b^{1/3}c^{1/4}\right)^{-2}(abc)^{3/2}
+            =a^{-1+3/2}b^{-2/3+3/2}c^{-1/2+3/2}
+            =a^{1/2}b^{5/6}c.
+            \]
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Сравняване на степени</h2>
+
+        <div class="example"><strong>Пример 12.</strong>
+            Сравнете \(4^{1.2}\) и \(4^3\).
+            Понеже \(4&gt;1\) и \(1.2&lt;3\), имаме
+            \[
+            4^{1.2}&lt;4^3.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 13.</strong>
+            Сравнете \(\left(\frac13\right)^2\) и \(\left(\frac13\right)^{1/2}\).
+            Понеже \(0&lt;\frac13&lt;1\) и \(2&gt;1/2\), получаваме
+            \[
+            \left(\frac13\right)^2&lt;\left(\frac13\right)^{1/2}.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 14.</strong>
+            Сравнете \(0.5^{0.5}\) и \(0.5^5\).
+            Понеже \(0&lt;0.5&lt;1\) и \(0.5&lt;5\), следва
+            \[
+            0.5^{0.5}&gt;0.5^5.
+            \]
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Изпитни акценти и грешки</h2>
+
+        <div class="definition"><strong>Минимум за пълен отговор.</strong>
+            <ul class="formula-list">
+                <li>Дефиниция на \(a^{m/n}\) и условие за \(a\).</li>
+                <li>Всички основни правила за действия със степени.</li>
+                <li>Монотонност при \(a&gt;1\) и при \(0&lt;a&lt;1\).</li>
+                <li>Поне 2-3 коректно решени преобразувания.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Чести грешки.</strong>
+            <ul class="formula-list">
+                <li>Смесване на формулите \((a^r)^s=a^{rs}\) и \(a^r+a^s\ne a^{r+s}\).</li>
+                <li>Забравяне, че \(a^{-r}=1/a^r\).</li>
+                <li>Грешен знак при деление: \(a^r/a^s=a^{r-s}\), не \(a^{s-r}\).</li>
+                <li>Пренебрегване на ограниченията за отрицателна основа.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema13.html">⬅ Предишна тема</a>
+        <a href="tema15.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 25: Обектно-ориентирано програмиране – класове и обекти</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 25: Обектно-ориентирано програмиране – класове и обекти</h1>
+
+    <div class="topic-intro">Анотация от конспекта: класове и обекти, принципи на ООП, атрибути и методи, class/static методи, специални методи и примери. Литература: [26], [28], [30], [34].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. ООП основи</a></li>
+            <li><a href="#s1">1. Клас и обект</a></li>
+            <li><a href="#s2">2. Атрибути и методи</a></li>
+            <li><a href="#s3">3. Class и static методи</a></li>
+            <li><a href="#s4">4. Специални методи</a></li>
+            <li><a href="#s5">5. Малък дизайн модел</a></li>
+            <li><a href="#s6">6. Кодови примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. ООП основи</h2>
+        <div class="definition"><strong><span class="term" data-term="oop">ООП</span>.</strong> Парадигма, в която данни и поведение се обединяват в обекти.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Клас и обект</h2>
+        <div class="definition"><strong><span class="term" data-term="class_term">Клас</span>.</strong> Шаблон за обекти.</div>
+        <div class="definition"><strong><span class="term" data-term="object_term">Обект</span>.</strong> Конкретен екземпляр на клас.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Атрибути и методи</h2>
+        <div class="definition"><strong><span class="term" data-term="attribute_term">Атрибут</span>.</strong> Данни на обекта.</div>
+        <div class="definition"><strong><span class="term" data-term="method_term">Метод</span>.</strong> Функция, асоциирана с клас/обект.</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Class и static методи</h2>
+        <div class="lemma"><strong>Class method.</strong> Работи с класа чрез <code>cls</code>.</div>
+        <div class="lemma"><strong>Static method.</strong> Няма implicit <code>self/cls</code>; полезен за помощна логика.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Специални методи</h2>
+        <div class="definition"><strong>Dunder методи.</strong> <code>__init__</code>, <code>__repr__</code>, <code>__len__</code>, <code>__eq__</code>.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Малък дизайн модел</h2>
+        <div class="example"><strong>Value object.</strong> Обектите са неизменяеми и сравними по стойност.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">class Account{ private String owner; private double balance; Account(String o,double b){owner=o;balance=b;} void deposit(double x){ if(x&lt;=0) throw new IllegalArgumentException(); balance+=x; }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;stdexcept&gt;
+#include &lt;string&gt;
+class Account{ std::string owner; double balance; public: Account(std::string o,double b):owner(std::move(o)),balance(b){} void deposit(double x){ if(x&lt;=0) throw std::invalid_argument("x"); balance+=x; }};</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Клас/обект, атрибути/методи, instance/class/static, специални методи.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema24.html">⬅ Предишна тема</a>
+        <a href="tema26.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

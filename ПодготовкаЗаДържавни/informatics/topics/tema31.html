@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 31: Алгоритми за сортиране и търсене</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 31: Алгоритми за сортиране и търсене</h1>
+
+    <div class="topic-intro">Анотация от конспекта: последователно и двоично търсене, сортиране, brute-force, greedy, divide-and-conquer, dynamic programming, backtracking. Литература: [26], [27], [29].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Търсене</a></li>
+            <li><a href="#s1">1. Сортиране</a></li>
+            <li><a href="#s2">2. Brute-force</a></li>
+            <li><a href="#s3">3. Greedy</a></li>
+            <li><a href="#s4">4. Divide and conquer</a></li>
+            <li><a href="#s5">5. Dynamic programming и backtracking</a></li>
+            <li><a href="#s6">6. Кодови примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Търсене</h2>
+        <div class="definition"><strong>Последователно търсене.</strong> O(n), без предпоставки.</div>
+        <div class="definition"><strong><span class="term" data-term="binary_search_term">Двоично търсене</span>.</strong> O(log n), изисква сортиран масив.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Сортиране</h2>
+        <div class="definition"><strong>Основни методи.</strong> Selection, Insertion, Merge, Quick, Heap.</div>
+        <div class="theorem"><strong>Стабилност/сложност.</strong> Merge е стабилен O(n log n); Quick е средно O(n log n), worst O(n^2).</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Brute-force</h2>
+        <div class="definition"><strong>Пълно изчерпване.</strong> Преглежда всички варианти; просто, но скъпо.</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Greedy</h2>
+        <div class="definition"><strong><span class="term" data-term="greedy_term">Лаком алгоритъм</span>.</strong> Локално оптимален избор на всяка стъпка.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Divide and conquer</h2>
+        <div class="definition"><strong>Разделяй и владей.</strong> Разбиване на подзадачи + рекурсивно решение + сливане.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Dynamic programming и backtracking</h2>
+        <div class="definition"><strong><span class="term" data-term="dp_term">Динамично програмиране</span>.</strong> Оптимизация чрез запаметяване на подрешения.</div>
+        <div class="definition"><strong><span class="term" data-term="backtracking_term">Backtracking</span>.</strong> Търсене с връщане назад при невалидни клонове.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">class Search{ static int binSearch(int[] a,int x){ int l=0,r=a.length-1; while(l&lt;=r){ int m=(l+r)/2; if(a[m]==x) return m; if(a[m]&lt;x) l=m+1; else r=m-1;} return -1; }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;vector&gt;
+int binSearch(const std::vector&lt;int&gt;&amp; a,int x){ int l=0,r=(int)a.size()-1; while(l&lt;=r){ int m=(l+r)/2; if(a[m]==x) return m; if(a[m]&lt;x) l=m+1; else r=m-1; } return -1; }</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Кога се ползва двоично търсене; поне 1 сортиращ метод с анализ.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema30.html">⬅ Предишна тема</a>
+        <a href="tema32.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

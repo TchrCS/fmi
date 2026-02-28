@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 29: Дървовидни структури данни</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 29: Дървовидни структури данни</h1>
+
+    <div class="topic-intro">Анотация от конспекта: дървета, бинарно дърво, обходи preorder/inorder/postorder, DFS/BFS, BST и операции. Литература: [26], [27], [29].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Дефиниции</a></li>
+            <li><a href="#s1">1. Бинарно дърво</a></li>
+            <li><a href="#s2">2. Обходи</a></li>
+            <li><a href="#s3">3. BST операции</a></li>
+            <li><a href="#s4">4. Балансирани дървета</a></li>
+            <li><a href="#s5">5. Приложения</a></li>
+            <li><a href="#s6">6. Кодови примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Дефиниции</h2>
+        <div class="definition"><strong>Дърво.</strong> Йерархична структура от възли с root и поддървета.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Бинарно дърво</h2>
+        <div class="definition"><strong><span class="term" data-term="binary_tree_term">Бинарно дърво</span>.</strong> Всеки възел има най-много две деца.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Обходи</h2>
+        <div class="definition"><strong>Pre/In/Postorder.</strong> Стандартни DFS обходи с различен ред на посещение.</div>
+        <div class="definition"><strong><span class="term" data-term="dfs_term">DFS</span> / <span class="term" data-term="bfs_term">BFS</span>.</strong> Дълбочина / широчина.</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. BST операции</h2>
+        <div class="definition"><strong><span class="term" data-term="bst_term">BST</span>.</strong> Ляво поддърво &lt; възел &lt; дясно поддърво.</div>
+        <div class="lemma"><strong>Операции.</strong> search/insert/delete със средна сложност O(log n) при балансираност.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Балансирани дървета</h2>
+        <div class="example"><strong>Примери.</strong> AVL, Red-Black Tree.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Приложения</h2>
+        <div class="example"><strong>Къде се ползват.</strong> Индекси, компилатори, файлови системи, речници/множества.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">class Node{ int key; Node left,right; Node(int k){key=k;} } class Tree{ static void inorder(Node n){ if(n==null) return; inorder(n.left); System.out.print(n.key+" "); inorder(n.right);} }</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+struct Node{ int key; Node* l; Node* r; Node(int k):key(k),l(nullptr),r(nullptr){} }; void inorder(Node* n){ if(!n) return; inorder(n-&gt;l); std::cout&lt;&lt;n-&gt;key&lt;&lt;" "; inorder(n-&gt;r);} </code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Дефиниция на BST + трите обхода + една операция с анализ.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema28.html">⬅ Предишна тема</a>
+        <a href="tema30.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

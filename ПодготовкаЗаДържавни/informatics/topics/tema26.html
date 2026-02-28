@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 26: Наследяване, полиморфизъм, абстракция и капсулиране</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 26: Наследяване, полиморфизъм, абстракция и капсулиране</h1>
+
+    <div class="topic-intro">Анотация от конспекта: наследяване, йерархии, предефиниране, полиморфизъм, абстракция, капсулиране, ADT, изключения. Литература: [26], [28], [30], [34].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Наследяване</a></li>
+            <li><a href="#s1">1. Полиморфизъм</a></li>
+            <li><a href="#s2">2. Абстракция и капсулиране</a></li>
+            <li><a href="#s3">3. Абстрактни типове данни</a></li>
+            <li><a href="#s4">4. Изключения</a></li>
+            <li><a href="#s5">5. Йерархия на изключенията</a></li>
+            <li><a href="#s6">6. Кодови примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Наследяване</h2>
+        <div class="definition"><strong><span class="term" data-term="inheritance_term">Наследяване</span>.</strong> Клас-наследник разширява базов клас.</div>
+        <div class="lemma"><strong>Override.</strong> Предефиниране на метод с ново поведение.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Полиморфизъм</h2>
+        <div class="definition"><strong><span class="term" data-term="polymorphism_term">Полиморфизъм</span>.</strong> Един интерфейс, множество реализации.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Абстракция и капсулиране</h2>
+        <div class="definition"><strong><span class="term" data-term="abstraction_term">Абстракция</span>.</strong> Показваме важното, скриваме детайла.</div>
+        <div class="definition"><strong><span class="term" data-term="encapsulation_term">Капсулиране</span>.</strong> Контролиран достъп до вътрешно състояние.</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Абстрактни типове данни</h2>
+        <div class="definition"><strong>ADT.</strong> Описва какво прави структурата, не как е реализирана.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Изключения</h2>
+        <div class="definition"><strong><span class="term" data-term="exception_term">Изключение</span>.</strong> Механизъм за обработка на грешки чрез <code>try/except/finally</code>.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Йерархия на изключенията</h2>
+        <div class="example"><strong>Практика.</strong> Хвърляй конкретни изключения и прихващай най-тясно възможните класове.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">abstract class Shape{ abstract double area(); } class Rect extends Shape{ double w,h; Rect(double w,double h){this.w=w;this.h=h;} double area(){ return w*h; }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">struct Shape{ virtual double area() const=0; virtual ~Shape()=default; }; struct Rect:Shape{ double w,h; Rect(double w,double h):w(w),h(h){} double area() const override{ return w*h; }};</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Пример за наследяване + override + полиморфна функция + обработка на изключения.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema25.html">⬅ Предишна тема</a>
+        <a href="tema27.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 12: Случайни величини. Биномно разпределение</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 12: Случайни величини. Биномно разпределение</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Дискретни случайни величини и дискретно разпределение. Свойства на вероятностите (неотрицателност и нормираност). Дефиниция на моменти и връзка с математическо очакване и дисперсия. Биномно разпределение: дефиниция, математическо очакване, дисперсия, връзка със схема на Бернули и примерна задача. Литература: [4].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Основни определения</a></li>
+            <li><a href="#s1">1. Дискретни сл.в. и закон на разпределение</a></li>
+            <li><a href="#s2">2. Функция на разпределение на дискретна сл.в.</a></li>
+            <li><a href="#s3">3. Геометрично и биномно разпределение</a></li>
+            <li><a href="#s4">4. Числови характеристики на дискретна сл.в.</a></li>
+            <li><a href="#s5">5. Непрекъснати сл.в. Плътност и функция на разпределение</a></li>
+            <li><a href="#s6">6. Равномерно и нормално разпределение</a></li>
+            <li><a href="#s7">7. Стандартно нормално разпределение и нормиране</a></li>
+            <li><a href="#s8">8. Решени примери</a></li>
+            <li><a href="#s9">9. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Основни определения</h2>
+
+        <div class="definition"><strong>Случайна величина.</strong>
+            Случайната величина \(X\) е числова функция на изхода от опит, която приема
+            стойности от дефиниционно множество \(D_X\), като на всяка стойност съответства вероятност.
+            Примерно: \(P(X=x_1)=0.2\).
+        </div>
+
+        <div class="definition"><strong>Видове случайни величини.</strong>
+            <ul class="formula-list">
+                <li><strong>Дискретна</strong>: \(D_X\) е крайно или изброимо множество.</li>
+                <li><strong>Непрекъсната</strong>: \(D_X\) е интервал (или обединение от интервали) в \(\mathbb{R}\).</li>
+            </ul>
+        </div>
+
+        <div class="lemma"><strong>Закон за разпределение.</strong>
+            Описва връзката между възможните стойности на сл.в. и вероятностите им.
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Дискретни сл.в. и закон на разпределение</h2>
+
+        <div class="definition"><strong>Таблица на разпределение (дискретен случай).</strong>
+            За \(\xi\) със стойности \(x_1,x_2,\dots\) и вероятности \(p_i=P(\xi=x_i)\):
+            \[ p_i\ge 0,\qquad \sum_i p_i=1. \]
+        </div>
+
+        <div class="example"><strong>Проверка дали е закон за разпределение.</strong>
+            Ако вероятностите са \(0.2,0.3,0.1,0.4\), сумата е 1, значи таблицата е валидна.
+            Ако сумата не е 1, таблицата не задава закон за разпределение.
+        </div>
+
+        <div class="example"><strong>Лотариен пример.</strong>
+            От 100 билета: 1 награда от 50 лв, 10 награди от 1 лв, останалите 0.
+            Тогава:
+            \[ D_X=\{0,1,50\},\quad P(X=50)=0.01,\ P(X=1)=0.1,\ P(X=0)=0.89. \]
+            Проверка: \(0.89+0.1+0.01=1\).
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Функция на разпределение на дискретна сл.в.</h2>
+
+        <div class="definition"><strong>Функция на разпределение.</strong>
+            \[ F(x)=P(\xi&lt;x). \]
+            За дискретна сл.в. тя акумулира вероятности и е стъпаловидна.
+        </div>
+
+        <div class="theorem"><strong>Основни свойства на \(F(x)\).</strong>
+            <ul class="formula-list">
+                <li>\(F(x)\ge 0\).</li>
+                <li>\(F(x)\) е монотонно растяща.</li>
+                <li>\(P(a\le \xi \le b)=F(b)-F(a)\) (в използваната в лекцията конвенция).</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Пример с таблица \(\{1,4,5,7\}\).</strong>
+            Ако \(P(\xi=1)=0.4,\ P(\xi=4)=0.1,\ P(\xi=5)=0.3,\ P(\xi=7)=0.2\), то
+            \[ F(x)=\begin{cases}
+            0, & x&lt;1,\\
+            0.4, & 1\le x&lt;4,\\
+            0.5, & 4\le x&lt;5,\\
+            0.8, & 5\le x&lt;7,\\
+            1, & x\ge 7.
+            \end{cases} \]
+            Скоковете са равни на съответните вероятности.
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Геометрично и биномно разпределение</h2>
+
+        <div class="definition"><strong>Геометрично разпределение.</strong>
+            Правим независими опити до първи успех; \(p\) е вероятност за успех,
+            \(q=1-p\).
+            Ако \(\xi\) е броят неуспехи преди първия успех:
+            \[ P(\xi=k)=p q^k,\quad k=0,1,2,\dots \]
+        </div>
+
+        <div class="example"><strong>Стрелец.</strong>
+            При \(p=0.6\), \(q=0.4\):
+            \[ P(\xi=0)=0.6,\ P(\xi=1)=0.24,\ P(\xi=2)=0.096,\dots \]
+        </div>
+
+        <div class="definition"><strong>Биномно разпределение (схема на Бернули).</strong>
+            При \(n\) независими опита с вероятност за успех \(p\), \(q=1-p\),
+            ако \(\nu\) е броят успехи:
+            \[ P(\nu=k)=C_n^k p^k q^{n-k},\quad k=0,1,\dots,n. \]
+        </div>
+
+        <div class="example"><strong>4 хвърляния на монета.</strong>
+            За \(n=4\), \(p=q=0.5\):
+            \[ P(0)=0.0625,\ P(1)=0.25,\ P(2)=0.375,\ P(3)=0.25,\ P(4)=0.0625. \]
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Числови характеристики на дискретна сл.в.</h2>
+
+        <div class="definition"><strong>Математическо очакване.</strong>
+            \[ E(\xi)=\sum_i x_i p_i. \]
+        </div>
+
+        <div class="definition"><strong>Дисперсия и стандартно отклонение.</strong>
+            \[ D(\xi)=\sum_i (x_i-E(\xi))^2p_i
+            =\sum_i x_i^2p_i-[E(\xi)]^2,\qquad \sigma(\xi)=\sqrt{D(\xi)}. \]
+        </div>
+
+        <div class="definition"><strong>Мода.</strong>
+            Мода е стойността \(x_j\), при която вероятността е максимална.
+        </div>
+
+        <div class="example"><strong>Формули за основните дискретни разпределения.</strong>
+            <ul class="formula-list">
+                <li>Равномерно върху \(\{1,\dots,n\}\): \(p_k=1/n\), \(E=(n+1)/2\), \(D=(n^2-1)/12\).</li>
+                <li>Геометрично: \(E=q/p\), \(D=q/p^2\).</li>
+                <li>Биномно: \(E=np\), \(D=npq\).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Непрекъснати сл.в. Плътност и функция на разпределение</h2>
+
+        <div class="definition"><strong>Плътност \(f(x)\).</strong>
+            За непрекъсната сл.в. \(\xi\):
+            \[ f(x)\ge 0,\qquad \int_{-\infty}^{\infty} f(x)\,dx=1, \]
+            \[ P(\alpha&lt;\xi&lt;\beta)=\int_\alpha^\beta f(x)\,dx. \]
+        </div>
+
+        <div class="definition"><strong>Функция на разпределение.</strong>
+            \[ F(x)=P(\xi&lt;x)=\int_{-\infty}^{x} f(t)\,dt,\qquad f(x)=F'(x). \]
+        </div>
+
+        <div class="theorem"><strong>Свойства на \(F(x)\) (непрекъснат случай).</strong>
+            <ul class="formula-list">
+                <li>\(F(x)\) е монотонно растяща.</li>
+                <li>\(\lim_{x\to-\infty}F(x)=0\), \(\lim_{x\to\infty}F(x)=1\).</li>
+                <li>\(P(\alpha&lt;\xi&lt;\beta)=F(\beta)-F(\alpha)\).</li>
+            </ul>
+        </div>
+
+        <div class="definition"><strong>Числови характеристики.</strong>
+            \[ E(\xi)=\int_{-\infty}^{\infty} x f(x)\,dx,\qquad
+            D(\xi)=\int_{-\infty}^{\infty}(x-E(\xi))^2 f(x)\,dx. \]
+        </div>
+
+        <div class="definition"><strong>\(\alpha\)-квантил.</strong>
+            За \(0&lt;\alpha&lt;1\), \(x_\alpha\) е решение на
+            \[ F(x_\alpha)=\alpha. \]
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Равномерно и нормално разпределение</h2>
+
+        <div class="definition"><strong>Равномерно разпределение в \([a,b]\).</strong>
+            \[ f(x)=\begin{cases}
+            \frac{1}{b-a}, & a\le x\le b,\\
+            0, & \text{иначе},
+            \end{cases}
+            \quad
+            F(x)=\begin{cases}
+            0, & x&lt;a,\\
+            \frac{x-a}{b-a}, & a\le x\le b,\\
+            1, & x&gt;b.
+            \end{cases} \]
+        </div>
+
+        <div class="definition"><strong>Нормално разпределение \(N(m,\sigma)\).</strong>
+            \[ f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-m)^2}{2\sigma^2}},\quad \sigma&gt;0. \]
+            За него: \(E(\xi)=m\), \(D(\xi)=\sigma^2\), \(Mo=m\), \(Me=m\).
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Стандартно нормално разпределение и нормиране</h2>
+
+        <div class="definition"><strong>Стандартно нормално \(N(0,1)\).</strong>
+            \[ \varphi(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2},
+            \qquad
+            \Phi(x)=\int_{-\infty}^{x}\varphi(t)\,dt. \]
+        </div>
+
+        <div class="lemma"><strong>Полезни свойства.</strong>
+            <ul class="formula-list">
+                <li>\(\varphi(-x)=\varphi(x)\).</li>
+                <li>\(\Phi(-x)=1-\Phi(x)\).</li>
+                <li>\(P(\alpha&lt;\xi&lt;\beta)=\Phi(\beta)-\Phi(\alpha)\) за \(\xi\sim N(0,1)\).</li>
+            </ul>
+        </div>
+
+        <div class="definition"><strong>Нормиране (стандартизиране).</strong>
+            Ако \(\xi\sim N(m,\sigma)\), то
+            \[ Z=\frac{\xi-m}{\sigma}\sim N(0,1), \]
+            и
+            \[ P(\alpha&lt;\xi&lt;\beta)=\Phi\!\left(\frac{\beta-m}{\sigma}\right)-\Phi\!\left(\frac{\alpha-m}{\sigma}\right). \]
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Решени примери</h2>
+
+        <div class="example"><strong>Пример 1 (по зададена \(F(x)\)).</strong>
+            Нека
+            \[ F(x)=\begin{cases}
+            0, & x\le 0,\\
+            \frac{6x-x^2}{9}, & 0&lt;x\le 3,\\
+            1, & x\ge 3.
+            \end{cases} \]
+            Тогава
+            \[
+            P(2\le\xi&lt;4)=F(4)-F(2)=1-\frac{6\cdot2-2^2}{9}
+            =1-\frac{8}{9}=\frac{1}{9}.
+            \]
+            Плътността е
+            \[ f(x)=F'(x)=\begin{cases}
+            0, & x\le 0,\\
+            \frac{6-2x}{9}, & 0&lt;x\le 3,\\
+            0, & x&gt;3.
+            \end{cases} \]
+        </div>
+
+        <div class="example"><strong>Пример 2 (нормално разпределение).</strong>
+            Ако \(\xi\sim N(6,0.4)\), то
+            \[ P(\xi&lt;1.6)=\Phi\!\left(\frac{1.6-6}{0.4}\right)=\Phi(-11). \]
+            Квантил при \(\alpha=0.95\): решаваме \(F(x_{0.95})=0.95\), т.е.
+            \[ \Phi\!\left(\frac{x_{0.95}-6}{0.4}\right)=0.95. \]
+            От таблица \(\Phi(1.65)\approx 0.95\), следователно
+            \[ x_{0.95}=6+0.4\cdot1.65=6.66. \]
+        </div>
+    </section>
+
+    <section id="s9" class="topic-section">
+        <h2>9. Изпитни акценти</h2>
+
+        <div class="definition"><strong>Минимум за пълен отговор.</strong>
+            <ul class="formula-list">
+                <li>Разлика между дискретна и непрекъсната сл.в.</li>
+                <li>Дефиниция и свойства на функцията на разпределение.</li>
+                <li>Формули за \(E\), \(D\), \(Mo\) при дискретен случай.</li>
+                <li>Плътност и връзка \(f(x)=F'(x)\) при непрекъснат случай.</li>
+                <li>Биномно/геометрично/нормално разпределение и нормиране.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Чести грешки.</strong>
+            <ul class="formula-list">
+                <li>Забравяне на условието \(\sum p_i=1\) при дискретно разпределение.</li>
+                <li>Смесване на \(P(\xi=x)\) при непрекъсната сл.в. (там е 0).</li>
+                <li>Грешно нормиране: \((x-m)/\sigma\) вместо друга формула.</li>
+                <li>Пропуск на скобите при \(F(\beta)-F(\alpha)\).</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema11.html">⬅ Предишна тема</a>
+        <a href="tema13.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

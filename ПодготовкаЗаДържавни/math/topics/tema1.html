@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 1: Уравнения на права в равнината</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 1: Уравнения на права в равнината</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Векторно-параметрично уравнение на права. Координатни (скаларни) параметрични уравнения на права в равнината. Теорема за общо уравнение на права в равнината. Взаимни положения между две прави в равнината. Декартово уравнение на права в равнината. Нормално уравнение на права в равнината. Разстояние от точка до права. Полуравнини. Литература: [16].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. <span class="term" data-term="coordinate_system">Координатна система</span> за темата</a></li>
+            <li><a href="#s1">1. <span class="term" data-term="parametric_equation">Параметрични уравнения</span> и <span class="term" data-term="canonical_equation">канонични уравнения</span></a></li>
+            <li><a href="#s2">2. <span class="term" data-term="general_equation">Общо уравнение</span> на <span class="term" data-term="line">права</span></a></li>
+            <li><a href="#s3">3. <span class="term" data-term="cartesian_equation">Декартово уравнение</span> и <span class="term" data-term="slope">ъглов коефициент</span></a></li>
+            <li><a href="#s4">4. Взаимно положение на две <span class="term" data-term="line">прави</span></a></li>
+            <li><a href="#s5">5. <span class="term" data-term="hesse_normal_form">Нормално уравнение</span> и <span class="term" data-term="point_line_distance">разстояние</span></a></li>
+            <li><a href="#s6">6. <span class="term" data-term="half_plane">Полуравнини</span> и <span class="term" data-term="linear_inequality">линейни неравенства</span></a></li>
+            <li><a href="#s7">7. <span class="term" data-term="two_point_equation">Права през две точки</span></a></li>
+            <li><a href="#s8">8. <span class="term" data-term="angle_between_lines">Ъгъл между две прави</span></a></li>
+            <li><a href="#s9">9. <span class="term" data-term="line_bundle">Сноп прави</span> и разстояние между успоредни</a></li>
+            <li><a href="#s10">10. Задачи и стратегия за решаване</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Координатна система за темата</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Работим в <span class="term" data-term="affine_coordinate_system">афинна координатна система</span> в равнината \(\mathbb{R}^2\):
+            фиксираме начало \(O\) и базис \((\vec e_1,\vec e_2)\), чрез които всяка точка има координати \((x,y)\).
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Всяка точка \(M\) в равнината има единствени координати \(M(x,y)\),
+            където \(x\) е абсциса, а \(y\) е ордината.
+        </div>
+
+        <div class="theorem">
+            <strong>Кратко описание на системата.</strong> Линейните уравнения на прави (параметрични, общи, канонични)
+            се разглеждат в афинна постановка. За метрични величини като ъгъл, перпендикулярност и разстояние
+            преминаваме към <span class="term" data-term="cartesian_coordinate_system">декартова (ортонормирана) координатна система</span>.
+        </div>
+
+        <div class="proof">
+            <strong>Обосновка.</strong> В афинната равнина \((O,\vec e_1,\vec e_2)\) всяка точка се записва еднозначно като
+            \[
+            \overrightarrow{OM}=x\vec e_1+y\vec e_2,
+            \]
+            което е достатъчно за линейни уравнения и колинеарност. Когато \(\vec e_1,\vec e_2\) са ортонормирани,
+            се дефинират скаларно произведение, норма и ъгъл:
+            \[
+            \|\vec u\|=\sqrt{\vec u\cdot\vec u},\qquad \cos\varphi=\frac{\vec u\cdot\vec v}{\|\vec u\|\,\|\vec v\|}.
+            \]
+            Затова формулите за разстояние и ъгли са валидни в декартовата специализация на същата координатна постановка.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> В афинна система точката \(A(3,-2)\) има координати спрямо избрания базис.
+            Ако базисът е ортонормиран (декартов случай), интерпретираме \(x\) и \(y\) като ортогонални проекции по осите.
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 240" role="img" aria-label="Афинна координатна система и декартов частен случай">
+                <line x1="40" y1="120" x2="500" y2="120" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="260" y1="220" x2="260" y2="20" stroke="#2c3e50" stroke-width="2"></line>
+                <text x="495" y="114" font-size="13">x</text>
+                <text x="266" y="26" font-size="13">y</text>
+                <circle cx="260" cy="120" r="4" fill="#2c3e50"></circle>
+                <text x="268" y="116" font-size="13">O(0,0)</text>
+                <circle cx="340" cy="170" r="4" fill="#e67e22"></circle>
+                <text x="348" y="166" font-size="13">A(3,-2)</text>
+                <line x1="340" y1="170" x2="340" y2="120" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                <line x1="340" y1="170" x2="260" y2="170" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                <text x="56" y="36" font-size="12">Афинна система (общо)</text>
+                <text x="56" y="52" font-size="12">Ортонормирана = декартов частен случай</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Параметрични и канонични уравнения</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Нека е дадена точка \(M_0(x_0,y_0)\) и ненулев <span class="term" data-term="direction_vector">насочващ вектор</span> \(\vec v=(a,b)\).
+            <span class="term" data-term="line">Правата</span> \(g\) е множеството от точки \(M(x,y)\), за които \(\overrightarrow{M_0M}=\lambda\vec v\), \(\lambda\in\mathbb R\).
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Ако \(\overrightarrow{M_0M}=\lambda(a,b)\), то координатите на \(M\) удовлетворяват
+            \[
+            x=x_0+\lambda a,\qquad y=y_0+\lambda b.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> <span class="term" data-term="parametric_equation">Параметричното уравнение</span> на <span class="term" data-term="line">права</span> през \(M_0(x_0,y_0)\) с вектор \((a,b)\neq(0,0)\) е
+            \[
+            \begin{cases}
+            x=x_0+\lambda a\\
+            y=y_0+\lambda b
+            \end{cases},\quad \lambda\in\mathbb R.
+            \]
+            Ако \(a\neq0\) и \(b\neq0\), то <span class="term" data-term="canonical_equation">каноничната форма</span> е
+            \[
+            \frac{x-x_0}{a}=\frac{y-y_0}{b}.
+            \]
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> По дефиниция за права през \(M_0\) с насочващ вектор \(\vec v=(a,b)\) имаме
+            \[
+            \overrightarrow{M_0M}=\lambda\vec v,\qquad \lambda\in\mathbb R.
+            \]
+            В координати:
+            \[
+            (x-x_0,\;y-y_0)=\lambda(a,b).
+            \]
+            Приравняваме компонентите и получаваме
+            \[
+            x=x_0+\lambda a,\qquad y=y_0+\lambda b.
+            \]
+            Това е параметричната форма. Ако \(a\neq0,\;b\neq0\), изразяваме \(\lambda\) от всяко равенство:
+            \[
+            \lambda=\frac{x-x_0}{a}=\frac{y-y_0}{b},
+            \]
+            откъдето следва каноничната форма. Обратно, ако е изпълнена каноничната форма, съществува \(\lambda\),
+            за което двете равенства са верни, следователно точката лежи на правата.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> През точка \(M_0(1,-2)\) и вектор \((3,4)\):
+            \[
+            x=1+3\lambda,\qquad y=-2+4\lambda.
+            \]
+            Канонична форма:
+            \[
+            \frac{x-1}{3}=\frac{y+2}{4}.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Права през точка и насочващ вектор">
+                <defs>
+                    <marker id="arrow1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#2c3e50"></path>
+                    </marker>
+                </defs>
+                <line x1="30" y1="190" x2="500" y2="30" stroke="#3498db" stroke-width="3"></line>
+                <circle cx="150" cy="145" r="5" fill="#2c3e50"></circle>
+                <text x="160" y="140" font-size="14">M₀(x₀, y₀)</text>
+                <line x1="150" y1="145" x2="230" y2="118" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrow1)"></line>
+                <text x="236" y="114" font-size="14">v(a,b)</text>
+                <circle cx="290" cy="98" r="5" fill="#e67e22"></circle>
+                <text x="300" y="95" font-size="14">M(x,y)</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Общо уравнение на права</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Вектор \(\vec n=(A,B)\neq(0,0)\) се нарича <em><span class="term" data-term="normal_vector">нормален вектор</span></em> на <span class="term" data-term="line">права</span>,
+            ако е перпендикулярен на всеки неин насочващ вектор.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> За точка \(M(x,y)\) от права през \(M_0(x_0,y_0)\) с нормален вектор \((A,B)\) е изпълнено:
+            \[
+            A(x-x_0)+B(y-y_0)=0.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> Всяка <span class="term" data-term="line">права</span> в равнината има <span class="term" data-term="general_equation">общо уравнение</span>
+            \[
+            Ax+By+C=0,\qquad A^2+B^2>0,
+            \]
+            и обратно, всяко такова уравнение задава <span class="term" data-term="line">права</span>.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> (Необходимост) Нека \(g\) е права и \(\vec n=(A,B)\neq(0,0)\) е неин нормален вектор.
+            За всяка точка \(M(x,y)\in g\) векторът \(\overrightarrow{M_0M}\) е перпендикулярен на \(\vec n\), тоест
+            \[
+            \vec n\cdot \overrightarrow{M_0M}=0
+            \;\Longleftrightarrow\;
+            A(x-x_0)+B(y-y_0)=0.
+            \]
+            След разкриване:
+            \[
+            Ax+By+(-Ax_0-By_0)=0.
+            \]
+            Обозначаваме \(C=-Ax_0-By_0\) и получаваме \(Ax+By+C=0\), като \(A^2+B^2>0\).
+            (Достатъчност) Нека е дадено \(Ax+By+C=0\), \((A,B)\neq(0,0)\). Вземаме фиксирана точка \(M_0(x_0,y_0)\),
+            която удовлетворява уравнението. Тогава за произволна точка \(M(x,y)\):
+            \[
+            (Ax+By+C)-(Ax_0+By_0+C)=0
+            \]
+            \[
+            \Longleftrightarrow\;A(x-x_0)+B(y-y_0)=0
+            \Longleftrightarrow\;\vec n\cdot\overrightarrow{M_0M}=0.
+            \]
+            Следователно множеството от решения е права с нормален вектор \((A,B)\).
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> През \(P(2,1)\) с нормален вектор \((3,-2)\):
+            \[
+            3(x-2)-2(y-1)=0 \iff 3x-2y-4=0.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Нормален вектор към права">
+                <defs>
+                    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#2c3e50"></path>
+                    </marker>
+                </defs>
+                <line x1="60" y1="170" x2="470" y2="80" stroke="#3498db" stroke-width="3"></line>
+                <circle cx="250" cy="127" r="5" fill="#2c3e50"></circle>
+                <line x1="250" y1="127" x2="250" y2="52" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrow2)"></line>
+                <text x="258" y="54" font-size="14">n(A,B)</text>
+                <text x="272" y="126" font-size="14">M₀</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Декартово уравнение и ъглов коефициент</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Числото \(k=\tan\alpha\) се нарича <em><span class="term" data-term="slope">ъглов коефициент</span></em> на <span class="term" data-term="line">права</span>,
+            където \(\alpha\) е ъгълът с положителната посока на \(Ox\).
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Ако \(B\neq0\), от \(Ax+By+C=0\) получаваме
+            \[
+            y=-\frac{A}{B}x-\frac{C}{B}.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> Всяка непаралелна на \(Oy\) <span class="term" data-term="line">права</span> се записва в <span class="term" data-term="cartesian_equation">декартова форма</span> като
+            \[
+            y=kx+n,
+            \]
+            където \(k=-\frac AB\), \(n=-\frac CB\).
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Започваме от общата форма
+            \[
+            Ax+By+C=0,\qquad B\neq0.
+            \]
+            Решаваме по \(y\):
+            \[
+            By=-Ax-C,\qquad
+            y=-\frac ABx-\frac CB.
+            \]
+            Полагаме
+            \[
+            k=-\frac AB,\qquad n=-\frac CB,
+            \]
+            и получаваме \(y=kx+n\). Ако \(x=0\), то \(y=n\), затова \(n\) е ординатният отрез.
+            Ако \(\alpha\) е ъгълът с оста \(Ox\), за насочващ вектор \((1,k)\) имаме
+            \[
+            \tan\alpha=\frac{k}{1}=k,
+            \]
+            следователно \(k\) е ъгловият коефициент.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> \(2x-4y+8=0\Rightarrow y=\frac12x+2\).
+            Следователно \(k=0.5\), \(n=2\), правата пресича \(Oy\) в \((0,2)\).
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 260" role="img" aria-label="Декартова форма y=kx+n">
+                <line x1="40" y1="220" x2="500" y2="220" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="80" y1="240" x2="80" y2="20" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="40" y1="180" x2="470" y2="70" stroke="#e67e22" stroke-width="3"></line>
+                <text x="485" y="225" font-size="13">x</text>
+                <text x="84" y="25" font-size="13">y</text>
+                <circle cx="80" cy="180" r="4" fill="#e67e22"></circle>
+                <text x="88" y="175" font-size="13">(0,n)</text>
+                <path d="M140 206 A28 28 0 0 1 167 193" fill="none" stroke="#3498db" stroke-width="2"></path>
+                <text x="170" y="196" font-size="13">α</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Взаимно положение на две прави</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Нека
+            \[
+            g_1: A_1x+B_1y+C_1=0,\qquad g_2: A_2x+B_2y+C_2=0.
+            \]
+            Техните нормални вектори са \(\vec n_1=(A_1,B_1)\), \(\vec n_2=(A_2,B_2)\).
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong>
+            \[
+            g_1\perp g_2 \iff A_1A_2+B_1B_2=0,
+            \]
+            защото \(\vec n_1\cdot\vec n_2=0\), тоест правите са <span class="term" data-term="perpendicular_lines">перпендикулярни</span>.
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема (критерии).</strong>
+            <ul class="formula-list">
+                <li>Пресичащи се: \(\frac{A_1}{A_2}\neq\frac{B_1}{B_2}\).</li>
+                <li><span class="term" data-term="parallel_lines">Успоредни прави</span> (различни): \(\frac{A_1}{A_2}=\frac{B_1}{B_2}\neq\frac{C_1}{C_2}\).</li>
+                <li>Съвпадащи: \(\frac{A_1}{A_2}=\frac{B_1}{B_2}=\frac{C_1}{C_2}\).</li>
+            </ul>
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Разглеждаме системата
+            \[
+            \begin{cases}
+            A_1x+B_1y+C_1=0,\\
+            A_2x+B_2y+C_2=0.
+            \end{cases}
+            \]
+            Нейният определител е
+            \[
+            \Delta=A_1B_2-A_2B_1.
+            \]
+            Ако \(\Delta\neq0\), по Крамер системата има единствено решение, следователно правите се пресичат в една точка.
+            Ако \(\Delta=0\), векторите \((A_1,B_1)\) и \((A_2,B_2)\) са колинеарни и правите са успоредни или съвпадащи.
+            За да различим двата случая, сравняваме и свободните членове:
+            \[
+            \frac{A_1}{A_2}=\frac{B_1}{B_2}=\frac{C_1}{C_2}\Rightarrow \text{съвпадат},
+            \]
+            \[
+            \frac{A_1}{A_2}=\frac{B_1}{B_2}\neq\frac{C_1}{C_2}\Rightarrow \text{успоредни различни}.
+            \]
+            Лемата за перпендикулярност следва от \(\vec n_1\cdot\vec n_2=0\).
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> \(g_1: x+2y-1=0\), \(g_2: 2x+4y+5=0\).
+            \(\frac{1}{2}=\frac{2}{4}\), но \(\frac{-1}{5}\neq\frac{1}{2}\), следователно правите са успоредни и различни.
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Взаимни положения на две прави">
+                <line x1="30" y1="170" x2="250" y2="40" stroke="#3498db" stroke-width="3"></line>
+                <line x1="30" y1="150" x2="250" y2="20" stroke="#3498db" stroke-width="3" stroke-dasharray="8 5"></line>
+                <text x="35" y="187" font-size="13">успоредни</text>
+                <line x1="290" y1="180" x2="490" y2="50" stroke="#e67e22" stroke-width="3"></line>
+                <line x1="290" y1="55" x2="490" y2="185" stroke="#2c3e50" stroke-width="3"></line>
+                <circle cx="390" cy="116" r="4" fill="#111"></circle>
+                <text x="396" y="111" font-size="13">пресичане</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Нормално уравнение и разстояние</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> <span class="term" data-term="hesse_normal_form">Нормалната форма (Хесе)</span> на <span class="term" data-term="line">права</span> е
+            \[
+            x\cos\varphi+y\sin\varphi-p=0,
+            \]
+            където \(p\ge0\) е разстоянието от \(O(0,0)\) до правата.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Ако \(g:Ax+By+C=0\), то единичен нормален вектор е
+            \[
+            \hat n=\left(\frac{A}{\sqrt{A^2+B^2}},\frac{B}{\sqrt{A^2+B^2}}\right).
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема (<span class="term" data-term="point_line_distance">разстояние от точка до права</span>).</strong>
+            За \(M_1(x_1,y_1)\) и \(g:Ax+By+C=0\):
+            \[
+            d(M_1,g)=\frac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}.
+            \]
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нека \(M_0(x_0,y_0)\in g\), т.е.
+            \[
+            Ax_0+By_0+C=0.
+            \]
+            Нормален вектор на правата е \(\vec n=(A,B)\). Перпендикулярното разстояние от \(M_1\) до \(g\)
+            е абсолютната стойност на проекцията на \(\overrightarrow{M_0M_1}\) върху посоката на \(\vec n\):
+            \[
+            d=\frac{|\vec n\cdot\overrightarrow{M_0M_1}|}{\|\vec n\|}
+            =\frac{|A(x_1-x_0)+B(y_1-y_0)|}{\sqrt{A^2+B^2}}.
+            \]
+            Разделяме числителя:
+            \[
+            A(x_1-x_0)+B(y_1-y_0)=Ax_1+By_1-(Ax_0+By_0)=Ax_1+By_1+C.
+            \]
+            Следователно
+            \[
+            d(M_1,g)=\frac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}.
+            \]
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> \(M(1,-1)\), \(g:3x+4y-8=0\):
+            \[
+            d=\frac{|3\cdot1+4\cdot(-1)-8|}{\sqrt{3^2+4^2}}=\frac{9}{5}=1.8.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Разстояние от точка до права">
+                <defs>
+                    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#2c3e50"></path>
+                    </marker>
+                </defs>
+                <line x1="40" y1="170" x2="490" y2="80" stroke="#3498db" stroke-width="3"></line>
+                <circle cx="300" cy="40" r="5" fill="#e67e22"></circle>
+                <text x="307" y="37" font-size="13">M₁</text>
+                <line x1="300" y1="40" x2="250" y2="128" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrow3)"></line>
+                <text x="266" y="88" font-size="13">d</text>
+                <circle cx="250" cy="128" r="4" fill="#2c3e50"></circle>
+                <text x="257" y="125" font-size="13">H</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Полуравнини и линейни неравенства</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Нека \(L(x,y)=Ax+By+C\). Множествата
+            \(L(x,y)&gt;0\) и \(L(x,y)&lt;0\) са двете отворени <span class="term" data-term="half_plane">полуравнини</span>,
+            определени от граничната <span class="term" data-term="line">права</span> \(L(x,y)=0\).
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Точки \(P,Q\) са в една и съща полуравнина спрямо \(L=0\), ако
+            \[
+            L(P)\cdot L(Q)&gt;0.
+            \]
+            Ако \(L(P)\cdot L(Q)&lt;0\), те са в различни полуравнини.
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> <span class="term" data-term="line">Правата</span> \(L(x,y)=0\) разделя равнината на две <span class="term" data-term="half_plane">полуравнини</span>,
+            в които знакът на \(L\) е постоянен.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нека \(L(x,y)=Ax+By+C\), \((A,B)\neq(0,0)\). Множеството \(L=0\) е права.
+            Тъй като \(L\) е непрекъсната функция, знакът на \(L\) не може да се сменя без да премине през нула.
+            Следователно всяка свързана област, в която няма точки от правата \(L=0\), има постоянен знак на \(L\).
+            Комплементът на една права в равнината има точно две свързани компоненти; те са полуравнините
+            \[
+            L>0 \quad\text{и}\quad L<0.
+            \]
+            За точки \(P,Q\): ако \(L(P)L(Q)>0\), знаците съвпадат и точките са в една полуравнина;
+            ако \(L(P)L(Q)<0\), знаците са различни и точките са в различни полуравнини.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> За \(L(x,y)=x-y+1\):
+            \(P(2,0)\Rightarrow L(P)=3&gt;0\), \(Q(-1,2)\Rightarrow L(Q)=-2&lt;0\).
+            Точките са в различни полуравнини.
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 240" role="img" aria-label="Полуравнини спрямо права">
+                <polygon points="40,40 40,220 330,220 330,90" fill="#eaf6ff"></polygon>
+                <polygon points="330,90 330,220 500,220 500,40" fill="#fff3e6"></polygon>
+                <line x1="40" y1="200" x2="500" y2="60" stroke="#2c3e50" stroke-width="3"></line>
+                <text x="90" y="90" font-size="14">L(x,y) &gt; 0</text>
+                <text x="390" y="180" font-size="14">L(x,y) &lt; 0</text>
+                <text x="345" y="82" font-size="14">L(x,y)=0</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Права през две точки</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> Нека са дадени две различни точки \(A(x_1,y_1)\), \(B(x_2,y_2)\).
+            <span class="term" data-term="line">Правата</span> \(AB\) е единствената права, която минава през двете точки.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Насочващ вектор на правата \(AB\) е
+            \[
+            \vec v=(x_2-x_1,\; y_2-y_1).
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> <span class="term" data-term="two_point_equation">Уравнение на права през две точки</span>:
+            \[
+            \begin{vmatrix}
+            x-x_1 & y-y_1\\
+            x_2-x_1 & y_2-y_1
+            \end{vmatrix}=0
+            \]
+            или еквивалентно
+            \[
+            \frac{x-x_1}{x_2-x_1}=\frac{y-y_1}{y_2-y_1},
+            \]
+            когато знаменателите са ненулеви.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нека \(M(x,y)\) е произволна точка. Точките \(A,B,M\) са колинеарни
+            тогава и само тогава, когато векторите
+            \[
+            \overrightarrow{AB}=(x_2-x_1,\;y_2-y_1),\qquad
+            \overrightarrow{AM}=(x-x_1,\;y-y_1)
+            \]
+            са линейно зависими. За два вектора в \(\mathbb R^2\) това е еквивалентно на
+            \[
+            \det\begin{pmatrix}
+            x-x_1 & y-y_1\\
+            x_2-x_1 & y_2-y_1
+            \end{pmatrix}=0.
+            \]
+            Получаваме търсеното уравнение на правата \(AB\). Ако \(x_2\neq x_1\) и \(y_2\neq y_1\),
+            делим по съответните разлики и получаваме каноничната форма с два знаменателя.
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> През \(A(1,2)\), \(B(4,-1)\):
+            \[
+            \frac{x-1}{3}=\frac{y-2}{-3}\;\Longrightarrow\;x+y-3=0.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Права през две точки">
+                <line x1="60" y1="180" x2="470" y2="50" stroke="#3498db" stroke-width="3"></line>
+                <circle cx="150" cy="150" r="5" fill="#2c3e50"></circle>
+                <text x="160" y="146" font-size="13">A(x₁,y₁)</text>
+                <circle cx="350" cy="88" r="5" fill="#2c3e50"></circle>
+                <text x="360" y="84" font-size="13">B(x₂,y₂)</text>
+                <circle cx="260" cy="117" r="5" fill="#e67e22"></circle>
+                <text x="270" y="113" font-size="13">M(x,y)</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Ъгъл между две прави</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> <span class="term" data-term="angle_between_lines">Ъгълът между две прави</span> е по-малкият ъгъл,
+            който те сключват при пресичане.
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Ако правите имат насочващи вектори \(\vec v_1=(a_1,b_1)\), \(\vec v_2=(a_2,b_2)\), тогава
+            \[
+            \tan\varphi=\left|\frac{a_1b_2-a_2b_1}{a_1a_2+b_1b_2}\right|.
+            \]
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> За
+            \(g_1:A_1x+B_1y+C_1=0\), \(g_2:A_2x+B_2y+C_2=0\):
+            \[
+            \tan\varphi=\left|\frac{A_1B_2-A_2B_1}{A_1A_2+B_1B_2}\right|.
+            \]
+            Оттук следват критериите за успоредност и перпендикулярност.
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нека \(\vec v_1,\vec v_2\) са насочващи вектори на правите.
+            За ъгъла \(\varphi\) между правите важи формулата за ъгъл между вектори:
+            \[
+            \tan\varphi=\left|\frac{\det(\vec v_1,\vec v_2)}{\vec v_1\cdot\vec v_2}\right|.
+            \]
+            За \(g_i:A_ix+B_iy+C_i=0\) нормалният вектор е \(\vec n_i=(A_i,B_i)\), а насочващ може да се вземе
+            \(\vec v_i=(-B_i,A_i)\). Тогава
+            \[
+            \det(\vec v_1,\vec v_2)=A_1B_2-A_2B_1,\qquad
+            \vec v_1\cdot\vec v_2=A_1A_2+B_1B_2.
+            \]
+            Замествайки, получаваме
+            \[
+            \tan\varphi=\left|\frac{A_1B_2-A_2B_1}{A_1A_2+B_1B_2}\right|.
+            \]
+            Ако числителят е нула, \(\varphi=0\) (успоредност); ако знаменателят е нула, \(\varphi=90^\circ\) (перпендикулярност).
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> \(g_1:x-y=0\), \(g_2:x=0\):
+            \[
+            \tan\varphi=\left|\frac{1\cdot 1-1\cdot 0}{1\cdot 0+(-1)\cdot 1}\right|=1 \Rightarrow \varphi=45^\circ.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Ъгъл между две прави">
+                <line x1="80" y1="180" x2="440" y2="40" stroke="#e67e22" stroke-width="3"></line>
+                <line x1="250" y1="200" x2="250" y2="20" stroke="#2c3e50" stroke-width="3"></line>
+                <circle cx="250" cy="114" r="4" fill="#111"></circle>
+                <path d="M250 142 A28 28 0 0 1 271 126" fill="none" stroke="#3498db" stroke-width="2"></path>
+                <text x="276" y="127" font-size="13">φ</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s9" class="topic-section">
+        <h2>9. Сноп прави и разстояние между успоредни прави</h2>
+
+        <div class="definition">
+            <strong>Дефиниция.</strong> <span class="term" data-term="line_bundle">Сноп прави</span> е еднопараметрично семейство прави.
+            Ако \(g_1=0\), \(g_2=0\) са две пресичащи се прави, то техният сноп е
+            \[
+            g_1+\lambda g_2=0,\qquad \lambda\in\mathbb R.
+            \]
+        </div>
+
+        <div class="lemma">
+            <strong>Лема.</strong> Всяка права от този сноп минава през общата точка на \(g_1\) и \(g_2\).
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема.</strong> За успоредни прави
+            \[
+            Ax+By+C_1=0,\qquad Ax+By+C_2=0
+            \]
+            <span class="term" data-term="distance_between_parallel_lines">разстоянието между тях</span> е
+            \[
+            d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}.
+            \]
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> Нека
+            \[
+            g_1:Ax+By+C_1=0,\qquad g_2:Ax+By+C_2=0.
+            \]
+            Вземаме произволна точка \(M(x_0,y_0)\in g_1\), значи
+            \[
+            Ax_0+By_0+C_1=0 \;\Longrightarrow\; Ax_0+By_0=-C_1.
+            \]
+            Разстоянието между успоредните прави е разстоянието от \(M\) до \(g_2\):
+            \[
+            d=\frac{|Ax_0+By_0+C_2|}{\sqrt{A^2+B^2}}
+            =\frac{|-C_1+C_2|}{\sqrt{A^2+B^2}}
+            =\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}.
+            \]
+            Резултатът не зависи от избора на \(M\), защото всички точки на \(g_1\) са на еднакво
+            перпендикулярно разстояние от \(g_2\).
+        </div>
+
+        <div class="example">
+            <strong>Пример.</strong> За правите \(2x-y+1=0\) и \(2x-y-4=0\):
+            \[
+            d=\frac{|1-(-4)|}{\sqrt{2^2+(-1)^2}}=\frac{5}{\sqrt5}=\sqrt5.
+            \]
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема).</strong>
+            <svg viewBox="0 0 520 220" role="img" aria-label="Сноп и разстояние между успоредни прави">
+                <line x1="40" y1="165" x2="480" y2="70" stroke="#3498db" stroke-width="3"></line>
+                <line x1="40" y1="195" x2="480" y2="100" stroke="#3498db" stroke-width="3" stroke-dasharray="8 5"></line>
+                <line x1="280" y1="92" x2="262" y2="172" stroke="#2c3e50" stroke-width="2"></line>
+                <text x="271" y="136" font-size="13">d</text>
+                <circle cx="130" cy="145" r="4" fill="#e67e22"></circle>
+                <line x1="130" y1="145" x2="440" y2="30" stroke="#6a5acd" stroke-width="2"></line>
+                <line x1="130" y1="145" x2="470" y2="160" stroke="#6a5acd" stroke-width="2"></line>
+                <text x="136" y="141" font-size="13">P</text>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s10" class="topic-section">
+        <h2>10. Задачи и стратегия за решаване</h2>
+
+        <div class="definition">
+            <strong>Дефиниция (работен шаблон).</strong> При задача за права обикновено първо се избира удобна форма:
+            <ul class="formula-list">
+                <li>през точка и вектор: параметрична форма;</li>
+                <li>през точка и нормала: обща форма;</li>
+                <li>наклон и отрез: декартова форма.</li>
+            </ul>
+        </div>
+
+        <div class="lemma">
+            <strong>Лема (практическа).</strong> Ако целта е разстояние, най-бързата форма е
+            \(Ax+By+C=0\), защото се ползва директно формулата за \(d(M,g)\).
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема (често използвани формули).</strong>
+            <ul class="formula-list">
+                <li><span class="term" data-term="parallel_lines">Успоредност</span>: \(g_1\parallel g_2\iff A_1B_2-A_2B_1=0\).</li>
+                <li><span class="term" data-term="perpendicular_lines">Перпендикулярност</span>: \(g_1\perp g_2\iff A_1A_2+B_1B_2=0\).</li>
+                <li><span class="term" data-term="point_line_distance">Разстояние точка-права</span>: \(d(M,g)=\frac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}\).</li>
+            </ul>
+        </div>
+
+        <div class="proof">
+            <strong>Доказателство.</strong> За
+            \[
+            g_i:A_ix+B_iy+C_i=0
+            \]
+            нормалите са \(\vec n_i=(A_i,B_i)\).
+            Успоредност означава колинеарност на нормалите:
+            \[
+            \vec n_1\parallel \vec n_2
+            \Longleftrightarrow
+            A_1B_2-A_2B_1=0.
+            \]
+            Перпендикулярност означава ортогоналност:
+            \[
+            \vec n_1\cdot\vec n_2=0
+            \Longleftrightarrow
+            A_1A_2+B_1B_2=0.
+            \]
+            Формулата за \(d(M,g)\) се получава от проекция на \(\overrightarrow{M_0M}\) върху нормалния вектор на \(g\),
+            както бе доказано в раздел 5:
+            \[
+            d(M,g)=\frac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}.
+            \]
+        </div>
+
+        <div class="example">
+            <strong>Примерна задача.</strong> Намерете права през \(P(2,-1)\), успоредна на \(3x-y+7=0\).
+            Успоредна права има същите \(A,B\), т.е. \(3x-y+C=0\). От \(P\):
+            \[
+            3\cdot2-(-1)+C=0\Rightarrow C=-7.
+            \]
+            Отговор: \(3x-y-7=0\).
+        </div>
+
+        <div class="diagram">
+            <strong>Чертеж (схема за решение).</strong>
+            <svg viewBox="0 0 520 170" role="img" aria-label="Алгоритъм за решаване на задачи за прави">
+                <rect x="20" y="50" width="130" height="50" rx="8" fill="#f0f7ff" stroke="#3498db"></rect>
+                <text x="35" y="80" font-size="13">Дадени данни</text>
+                <rect x="195" y="50" width="130" height="50" rx="8" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="208" y="80" font-size="13">Избор на форма</text>
+                <rect x="370" y="50" width="130" height="50" rx="8" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="395" y="80" font-size="13">Проверка</text>
+                <line x1="150" y1="75" x2="195" y2="75" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="325" y1="75" x2="370" y2="75" stroke="#2c3e50" stroke-width="2"></line>
+            </svg>
+        </div>
+
+    </section>
+
+    <div class="nav-footer">
+        <a href="../theory_list.html">⬅ Обратно към списъка</a>
+        <a href="tema2.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

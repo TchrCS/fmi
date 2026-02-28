@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 27: Файлове и потоци от данни</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 27: Файлове и потоци от данни</h1>
+
+    <div class="topic-intro">Анотация от конспекта: текстово/двоично представяне, ASCII/Unicode, операции с файлове, сериализация/десериализация, обработка на данни от файлове. Литература: [28], [30], [35].</div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Представяне на данни</a></li>
+            <li><a href="#s1">1. Текстови и бинарни файлове</a></li>
+            <li><a href="#s2">2. Операции с файлове</a></li>
+            <li><a href="#s3">3. Сериализация</a></li>
+            <li><a href="#s4">4. Потоци и буфериране</a></li>
+            <li><a href="#s5">5. Обработка на данни</a></li>
+            <li><a href="#s6">6. Кодови примери</a></li>
+            <li><a href="#s7">7. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Представяне на данни</h2>
+        <div class="definition"><strong>ASCII/Unicode.</strong> Стандарти за кодиране на символи; UTF-8 е доминиращ в уеб и съвременен софтуер.</div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Текстови и бинарни файлове</h2>
+        <div class="definition"><strong>Текстов файл.</strong> Данни като символи с кодиране.</div>
+        <div class="definition"><strong>Бинарен файл.</strong> Данни в машинен формат за ефективност.</div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Операции с файлове</h2>
+        <div class="lemma"><strong>Модове.</strong> <code>r</code>, <code>w</code>, <code>a</code>, <code>rb</code>, <code>wb</code>.</div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Сериализация</h2>
+        <div class="definition"><strong><span class="term" data-term="serialization_term">Сериализация</span>.</strong> Превръщане на обект в формат за запис/пренос (JSON, pickle, protobuf).</div>
+        <div class="definition"><strong><span class="term" data-term="deserialization_term">Десериализация</span>.</strong> Възстановяване на обект от сериализиран формат.</div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Потоци и буфериране</h2>
+        <div class="example"><strong>Буфериране.</strong> Намалява системните повиквания чрез пакетен I/O.</div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Обработка на данни</h2>
+        <div class="theorem"><strong>Устойчива обработка.</strong> Валидация, обработка на грешки, логиране, и атомарен запис при нужда.</div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">import java.io.*;
+public class IoDemo{ public static void main(String[] a) throws Exception{ try(var w=new BufferedWriter(new FileWriter("a.txt"))){w.write("hello\n");} try(var r=new BufferedReader(new FileReader("a.txt"))){ System.out.println(r.readLine()); } }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+int main(){ std::ofstream("a.txt")&lt;&lt;"hello\n"; std::ifstream in("a.txt"); std::string s; std::getline(in,s); std::cout&lt;&lt;s&lt;&lt;"\n"; }</code></pre>
+
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Изпитни акценти</h2>
+        <div class="definition"><strong>Минимум.</strong> Разлика текст/бинарен файл, кодиране, сериализация, пример с реален код.</div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema26.html">⬅ Предишна тема</a>
+        <a href="tema28.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

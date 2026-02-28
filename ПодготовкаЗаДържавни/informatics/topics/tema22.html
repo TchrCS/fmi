@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 22: Компютърни мрежи – топологии, модели, IP/TCP/UDP</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 22: Компютърни мрежи – топологии, модели, IP/TCP/UDP</h1>
+
+    <div class="topic-intro">
+        Анотация от конспекта: мрежови топологии, <span class="term" data-term="osi_model">OSI</span> и <span class="term" data-term="tcp_ip_model">TCP/IP</span> модели,
+        основни единици по слоеве, Ethernet и CSMA/CD, IP адресиране (IPv4/IPv6),
+        транспортни протоколи TCP и UDP, портове и връзка с приложно ниво. Литература: [23], [32], [33].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Основни понятия за мрежи</a></li>
+            <li><a href="#s1">1. Топологии и физическа организация</a></li>
+            <li><a href="#s2">2. OSI и TCP/IP модели</a></li>
+            <li><a href="#s3">3. Ethernet, MAC и CSMA/CD</a></li>
+            <li><a href="#s4">4. IP адресиране: IPv4 и IPv6</a></li>
+            <li><a href="#s5">5. Транспортно ниво: TCP и UDP</a></li>
+            <li><a href="#s6">6. Портове и примерен трафик</a></li>
+            <li><a href="#s7">7. Код и практически команди</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Основни понятия за мрежи</h2>
+        <div class="definition"><strong>Компютърна мрежа.</strong>
+            Система от свързани устройства, които обменят данни чрез протоколи.
+        </div>
+
+        <div class="definition"><strong>Протокол.</strong>
+            Набор от правила за формат, последователност и обработка на съобщения.
+        </div>
+
+        <div class="lemma"><strong>Ключови обекти.</strong>
+            host, router, switch, interface, frame, packet, segment, socket.
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Топологии и физическа организация</h2>
+
+        <div class="definition"><strong>Топологии.</strong>
+            <ul class="formula-list">
+                <li>Bus – обща шина.</li>
+                <li>Star – централен switch/hub.</li>
+                <li>Ring – последователна свързаност.</li>
+                <li>Mesh – много връзки, висока устойчивост.</li>
+                <li>Tree/Hybrid – комбинирани структури.</li>
+            </ul>
+        </div>
+
+        <div class="diagram">
+            <strong>Схема: звездовидна топология.</strong>
+            <svg viewBox="0 0 760 210" role="img" aria-label="Star topology">
+                <circle cx="380" cy="105" r="36" fill="#f6fbf7" stroke="#2e8b57" />
+                <text x="380" y="110" text-anchor="middle" font-size="13">Switch</text>
+                <circle cx="120" cy="45" r="22" fill="#eef5fb" stroke="#3498db" /><text x="120" y="50" text-anchor="middle" font-size="12">PC1</text>
+                <circle cx="640" cy="45" r="22" fill="#eef5fb" stroke="#3498db" /><text x="640" y="50" text-anchor="middle" font-size="12">PC2</text>
+                <circle cx="120" cy="165" r="22" fill="#eef5fb" stroke="#3498db" /><text x="120" y="170" text-anchor="middle" font-size="12">PC3</text>
+                <circle cx="640" cy="165" r="22" fill="#eef5fb" stroke="#3498db" /><text x="640" y="170" text-anchor="middle" font-size="12">PC4</text>
+                <line x1="146" y1="52" x2="344" y2="95" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="614" y1="52" x2="416" y2="95" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="146" y1="158" x2="344" y2="115" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="614" y1="158" x2="416" y2="115" stroke="#2c3e50" stroke-width="2"/>
+            </svg>
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. OSI и TCP/IP модели</h2>
+
+        <div class="definition"><strong>OSI (7 слоя).</strong>
+            Physical, Data Link, Network, Transport, Session, Presentation, Application.
+        </div>
+
+        <div class="definition"><strong>TCP/IP (4 слоя).</strong>
+            Link, Internet, Transport, Application.
+        </div>
+
+        <div class="theorem"><strong>PDU единици по нива.</strong>
+            <ul class="formula-list">
+                <li>Data (Application)</li>
+                <li>Segment / Datagram (Transport)</li>
+                <li>Packet (Internet/Network)</li>
+                <li>Frame (Data Link)</li>
+                <li>Bits/Signals (Physical)</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Енкапсулация.</strong>
+            Приложни данни -> TCP header -> IP header -> Ethernet header/trailer.
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Ethernet, MAC и CSMA/CD</h2>
+
+        <div class="definition"><strong>Ethernet.</strong>
+            Най-разпространена LAN технология на ниво Data Link.
+            Работи с MAC адреси и кадри.
+        </div>
+
+        <div class="definition"><strong>MAC адрес.</strong>
+            48-битов хардуерен адрес (напр. `00:1A:2B:3C:4D:5E`).
+        </div>
+
+        <div class="lemma"><strong>CSMA/CD (исторически в half-duplex Ethernet).</strong>
+            Слушане на средата, предаване при свободен канал, засичане на колизии,
+            backoff и повторен опит.
+        </div>
+
+        <div class="example"><strong>Съвременно състояние.</strong>
+            При switched full-duplex Ethernet колизиите практически не се наблюдават,
+            но концепцията е изпитно важна.
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. IP адресиране: IPv4 и IPv6</h2>
+
+        <div class="definition"><strong>IPv4.</strong>
+            32-битов адрес, запис в dotted decimal (напр. `192.168.1.10`).
+        </div>
+
+        <div class="definition"><strong>Маска/префикс.</strong>
+            Определя мрежова и host част. Пример: `192.168.1.10/24`.
+        </div>
+
+        <div class="example"><strong>Класове (исторически).</strong>
+            A, B, C, D, E; в модерната практика се използва CIDR.
+        </div>
+
+        <div class="definition"><strong>IPv6.</strong>
+            128-битов адрес (напр. `2001:db8::1`). Голям адресен обхват, SLAAC, по-опростен header.
+        </div>
+
+        <div class="example"><strong>Бърза проверка за една и съща мрежа.</strong>
+            Две IPv4 адреса са в една мрежа, ако `(IP1 AND mask) == (IP2 AND mask)`.
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Транспортно ниво: TCP и UDP</h2>
+
+        <div class="definition"><strong>TCP.</strong>
+            Надежден, connection-oriented, гарантира ред и повторно предаване.
+        </div>
+
+        <div class="definition"><strong>UDP.</strong>
+            Безустановъчен, connectionless, ниска латентност, без гарантирана доставка.
+        </div>
+
+        <div class="theorem"><strong>Кога кое?</strong>
+            <ul class="formula-list">
+                <li>TCP: уеб (HTTP/HTTPS), email, файлов трансфер.</li>
+                <li>UDP: DNS заявки, VoIP, стрийминг, онлайн игри.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>3-way handshake (TCP).</strong>
+            SYN -> SYN-ACK -> ACK.
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Портове и примерен трафик</h2>
+
+        <div class="definition"><strong>Порт.</strong>
+            16-битов номер за адресиране на приложение в хост.
+        </div>
+
+        <div class="example"><strong>Често използвани портове.</strong>
+            <ul class="formula-list">
+                <li>80 HTTP, 443 HTTPS</li>
+                <li>53 DNS</li>
+                <li>25 SMTP, 587 SMTP submission</li>
+                <li>110 POP3, 143 IMAP</li>
+                <li>21 FTP control</li>
+            </ul>
+        </div>
+
+        <div class="diagram">
+            <strong>Път на пакет от клиент до сървър.</strong>
+            <svg viewBox="0 0 760 170" role="img" aria-label="packet path">
+                <rect x="20" y="55" width="150" height="55" rx="10" fill="#eef5fb" stroke="#3498db"></rect>
+                <text x="95" y="88" text-anchor="middle" font-size="13">Клиент:49152</text>
+                <rect x="290" y="55" width="170" height="55" rx="10" fill="#f6fbf7" stroke="#2e8b57"></rect>
+                <text x="375" y="88" text-anchor="middle" font-size="13">Router/NAT</text>
+                <rect x="590" y="55" width="150" height="55" rx="10" fill="#fffdf4" stroke="#e5a100"></rect>
+                <text x="665" y="88" text-anchor="middle" font-size="13">Server:443</text>
+                <line x1="170" y1="82" x2="290" y2="82" stroke="#2c3e50" stroke-width="2"></line>
+                <line x1="460" y1="82" x2="590" y2="82" stroke="#2c3e50" stroke-width="2"></line>
+            </svg>
+        </div>
+        <div class="example"><strong>Java пример.</strong></div>
+<pre><code class="language-java">import java.net.*;
+public class NetDemo{ public static void main(String[] a) throws Exception{ System.out.println(InetAddress.getByName("example.com").getHostAddress()); }}</code></pre>
+
+        <div class="example"><strong>C++ пример.</strong></div>
+<pre><code class="language-cpp">#include &lt;arpa/inet.h&gt;
+#include &lt;netdb.h&gt;
+#include &lt;iostream&gt;
+int main(){ addrinfo h{},*r; h.ai_family=AF_INET; getaddrinfo("example.com",nullptr,&amp;h,&amp;r); char ip[INET_ADDRSTRLEN]; auto* a=(sockaddr_in*)r-&gt;ai_addr; inet_ntop(AF_INET,&amp;a-&gt;sin_addr,ip,sizeof(ip)); std::cout&lt;&lt;ip&lt;&lt;"\n"; freeaddrinfo(r);} </code></pre>
+
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Код и практически команди</h2>
+
+        <div class="example"><strong>Python: проверка дали два IPv4 адреса са в една мрежа.</strong></div>
+
+
+        <div class="example"><strong>CLI команди.</strong></div>
+
+
+        <div class="definition"><strong>Изпитен минимум.</strong>
+            Можеш да обясниш разлика между OSI/TCP-IP, TCP/UDP, IPv4/IPv6,
+            да дадеш поне един пример с адрес + маска + порт.
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema21.html">⬅ Предишна тема</a>
+        <a href="tema23.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>

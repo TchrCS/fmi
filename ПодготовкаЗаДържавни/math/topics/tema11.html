@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 11: Определен интеграл. Нютон-Лайбниц</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h1>Тема 11: Определен интеграл. Нютон-Лайбниц</h1>
+    <div class="topic-intro">
+        Анотация от конспекта: Разбиване на интервал, малки и големи суми на Дарбу, риманов интеграл чрез подхода на Дарбу. Критерий за интегруемост и доказване, че всяка непрекъсната функция в краен затворен интервал е интегруема по Риман. Основни свойства на интеграла. Теорема за средна стойност и теорема на Нютон-Лайбниц с приложение за пресмятане на определени интеграли. Литература: [3], [6], [7], [8].
+    </div>
+
+    <nav class="toc">
+        <h2>Съдържание</h2>
+        <ul>
+            <li><a href="#s0">0. Разбивания и суми на Дарбу</a></li>
+            <li><a href="#s1">1. Монотонност при доразбиване</a></li>
+            <li><a href="#s2">2. Риманов интеграл (подход на Дарбу)</a></li>
+            <li><a href="#s3">3. Критерий за интегруемост</a></li>
+            <li><a href="#s4">4. Непрекъсната функция е интегруема</a></li>
+            <li><a href="#s5">5. Свойства на определения интеграл</a></li>
+            <li><a href="#s6">6. Теорема за средна стойност за интеграли</a></li>
+            <li><a href="#s7">7. Теорема на Нютон-Лайбниц</a></li>
+            <li><a href="#s8">8. Решени примери</a></li>
+            <li><a href="#s9">9. Изпитни акценти</a></li>
+        </ul>
+    </nav>
+
+    <section id="s0" class="topic-section">
+        <h2>0. Разбивания и суми на Дарбу</h2>
+
+        <div class="definition"><strong>Дефиниция (разбиване).</strong>
+            Разбиване \(\tau\) на \([a,b]\) е краен набор точки
+            \[
+            a=x_0&lt;x_1&lt;\cdots&lt;x_n=b.
+            \]
+            Подинтервалите са \([x_{k-1},x_k]\), \(k=1,\dots,n\).
+        </div>
+
+        <div class="definition"><strong>Дефиниция (малки и големи суми на Дарбу).</strong>
+            Нека \(f:[a,b]\to\mathbb{R}\) е ограничена. За всеки подинтервал задаваме:
+            \[
+            m_k=\inf_{x\in[x_{k-1},x_k]}f(x),\qquad M_k=\sup_{x\in[x_{k-1},x_k]}f(x).
+            \]
+            Малка и голяма сума на Дарбу:
+            \[
+            s(f,\tau)=\sum_{k=1}^n m_k\Delta x_k,\qquad
+            S(f,\tau)=\sum_{k=1}^n M_k\Delta x_k,
+            \]
+            където \(\Delta x_k=x_k-x_{k-1}\).
+        </div>
+
+        <div class="example"><strong>Непосредствено.</strong>
+            За всяко разбиване \(\tau\): \(s(f,\tau)\le S(f,\tau)\).
+        </div>
+    </section>
+
+    <section id="s1" class="topic-section">
+        <h2>1. Монотонност при доразбиване</h2>
+
+        <div class="theorem"><strong>Теорема 1.</strong>
+            Ако \(\tau'\) е доразбиване на \(\tau\) (добавяме нови точки), тогава:
+            <ul class="formula-list">
+                <li>\(s(f,\tau')\ge s(f,\tau)\),</li>
+                <li>\(S(f,\tau')\le S(f,\tau)\).</li>
+            </ul>
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            При разделяне на подинтервал \([\alpha,\beta]\) в две части,
+            инфимумът върху по-малките части не е по-малък от инфимума върху цялата част,
+            а супремумът не е по-голям от супремума върху цялата част.
+            След умножение по дължините и сумиране получаваме твърдението.
+        </div>
+
+        <div class="example"><strong>Следствие.</strong>
+            При сгъстяване на разбиването малките суми се "вдигат", а големите се "свалят".
+            Това е геометричната идея за "затваряне" на площта между долната и горната стълбица.
+        </div>
+    </section>
+
+    <section id="s2" class="topic-section">
+        <h2>2. Риманов интеграл (подход на Дарбу)</h2>
+
+        <div class="definition"><strong>Долен и горен интеграл на Дарбу.</strong>
+            \[
+            I_* = \sup_{\tau} s(f,\tau),\qquad I^* = \inf_{\tau} S(f,\tau).
+            \]
+            Винаги \(I_*\le I^*\).
+        </div>
+
+        <div class="definition"><strong>Дефиниция (Риманова интегруемост).</strong>
+            Ограничената функция \(f\) е интегруема по Риман в \([a,b]\), ако
+            \[
+            I_*=I^*.
+            \]
+            Общата стойност се означава с
+            \[
+            \int_a^b f(x)\,dx.
+            \]
+        </div>
+    </section>
+
+    <section id="s3" class="topic-section">
+        <h2>3. Критерий за интегруемост</h2>
+
+        <div class="theorem"><strong>Теорема 2 (критерий на Дарбу).</strong>
+            Ограничена функция \(f\) в \([a,b]\) е интегруема по Риман тогава и само тогава,
+            когато
+            \[
+            (\forall\varepsilon&gt;0)(\exists\tau):\ S(f,\tau)-s(f,\tau)&lt;\varepsilon.
+            \]
+        </div>
+
+        <div class="proof"><strong>Идея на доказателството.</strong>
+            Ако \(I_*=I^*=I\), избираме разбиване с
+            \(S(f,\tau)&lt;I+\varepsilon/2\), \(s(f,\tau)&gt;I-\varepsilon/2\).
+            Обратно, от \(S-s&lt;\varepsilon\) за подходящи разбивания следва,
+            че разликата \(I^*-I_*\) е по-малка от всяко \(\varepsilon&gt;0\), следователно е 0.
+        </div>
+    </section>
+
+    <section id="s4" class="topic-section">
+        <h2>4. Непрекъсната функция е интегруема</h2>
+
+        <div class="theorem"><strong>Теорема 3.</strong>
+            Ако \(f\) е непрекъсната в крайния затворен интервал \([a,b]\), то \(f\) е интегруема по Риман.
+        </div>
+
+        <div class="proof"><strong>Доказателство (с теорема на Кантор).</strong>
+            По Кантор, \(f\) е равномерно непрекъсната в \([a,b]\).
+            За \(\varepsilon&gt;0\) избираме \(\delta&gt;0\) така, че
+            \(|x-y|&lt;\delta\Rightarrow |f(x)-f(y)|&lt;\frac{\varepsilon}{b-a}\).
+            Вземаме разбиване с мрежа по-малка от \(\delta\). Тогава на всеки подинтервал:
+            \(M_k-m_k&lt;\frac{\varepsilon}{b-a}\), и следователно
+            \[
+            S(f,\tau)-s(f,\tau)=\sum_{k=1}^n (M_k-m_k)\Delta x_k
+            &lt;\frac{\varepsilon}{b-a}\sum_{k=1}^n\Delta x_k=\varepsilon.
+            \]
+            По критерия на Дарбу \(f\) е интегруема.
+        </div>
+    </section>
+
+    <section id="s5" class="topic-section">
+        <h2>5. Свойства на определения интеграл</h2>
+
+        <div class="definition"><strong>Основни свойства (без доказателства в конспекта).</strong>
+            За интегруеми \(f,g\) и \(\alpha,\beta\in\mathbb{R}\):
+            <ul class="formula-list">
+                <li>Линейност: \(\int_a^b (\alpha f+\beta g)=\alpha\int_a^b f+\beta\int_a^b g\).</li>
+                <li>Адитивност по интервал: \(\int_a^b f=\int_a^c f+\int_c^b f\).</li>
+                <li>Монотонност: ако \(f\le g\), то \(\int_a^b f\le\int_a^b g\).</li>
+                <li>Оценка: \(|\int_a^b f|\le \int_a^b |f|\).</li>
+                <li>Ако \(m\le f\le M\), то \(m(b-a)\le\int_a^b f\le M(b-a)\).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="s6" class="topic-section">
+        <h2>6. Теорема за средна стойност за интеграли</h2>
+
+        <div class="theorem"><strong>Теорема 4.</strong>
+            Ако \(f\) е непрекъсната в \([a,b]\), то съществува \(c\in[a,b]\), такова че
+            \[
+            \int_a^b f(x)\,dx = f(c)(b-a).
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство.</strong>
+            Нека \(m=\min_{[a,b]}f\), \(M=\max_{[a,b]}f\). Тогава
+            \[
+            m(b-a)\le\int_a^b f(x)dx\le M(b-a).
+            \]
+            Делим на \(b-a&gt;0\):
+            \[
+            m\le\frac{1}{b-a}\int_a^b f(x)dx\le M.
+            \]
+            Понеже \(f\) приема всички стойности между \(m\) и \(M\),
+            има \(c\in[a,b]\) с
+            \(f(c)=\frac{1}{b-a}\int_a^b f(x)dx\), откъдето следва формулата.
+        </div>
+    </section>
+
+    <section id="s7" class="topic-section">
+        <h2>7. Теорема на Нютон-Лайбниц</h2>
+
+        <div class="theorem"><strong>Теорема 5 (първа формула).</strong>
+            Ако \(f\) е непрекъсната в \([a,b]\), то функцията
+            \[
+            F(x)=\int_a^x f(t)\,dt
+            \]
+            е диференцируема и \(F'(x)=f(x)\) за всяко \(x\in[a,b]\).
+        </div>
+
+        <div class="theorem"><strong>Теорема 6 (втора формула на Нютон-Лайбниц).</strong>
+            Ако \(\Phi' = f\) в \([a,b]\), то
+            \[
+            \int_a^b f(x)dx = \Phi(b)-\Phi(a).
+            \]
+        </div>
+
+        <div class="proof"><strong>Доказателство на Теорема 6.</strong>
+            \(F(x)=\int_a^x f(t)dt\) е примитивна на \(f\), както и \(\Phi\), значи
+            \(F(x)=\Phi(x)+C\). От \(F(a)=0\) следва \(C=-\Phi(a)\), следователно
+            \(F(b)=\Phi(b)-\Phi(a)\). Но \(F(b)=\int_a^b f(x)dx\).
+        </div>
+    </section>
+
+    <section id="s8" class="topic-section">
+        <h2>8. Решени примери</h2>
+
+        <div class="example"><strong>Пример 1.</strong>
+            \[
+            \int_0^1 (3x^2+2x+1)dx.
+            \]
+            Примитивна: \(\Phi(x)=x^3+x^2+x\).
+            \[
+            \int_0^1 (3x^2+2x+1)dx=\Phi(1)-\Phi(0)=3.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 2.</strong>
+            \[
+            \int_0^{\pi}\sin x\,dx = [-\cos x]_0^{\pi}=2.
+            \]
+        </div>
+
+        <div class="example"><strong>Пример 3.</strong>
+            Нека \(F(x)=\int_1^x \ln t\,dt\).
+            По Нютон-Лайбниц: \(F'(x)=\ln x\), \(x&gt;0\).
+            Освен това
+            \[
+            F(x)=[t\ln t-t]_1^x=x\ln x-x+1.
+            \]
+        </div>
+    </section>
+
+    <section id="s9" class="topic-section">
+        <h2>9. Изпитни акценти</h2>
+
+        <div class="definition"><strong>Какво трябва да присъства.</strong>
+            <ul class="formula-list">
+                <li>Дефиниции: разбиване, малка и голяма сума на Дарбу.</li>
+                <li>Монотонност на сумите при доразбиване.</li>
+                <li>Критерий на Дарбу за интегруемост.</li>
+                <li>Доказателство, че непрекъсната функция е интегруема.</li>
+                <li>Формули на Нютон-Лайбниц и приложение за пресмятане.</li>
+            </ul>
+        </div>
+
+        <div class="example"><strong>Чести грешки.</strong>
+            <ul class="formula-list">
+                <li>Смесване на Риманови суми с Дарбу суми в дефиницията.</li>
+                <li>Прескачане на ограниченост/непрекъснатост при формулировките.</li>
+                <li>Знакова грешка при \(\Phi(b)-\Phi(a)\).</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="nav-footer">
+        <a href="tema10.html">⬅ Предишна тема</a>
+        <a href="tema12.html">Следваща тема ➡</a>
+    </div>
+</div>
+</body>
+</html>
