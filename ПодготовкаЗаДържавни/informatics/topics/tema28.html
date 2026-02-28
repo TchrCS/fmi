@@ -65,17 +65,44 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Stack за Undo, Queue за опашка на печат, Deque за двупосочна история на навигация.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">import java.util.*;
-public class DsDemo{ public static void main(String[] a){ Deque&lt;Integer&gt; st=new ArrayDeque&lt;&gt;(); st.push(1); st.push(2); System.out.println(st.pop()); Queue&lt;String&gt; q=new ArrayDeque&lt;&gt;(); q.add("A"); q.add("B"); System.out.println(q.remove()); }}</code></pre>
+<pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Queue;
+
+public class DsDemo {
+    public static void main(String[] args) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        stack.push(1);
+        stack.push(2);
+        System.out.println(stack.pop());
+
+        Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+        q.add("A");
+        q.add("B");
+        System.out.println(q.remove());
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 #include &lt;stack&gt;
-int main(){ std::stack&lt;int&gt; st; st.push(1); st.push(2); std::cout&lt;&lt;st.top()&lt;&lt;"\n"; std::queue&lt;int&gt; q; q.push(10); q.push(20); std::cout&lt;&lt;q.front()&lt;&lt;"\n"; }</code></pre>
 
+int main() {
+    std::stack&lt;int&gt; st;
+    st.push(1);
+    st.push(2);
+    std::cout &lt;&lt; st.top() &lt;&lt; "\n";
+    st.pop();
 
+    std::queue&lt;int&gt; q;
+    q.push(10);
+    q.push(20);
+    std::cout &lt;&lt; q.front() &lt;&lt; "\n";
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

@@ -171,25 +171,40 @@
     </section>
 
     <section id="s6" class="topic-section">
-        <h2>6. Код и командни примери</h2>
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> В лаборатория учениците имат ограничени акаунти, а учителят има администраторски достъп.</div>
 
-        <div class="example"><strong>Python: четене на директория и филтриране.</strong></div>
-
-
-        <div class="example"><strong>Linux/macOS shell.</strong></div>
-
-
-        <div class="example"><strong>Windows PowerShell.</strong></div>
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">import java.nio.file.*;
-public class FileOps{ public static void main(String[] a) throws Exception { Path p=Path.of("note.txt"); Files.writeString(p,"hello\n"); System.out.println(Files.readString(p).trim()); }}</code></pre>
+<pre><code class="language-java">import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FileOps {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of("note.txt");
+        Files.writeString(p, "hello OS
+");
+
+        String data = Files.readString(p);
+        System.out.println(data.trim());
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;fstream&gt;
 #include &lt;iostream&gt;
-int main(){ std::ofstream("note.txt")&lt;&lt;"hello\n"; std::ifstream in("note.txt"); std::string s; std::getline(in,s); std::cout&lt;&lt;s&lt;&lt;"\n"; }</code></pre>
+#include &lt;string&gt;
 
+int main() {
+    std::ofstream out("note.txt");
+    out &lt;&lt; "hello OS
+";
+    out.close();
 
+    std::ifstream in("note.txt");
+    std::string line;
+    std::getline(in, line);
+    std::cout &lt;&lt; line &lt;&lt; "\n";
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

@@ -63,13 +63,44 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Добавяне на нова фигура към система за чертане без промяна на съществуващия клиентски код.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">abstract class Shape{ abstract double area(); } class Rect extends Shape{ double w,h; Rect(double w,double h){this.w=w;this.h=h;} double area(){ return w*h; }}</code></pre>
+<pre><code class="language-java">abstract class Shape {
+    abstract double area();
+}
+
+class Rect extends Shape {
+    double w;
+    double h;
+
+    Rect(double w, double h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override
+    double area() {
+        return w * h;
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
-<pre><code class="language-cpp">struct Shape{ virtual double area() const=0; virtual ~Shape()=default; }; struct Rect:Shape{ double w,h; Rect(double w,double h):w(w),h(h){} double area() const override{ return w*h; }};</code></pre>
+<pre><code class="language-cpp">struct Shape {
+    virtual double area() const = 0;
+    virtual ~Shape() = default;
+};
 
+struct Rect : Shape {
+    double w;
+    double h;
 
+    Rect(double w, double h) : w(w), h(h) {}
+
+    double area() const override {
+        return w * h;
+    }
+};</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

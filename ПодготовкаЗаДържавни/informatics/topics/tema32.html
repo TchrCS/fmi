@@ -61,24 +61,30 @@
     </section>
 
     <section id="s6" class="topic-section">
-        <h2>6. SQL примери</h2>
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Система за записвания: таблици students, courses, enrollments и SQL отчети за семестър.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">// Java JDBC sketch
+<pre><code class="language-java">// Java JDBC (идея)
 // Connection c = DriverManager.getConnection("jdbc:sqlite:demo.db");
 // Statement st = c.createStatement();
 // st.executeUpdate("CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT)");
 // st.executeUpdate("INSERT INTO students(name) VALUES('Ana')");
+// ResultSet rs = st.executeQuery("SELECT * FROM students");
 </code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
-<pre><code class="language-cpp">// C++ SQLite sketch
+<pre><code class="language-cpp">// C++ SQLite (идея)
 // sqlite3* db = nullptr;
 // sqlite3_open("demo.db", &amp;db);
-// sqlite3_exec(db, "CREATE TABLE IF NOT EXISTS students(id INTEGER PRIMARY KEY, name TEXT);", nullptr, nullptr, nullptr);
+// sqlite3_exec(db,
+//   "CREATE TABLE IF NOT EXISTS students(id INTEGER PRIMARY KEY, name TEXT);",
+//   nullptr, nullptr, nullptr);
+// sqlite3_exec(db,
+//   "INSERT INTO students(name) VALUES('Ana');",
+//   nullptr, nullptr, nullptr);
 // sqlite3_close(db);
 </code></pre>
-
-
     </section>
 
     <section id="s7" class="topic-section">

@@ -63,16 +63,44 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Импорт на оценки от CSV, валидация на редовете и запис в JSON архив.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">import java.io.*;
-public class IoDemo{ public static void main(String[] a) throws Exception{ try(var w=new BufferedWriter(new FileWriter("a.txt"))){w.write("hello\n");} try(var r=new BufferedReader(new FileReader("a.txt"))){ System.out.println(r.readLine()); } }}</code></pre>
+<pre><code class="language-java">import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+
+public class IoDemo {
+    public static void main(String[] args) throws Exception {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter("a.txt"))) {
+            w.write("hello
+");
+        }
+
+        try (BufferedReader r = new BufferedReader(new FileReader("a.txt"))) {
+            System.out.println(r.readLine());
+        }
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;fstream&gt;
 #include &lt;iostream&gt;
-int main(){ std::ofstream("a.txt")&lt;&lt;"hello\n"; std::ifstream in("a.txt"); std::string s; std::getline(in,s); std::cout&lt;&lt;s&lt;&lt;"\n"; }</code></pre>
+#include &lt;string&gt;
 
+int main() {
+    {
+        std::ofstream out("a.txt");
+        out &lt;&lt; "hello
+";
+    }
 
+    std::ifstream in("a.txt");
+    std::string line;
+    std::getline(in, line);
+    std::cout &lt;&lt; line &lt;&lt; "\n";
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

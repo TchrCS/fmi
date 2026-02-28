@@ -72,14 +72,49 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Автоматична проверка на домашни: входен файл -> функция за валидиране -> отчет по критерии.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">public class Factorial{ static long rec(int n){ return n&lt;=1?1:n*rec(n-1);} static long iter(int n){ long r=1; for(int i=2;i&lt;=n;i++) r*=i; return r;} public static void main(String[] a){ System.out.println(rec(5)+" "+iter(5)); }}</code></pre>
+<pre><code class="language-java">public class Factorial {
+    static long rec(int n) {
+        if (n &lt;= 1) return 1;
+        return n * rec(n - 1);
+    }
+
+    static long iter(int n) {
+        long result = 1;
+        for (int i = 2; i &lt;= n; i++) {
+            result *= i;
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(rec(5));
+        System.out.println(iter(5));
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
-long rec(int n){return n&lt;=1?1:n*rec(n-1);} long iter(int n){long r=1; for(int i=2;i&lt;=n;i++) r*=i; return r;} int main(){ std::cout&lt;&lt;rec(5)&lt;&lt;" "&lt;&lt;iter(5)&lt;&lt;"\n"; }</code></pre>
 
+long rec(int n) {
+    if (n &lt;= 1) return 1;
+    return n * rec(n - 1);
+}
 
+long iter(int n) {
+    long result = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+int main() {
+    std::cout &lt;&lt; rec(5) &lt;&lt; "\n";
+    std::cout &lt;&lt; iter(5) &lt;&lt; "\n";
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

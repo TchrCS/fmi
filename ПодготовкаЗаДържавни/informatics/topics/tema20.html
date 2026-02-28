@@ -224,31 +224,51 @@
     </section>
 
     <section id="s6" class="topic-section">
-        <h2>6. Кодови примери и изчисления</h2>
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> В училищен кабинет подмяна на HDD с SSD намалява старта на системата от ~1 минута до ~15 секунди.</div>
 
-        <div class="example"><strong>Python: конвертиране десетично -> p-ично.</strong></div>
-
-
-        <div class="example"><strong>Python: формула на Хорнер.</strong></div>
         <div class="example"><strong>Java пример.</strong></div>
 <pre><code class="language-java">public class BaseConvert {
     static String toBase(int n, int base) {
         String digits = "0123456789ABCDEF";
         StringBuilder sb = new StringBuilder();
-        while (n &gt; 0) { sb.append(digits.charAt(n % base)); n /= base; }
+
+        while (n &gt; 0) {
+            int rem = n % base;
+            sb.append(digits.charAt(rem));
+            n /= base;
+        }
         return sb.reverse().toString();
     }
-    public static void main(String[] args) { System.out.println(toBase(45, 2)); }
+
+    public static void main(String[] args) {
+        System.out.println(toBase(45, 2));
+        System.out.println(toBase(255, 16));
+    }
 }</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;algorithm&gt;
 #include &lt;iostream&gt;
 #include &lt;string&gt;
-std::string toBase(int n,int b){ std::string d="0123456789ABCDEF",o; while(n&gt;0){ o.push_back(d[n%b]); n/=b; } std::reverse(o.begin(),o.end()); return o; }
-int main(){ std::cout&lt;&lt;toBase(45,2)&lt;&lt;"\n"; }</code></pre>
 
+std::string toBase(int n, int base) {
+    const std::string digits = "0123456789ABCDEF";
+    std::string out;
 
+    while (n &gt; 0) {
+        out.push_back(digits[n % base]);
+        n /= base;
+    }
+
+    std::reverse(out.begin(), out.end());
+    return out;
+}
+
+int main() {
+    std::cout &lt;&lt; toBase(45, 2) &lt;&lt; "\n";
+    std::cout &lt;&lt; toBase(255, 16) &lt;&lt; "\n";
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

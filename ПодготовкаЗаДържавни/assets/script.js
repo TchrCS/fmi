@@ -493,7 +493,7 @@ document.addEventListener("DOMContentLoaded", function() {
             definition: "Парадигма, която организира решението като последователност от инструкции и функции."
         },
         control_flow: {
-            title: "Control flow",
+            title: "Управляващ поток",
             definition: "Пътят на изпълнение в програмата: последователност, разклонение, цикли."
         },
         recursion: {
@@ -684,13 +684,26 @@ document.addEventListener("DOMContentLoaded", function() {
         overlay.setAttribute("aria-hidden", "true");
     }
 
+    function englishFromKey(termKey) {
+        if (!termKey) {
+            return "Term";
+        }
+        const acronyms = new Set(["cpu", "ram", "dns", "dhcp", "http", "https", "smtp", "imap", "pop3", "ftp", "sql", "mvc", "orm", "dfs", "bfs", "tcp", "udp", "ipv4", "ipv6", "osi", "tls", "gui", "cli", "oop", "adt", "bst"]);
+        return termKey
+            .split("_")
+            .map((w) => (acronyms.has(w.toLowerCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+            .join(" ");
+    }
+
     function openPopup(termKey) {
         const termInfo = glossary[termKey];
         if (!termInfo) {
             return;
         }
-        titleEl.textContent = termInfo.title;
-        definitionEl.textContent = termInfo.definition;
+        const bgTitle = termInfo.title || "Термин";
+        const enTitle = termInfo.en || englishFromKey(termKey);
+        titleEl.textContent = bgTitle.includes("(") ? bgTitle : `${bgTitle} (${enTitle})`;
+        definitionEl.textContent = termInfo.definition || "Определението за този термин ще бъде добавено.";
         overlay.classList.add("is-visible");
         overlay.setAttribute("aria-hidden", "false");
         closeBtn.focus();
@@ -825,6 +838,7 @@ document.addEventListener("DOMContentLoaded", function() {
         ];
 
         const skipTags = new Set(["SCRIPT", "STYLE", "PRE", "CODE", "TEXTAREA", "A"]);
+        const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const nodes = [];
         let node;
@@ -839,35 +853,28 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         nodes.forEach((textNode) => {
-            const original = textNode.nodeValue;
+            const original = textNode.nodeValue || "";
+            let converted = original;
+
             for (const [phrase, key] of aliases) {
-                if (!glossary[key] || !original.includes(phrase)) {
+                if (!glossary[key] || !converted.includes(phrase)) {
                     continue;
                 }
-                const idx = original.indexOf(phrase);
-                if (idx < 0) {
-                    continue;
-                }
+                const re = new RegExp(escapeRegExp(phrase), "g");
+                converted = converted.replace(
+                    re,
+                    `<span class="term" data-term="${key}">${phrase}</span>`
+                );
+            }
 
-                const before = original.slice(0, idx);
-                const after = original.slice(idx + phrase.length);
+            if (converted !== original && textNode.parentNode) {
+                const wrapper = document.createElement("span");
+                wrapper.innerHTML = converted;
                 const frag = document.createDocumentFragment();
-                if (before) {
-                    frag.appendChild(document.createTextNode(before));
+                while (wrapper.firstChild) {
+                    frag.appendChild(wrapper.firstChild);
                 }
-                const span = document.createElement("span");
-                span.className = "term";
-                span.dataset.term = key;
-                span.textContent = phrase;
-                frag.appendChild(span);
-                if (after) {
-                    frag.appendChild(document.createTextNode(after));
-                }
-
-                if (textNode.parentNode) {
-                    textNode.parentNode.replaceChild(frag, textNode);
-                }
-                break;
+                textNode.parentNode.replaceChild(frag, textNode);
             }
         });
 

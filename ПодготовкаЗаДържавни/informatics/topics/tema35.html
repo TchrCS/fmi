@@ -62,18 +62,27 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> 3D демонстрация на слънчева система с орбити, zoom и drag за камерата.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">// JavaFX animation sketch
-// Timeline tl = new Timeline(new KeyFrame(Duration.millis(16), e -&gt; node.setTranslateX(Math.cos(t) * 100)));
-// tl.setCycleCount(Animation.INDEFINITE); tl.play();
+<pre><code class="language-java">// JavaFX (идея)
+// Timeline tl = new Timeline(
+//   new KeyFrame(Duration.millis(16), e -&gt; {
+//       node.setTranslateX(Math.cos(t) * 100);
+//   })
+// );
+// tl.setCycleCount(Animation.INDEFINITE);
+// tl.play();
 </code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
-<pre><code class="language-cpp">// C++ SFML animation sketch
-// while(window.isOpen()){ float t=clock.getElapsedTime().asSeconds(); sprite.setPosition(std::cos(t)*100.f,std::sin(t)*100.f); }
+<pre><code class="language-cpp">// C++ SFML (идея)
+// while (window.isOpen()) {
+//   float t = clock.getElapsedTime().asSeconds();
+//   sprite.setPosition(std::cos(t) * 100.f,
+//                      std::sin(t) * 100.f);
+// }
 </code></pre>
-
-
     </section>
 
     <section id="s7" class="topic-section">

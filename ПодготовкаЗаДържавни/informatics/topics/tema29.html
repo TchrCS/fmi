@@ -63,14 +63,45 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Индекс в БД използва дървовидна структура за бързо търсене и обновяване.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">class Node{ int key; Node left,right; Node(int k){key=k;} } class Tree{ static void inorder(Node n){ if(n==null) return; inorder(n.left); System.out.print(n.key+" "); inorder(n.right);} }</code></pre>
+<pre><code class="language-java">class Node {
+    int key;
+    Node left;
+    Node right;
+
+    Node(int key) {
+        this.key = key;
+    }
+}
+
+public class Traversal {
+    static void inorder(Node n) {
+        if (n == null) return;
+        inorder(n.left);
+        System.out.print(n.key + " ");
+        inorder(n.right);
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
-struct Node{ int key; Node* l; Node* r; Node(int k):key(k),l(nullptr),r(nullptr){} }; void inorder(Node* n){ if(!n) return; inorder(n-&gt;l); std::cout&lt;&lt;n-&gt;key&lt;&lt;" "; inorder(n-&gt;r);} </code></pre>
 
+struct Node {
+    int key;
+    Node* left;
+    Node* right;
 
+    Node(int k) : key(k), left(nullptr), right(nullptr) {}
+};
+
+void inorder(Node* n) {
+    if (!n) return;
+    inorder(n-&gt;left);
+    std::cout &lt;&lt; n-&gt;key &lt;&lt; " ";
+    inorder(n-&gt;right);
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

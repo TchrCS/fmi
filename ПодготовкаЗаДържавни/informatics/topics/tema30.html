@@ -63,16 +63,50 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Най-кратък маршрут между сгради в кампус, моделиран като граф с тегла.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
 <pre><code class="language-java">import java.util.*;
-class GraphBfs{ static Set&lt;Integer&gt; bfs(Map&lt;Integer,List&lt;Integer&gt;&gt; g,int s){ Queue&lt;Integer&gt; q=new ArrayDeque&lt;&gt;(); Set&lt;Integer&gt; seen=new HashSet&lt;&gt;(); q.add(s); seen.add(s); while(!q.isEmpty()){ int v=q.remove(); for(int nb:g.getOrDefault(v,List.of())) if(seen.add(nb)) q.add(nb);} return seen; }}</code></pre>
+
+class GraphBfs {
+    static Set&lt;Integer&gt; bfs(Map&lt;Integer, List&lt;Integer&gt;&gt; g, int start) {
+        Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+        Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+        q.add(start);
+        seen.add(start);
+
+        while (!q.isEmpty()) {
+            int v = q.remove();
+            for (int nb : g.getOrDefault(v, List.of())) {
+                if (seen.add(nb)) q.add(nb);
+            }
+        }
+        return seen;
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;queue&gt;
 #include &lt;vector&gt;
-std::vector&lt;int&gt; bfs(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; g,int s){ std::vector&lt;int&gt; seen(g.size(),0); std::queue&lt;int&gt; q; q.push(s); seen[s]=1; while(!q.empty()){ int v=q.front(); q.pop(); for(int nb:g[v]) if(!seen[nb]){seen[nb]=1; q.push(nb);} } return seen; }</code></pre>
 
+std::vector&lt;int&gt; bfs(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; g, int start) {
+    std::vector&lt;int&gt; seen(g.size(), 0);
+    std::queue&lt;int&gt; q;
+    q.push(start);
+    seen[start] = 1;
 
+    while (!q.empty()) {
+        int v = q.front();
+        q.pop();
+        for (int nb : g[v]) {
+            if (!seen[nb]) {
+                seen[nb] = 1;
+                q.push(nb);
+            }
+        }
+    }
+    return seen;
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

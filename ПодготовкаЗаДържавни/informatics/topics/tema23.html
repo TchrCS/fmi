@@ -157,25 +157,38 @@
     </section>
 
     <section id="s6" class="topic-section">
-        <h2>6. Практически команди и код</h2>
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Домен с SPF/DKIM/DMARC намалява spoofing имейлите и повишава доставяемостта.</div>
 
-        <div class="example"><strong>Проверка на DNS.</strong></div>
-
-
-        <div class="example"><strong>HTTP тест с curl.</strong></div>
-
-
-        <div class="example"><strong>Python: проста SMTP връзка (демо).</strong></div>
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">import java.net.*;
-public class HttpGet{ public static void main(String[] a) throws Exception{ HttpURLConnection c=(HttpURLConnection)new URL("https://example.com").openConnection(); c.setRequestMethod("GET"); System.out.println(c.getResponseCode()); }}</code></pre>
+<pre><code class="language-java">import java.net.HttpURLConnection;
+import java.net.URL;
+
+public class HttpStatus {
+    public static void main(String[] args) throws Exception {
+        URL url = new URL("https://example.com");
+        HttpURLConnection c = (HttpURLConnection) url.openConnection();
+
+        c.setRequestMethod("GET");
+        System.out.println("HTTP status: " + c.getResponseCode());
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;curl/curl.h&gt;
 #include &lt;iostream&gt;
-int main(){ CURL* c=curl_easy_init(); if(!c) return 1; curl_easy_setopt(c,CURLOPT_URL,"https://example.com"); std::cout&lt;&lt;(curl_easy_perform(c)==CURLE_OK?"OK":"ERR")&lt;&lt;"\n"; curl_easy_cleanup(c);} </code></pre>
 
+int main() {
+    CURL* c = curl_easy_init();
+    if (!c) return 1;
 
+    curl_easy_setopt(c, CURLOPT_URL, "https://example.com");
+    CURLcode rc = curl_easy_perform(c);
+
+    std::cout &lt;&lt; (rc == CURLE_OK ? "Request OK" : "Request ERROR")
+              &lt;&lt; "\n";
+    curl_easy_cleanup(c);
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

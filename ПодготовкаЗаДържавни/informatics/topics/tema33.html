@@ -61,21 +61,49 @@
     </section>
 
     <section id="s6" class="topic-section">
-        <h2>6. Примери</h2>
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Уеб ИС със слоеве View/Service/Data и ORM към релационна база.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">class StudentModel{ String name; }
-class StudentView{ void render(StudentModel m){ System.out.println(m.name); }}
-class StudentController{ StudentModel m; StudentView v; StudentController(StudentModel m,StudentView v){this.m=m;this.v=v;} void show(){ v.render(m);} }
+<pre><code class="language-java">class StudentModel {
+    String name;
+}
+
+class StudentView {
+    void render(StudentModel m) {
+        System.out.println(m.name);
+    }
+}
+
+class StudentController {
+    StudentModel model;
+    StudentView view;
+
+    StudentController(StudentModel m, StudentView v) {
+        model = m;
+        view = v;
+    }
+
+    void show() {
+        view.render(model);
+    }
+}
 </code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
-struct StudentModel{ std::string name; };
-struct StudentView{ void render(const StudentModel&amp; m){ std::cout&lt;&lt;m.name&lt;&lt;"\n"; } };
+
+struct StudentModel {
+    std::string name;
+};
+
+struct StudentView {
+    void render(const StudentModel&amp; m) {
+        std::cout &lt;&lt; m.name &lt;&lt; "\n";
+    }
+};
 </code></pre>
-
-
     </section>
 
     <section id="s7" class="topic-section">

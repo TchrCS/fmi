@@ -64,14 +64,39 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Търсене на ученик в сортиран списък от 50 000 записа с двоично търсене.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">class Search{ static int binSearch(int[] a,int x){ int l=0,r=a.length-1; while(l&lt;=r){ int m=(l+r)/2; if(a[m]==x) return m; if(a[m]&lt;x) l=m+1; else r=m-1;} return -1; }}</code></pre>
+<pre><code class="language-java">class Search {
+    static int binarySearch(int[] a, int x) {
+        int lo = 0;
+        int hi = a.length - 1;
+
+        while (lo &lt;= hi) {
+            int mid = (lo + hi) / 2;
+            if (a[mid] == x) return mid;
+            if (a[mid] &lt; x) lo = mid + 1;
+            else hi = mid - 1;
+        }
+        return -1;
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;vector&gt;
-int binSearch(const std::vector&lt;int&gt;&amp; a,int x){ int l=0,r=(int)a.size()-1; while(l&lt;=r){ int m=(l+r)/2; if(a[m]==x) return m; if(a[m]&lt;x) l=m+1; else r=m-1; } return -1; }</code></pre>
 
+int binarySearch(const std::vector&lt;int&gt;&amp; a, int x) {
+    int lo = 0;
+    int hi = static_cast&lt;int&gt;(a.size()) - 1;
 
+    while (lo &lt;= hi) {
+        int mid = (lo + hi) / 2;
+        if (a[mid] == x) return mid;
+        if (a[mid] &lt; x) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

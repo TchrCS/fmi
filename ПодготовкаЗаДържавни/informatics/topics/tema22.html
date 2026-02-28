@@ -175,45 +175,37 @@
     </section>
 
     <section id="s6" class="topic-section">
-        <h2>6. Портове и примерен трафик</h2>
+        <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Мрежа в училище: отделни VLAN за администрация, учители и ученици, с различни правила за достъп.</div>
 
-        <div class="definition"><strong>Порт.</strong>
-            16-битов номер за адресиране на приложение в хост.
-        </div>
-
-        <div class="example"><strong>Често използвани портове.</strong>
-            <ul class="formula-list">
-                <li>80 HTTP, 443 HTTPS</li>
-                <li>53 DNS</li>
-                <li>25 SMTP, 587 SMTP submission</li>
-                <li>110 POP3, 143 IMAP</li>
-                <li>21 FTP control</li>
-            </ul>
-        </div>
-
-        <div class="diagram">
-            <strong>Път на пакет от клиент до сървър.</strong>
-            <svg viewBox="0 0 760 170" role="img" aria-label="packet path">
-                <rect x="20" y="55" width="150" height="55" rx="10" fill="#eef5fb" stroke="#3498db"></rect>
-                <text x="95" y="88" text-anchor="middle" font-size="13">Клиент:49152</text>
-                <rect x="290" y="55" width="170" height="55" rx="10" fill="#f6fbf7" stroke="#2e8b57"></rect>
-                <text x="375" y="88" text-anchor="middle" font-size="13">Router/NAT</text>
-                <rect x="590" y="55" width="150" height="55" rx="10" fill="#fffdf4" stroke="#e5a100"></rect>
-                <text x="665" y="88" text-anchor="middle" font-size="13">Server:443</text>
-                <line x1="170" y1="82" x2="290" y2="82" stroke="#2c3e50" stroke-width="2"></line>
-                <line x1="460" y1="82" x2="590" y2="82" stroke="#2c3e50" stroke-width="2"></line>
-            </svg>
-        </div>
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">import java.net.*;
-public class NetDemo{ public static void main(String[] a) throws Exception{ System.out.println(InetAddress.getByName("example.com").getHostAddress()); }}</code></pre>
+<pre><code class="language-java">import java.net.InetAddress;
+
+public class NetDemo {
+    public static void main(String[] args) throws Exception {
+        InetAddress ip = InetAddress.getByName("example.com");
+        System.out.println("IP: " + ip.getHostAddress());
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;arpa/inet.h&gt;
-#include &lt;netdb.h&gt;
 #include &lt;iostream&gt;
-int main(){ addrinfo h{},*r; h.ai_family=AF_INET; getaddrinfo("example.com",nullptr,&amp;h,&amp;r); char ip[INET_ADDRSTRLEN]; auto* a=(sockaddr_in*)r-&gt;ai_addr; inet_ntop(AF_INET,&amp;a-&gt;sin_addr,ip,sizeof(ip)); std::cout&lt;&lt;ip&lt;&lt;"\n"; freeaddrinfo(r);} </code></pre>
+#include &lt;netdb.h&gt;
 
+int main() {
+    addrinfo hints{}, *res;
+    hints.ai_family = AF_INET;
+
+    getaddrinfo("example.com", nullptr, &amp;hints, &amp;res);
+    auto* a = reinterpret_cast&lt;sockaddr_in*&gt;(res-&gt;ai_addr);
+
+    char ip[INET_ADDRSTRLEN];
+    inet_ntop(AF_INET, &amp;a-&gt;sin_addr, ip, sizeof(ip));
+    std::cout &lt;&lt; "IP: " &lt;&lt; ip &lt;&lt; "\n";
+
+    freeaddrinfo(res);
+}</code></pre>
     </section>
 
     <section id="s7" class="topic-section">

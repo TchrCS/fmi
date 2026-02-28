@@ -64,15 +64,45 @@
 
     <section id="s6" class="topic-section">
         <h2>6. Кодови примери</h2>
+        <div class="example"><strong>Реален сценарий.</strong> Електронен дневник: класове Student, Course и Gradebook с ясно разделени отговорности.</div>
+
         <div class="example"><strong>Java пример.</strong></div>
-<pre><code class="language-java">class Account{ private String owner; private double balance; Account(String o,double b){owner=o;balance=b;} void deposit(double x){ if(x&lt;=0) throw new IllegalArgumentException(); balance+=x; }}</code></pre>
+<pre><code class="language-java">class Account {
+    private String owner;
+    private double balance;
+
+    Account(String owner, double balance) {
+        this.owner = owner;
+        this.balance = balance;
+    }
+
+    void deposit(double amount) {
+        if (amount &lt;= 0) {
+            throw new IllegalArgumentException("amount must be &gt; 0");
+        }
+        balance += amount;
+    }
+}</code></pre>
 
         <div class="example"><strong>C++ пример.</strong></div>
 <pre><code class="language-cpp">#include &lt;stdexcept&gt;
 #include &lt;string&gt;
-class Account{ std::string owner; double balance; public: Account(std::string o,double b):owner(std::move(o)),balance(b){} void deposit(double x){ if(x&lt;=0) throw std::invalid_argument("x"); balance+=x; }};</code></pre>
 
+class Account {
+    std::string owner;
+    double balance;
 
+public:
+    Account(std::string owner, double balance)
+        : owner(std::move(owner)), balance(balance) {}
+
+    void deposit(double amount) {
+        if (amount &lt;= 0) {
+            throw std::invalid_argument("amount must be &gt; 0");
+        }
+        balance += amount;
+    }
+};</code></pre>
     </section>
 
     <section id="s7" class="topic-section">
